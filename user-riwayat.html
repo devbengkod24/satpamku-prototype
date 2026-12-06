@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Riwayat &amp; Alert · Satpamku Portal Pelanggan</title>
+  <link rel="stylesheet" href="./shared/udinus/fonts.css">
+  <link rel="stylesheet" href="./shared/udinus/styles.css">
+  <link rel="stylesheet" href="./shared/user-portal.css">
+</head>
+<body class="ud-root">
+  <div class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div><b>Satpamku</b><small>Portal Pelanggan</small></div>
+      </div>
+      <nav class="nav" aria-label="Menu utama">
+        <a href="user-beranda.html">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Beranda</span>
+        </a>
+        <a href="user-cctv.html">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/></svg>
+          <span>Daftar CCTV</span>
+          <span class="pill err">1</span>
+        </a>
+        <a href="user-riwayat.html" class="on">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span>Riwayat &amp; Alert</span>
+          <span class="pill">4</span>
+        </a>
+        <a href="user-berbagi.html">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+          <span>Akses Berbagi</span>
+          <span class="pill">1</span>
+        </a>
+        <a href="user-paket.html">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+          <span>Paket &amp; Tagihan</span>
+          <span class="pill warn">H-3</span>
+        </a>
+        <a href="user-profil.html">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <span>Profil</span>
+        </a>
+      </nav>
+      <div class="side-foot">
+        <nav class="nav">
+          <a href="user-login.html">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span>Keluar</span>
+          </a>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="top">
+        <nav aria-label="Breadcrumb" class="ud-breadcrumb">
+          <ol>
+            <li><a href="user-beranda.html">Portal User</a> <span class="sep">›</span></li>
+            <li><span class="current" aria-current="page">Riwayat &amp; Alert</span></li>
+          </ol>
+        </nav>
+        <div class="demo-bar">
+          <a class="btn-ghost" href="#sim-alarm">Simulasi Alarm</a>
+          <span class="b warn plain">Data dummy</span>
+        </div>
+        <div class="me">
+          <div class="av">BS</div>
+          <div class="me-text">
+            <b>Budi Santoso</b>
+            <small>Toko Maju Jaya</small>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="phead">
+          <div>
+            <div class="ud-section-title ud-section-title--compact">
+              <div class="ud-section-title__icon">
+                <div class="ud-section-title__square">
+                  <div class="ud-section-title__dot"></div>
+                </div>
+              </div>
+              <div class="ud-section-title__label"><h2>Riwayat &amp; Alert</h2></div>
+            </div>
+            <p>Rekaman kejadian alarm real-time, klip bukti ±20 detik, foto terduga pelaku Re-ID, dan feedback Benar/Alarm Palsu ke tim validasi.</p>
+          </div>
+          <div class="row">
+            <a class="btn-ghost" href="user-profil.html#notif-section">Atur Kanal WA / Telegram / Email</a>
+          </div>
+        </div>
+
+        <!-- Bar Filter Multi-Kriteria -->
+        <section class="card mb">
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+            <div class="ud-field" style="margin:0">
+              <label for="fScope">Kepemilikan Kamera</label>
+              <select class="ud-input" id="fScope">
+                <option>Semua kamera</option>
+                <option>Kamera Saya</option>
+                <option>Dibagikan ke Saya</option>
+              </select>
+            </div>
+            <div class="ud-field" style="margin:0">
+              <label for="fCam">Kamera</label>
+              <select class="ud-input" id="fCam">
+                <option>Semua</option>
+                <option>Kasir (Lantai 1)</option>
+                <option>Pintu Depan (Teras)</option>
+                <option>Gudang Stok (Belakang)</option>
+                <option>Gerbang Utama · Dibagikan</option>
+              </select>
+            </div>
+            <div class="ud-field" style="margin:0">
+              <label for="fDet">Jenis Deteksi</label>
+              <select class="ud-input" id="fDet">
+                <option>Semua jenis</option>
+                <option>Zona Pagar</option>
+                <option>Behavior · Running</option>
+                <option>Behavior · Loitering</option>
+                <option>Behavior · Crowded</option>
+                <option>VadCLIP (4 kategori)</option>
+              </select>
+            </div>
+            <div class="ud-field" style="margin:0">
+              <label for="fFb">Status Feedback</label>
+              <select class="ud-input" id="fFb">
+                <option>Semua status</option>
+                <option>Belum dijawab</option>
+                <option>Benar</option>
+                <option>Alarm Palsu</option>
+              </select>
+            </div>
+            <div class="ud-field" style="margin:0">
+              <label for="fDate">Tanggal</label>
+              <input class="ud-input" id="fDate" type="date" value="2026-12-06">
+            </div>
+          </div>
+        </section>
+
+        <!-- Tabel Feed Kronologis Kejadian -->
+        <section class="card">
+          <div class="chead">
+            <div>
+              <h3>Daftar Kejadian Alarm</h3>
+              <div class="sub">Menampilkan 7 kejadian terbaru · Klik <b>Detail Klip</b> untuk memutar video ±20 detik, mengunduh, atau mengisi feedback.</div>
+            </div>
+            <span class="b info plain">Kanal aktif: Web · WA · Telegram · Email</span>
+          </div>
+
+          <div class="twrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Kamera</th>
+                  <th>Deteksi AI</th>
+                  <th>Bukti &amp; Retensi</th>
+                  <th>Feedback Anda</th>
+                  <th class="num">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b class="mono">E-9021</b><div class="mini">06/12 14:30</div></td>
+                  <td><b>Kasir</b><div class="mini">Lantai 1 · Paket Pro</div></td>
+                  <td><b>VadCLIP · Perkelahian</b></td>
+                  <td><span class="b ok plain">Klip ±20 dtk (30 hr)</span></td>
+                  <td><span class="b warn">Belum dijawab</span></td>
+                  <td class="num"><a class="btn-ghost" href="#detail-e9021">▶ Detail Klip</a></td>
+                </tr>
+                <tr>
+                  <td><b class="mono">E-9020</b><div class="mini">06/12 13:48</div></td>
+                  <td><b>Gerbang Utama</b><div class="mini"><span class="b info plain">Dibagikan · PT Sinar Logistik</span></div></td>
+                  <td><b>VadCLIP · Pencurian</b><div class="mini">Pelaku: Track ID #7 (Re-ID)</div></td>
+                  <td><span class="b ok plain">Klip + Crop Re-ID (90 hr)</span></td>
+                  <td><span class="b warn">Belum dijawab</span></td>
+                  <td class="num"><a class="btn-ghost" href="#detail-e9020">▶ Detail Klip</a></td>
+                </tr>
+                <tr>
+                  <td><b class="mono">E-9019</b><div class="mini">06/12 12:35</div></td>
+                  <td><b>Pintu Depan</b><div class="mini">Teras · Gratis / Dasar</div></td>
+                  <td><b>Zona Pagar</b></td>
+                  <td><span class="b ok plain">Klip ±20 dtk (7 hr)</span></td>
+                  <td><span class="b warn">Belum dijawab</span></td>
+                  <td class="num"><a class="btn-ghost" href="#detail-e9019">▶ Detail Klip</a></td>
+                </tr>
+                <tr>
+                  <td><b class="mono">E-9018</b><div class="mini">06/12 09:54</div></td>
+                  <td><b>Kasir</b><div class="mini">Lantai 1 · Paket Pro</div></td>
+                  <td><b>Behavior · Loitering</b></td>
+                  <td><span class="b ok plain">Klip ±20 dtk (30 hr)</span></td>
+                  <td><span class="b err">Alarm Palsu</span><div class="mini">Pembeli menunggu kembalian</div></td>
+                  <td class="num"><a class="btn-ghost" href="#detail-e9021">Lihat</a></td>
+                </tr>
+                <tr>
+                  <td><b class="mono">E-9015</b><div class="mini">06/12 04:30</div></td>
+                  <td><b>Gerbang Utama</b><div class="mini"><span class="b info plain">Dibagikan · PT Sinar Logistik</span></div></td>
+                  <td><b>Zona Pagar</b><div class="mini">Pelaku: Track ID #4 (Re-ID)</div></td>
+                  <td><span class="b ok plain">Klip + Crop Re-ID (90 hr)</span></td>
+                  <td><span class="b ok">Benar</span><div class="mini">Oleh: Anda (Penerima)</div></td>
+                  <td class="num"><a class="btn-ghost" href="#detail-e9020">Lihat</a></td>
+                </tr>
+                <tr>
+                  <td><b class="mono">E-9004</b><div class="mini">04/12 20:12</div></td>
+                  <td><b>Gudang Stok</b><div class="mini">Belakang · Paket Pro</div></td>
+                  <td><b>VadCLIP · Vandalisme</b></td>
+                  <td><span class="b ok plain">Klip ±20 dtk (30 hr)</span></td>
+                  <td><span class="b warn">Belum dijawab</span></td>
+                  <td class="num"><a class="btn-ghost" href="#detail-e9021">▶ Detail Klip</a></td>
+                </tr>
+                <tr>
+                  <td><b class="mono">E-9010</b><div class="mini">26/11 16:05 (10 hr lalu)</div></td>
+                  <td><b>Pintu Depan</b><div class="mini">Teras · Gratis / Dasar</div></td>
+                  <td><b>Behavior · Running</b></td>
+                  <td><span class="b mute plain">Retensi 7 hr berakhir</span></td>
+                  <td><span class="b err">Alarm Palsu</span><div class="mini">Anak sekolah berlari</div></td>
+                  <td class="num"><a class="btn-ghost" href="#detail-e9010">Lihat</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spread mt">
+            <span class="mini">Menampilkan 1–7 dari 21 kejadian</span>
+            <div class="row">
+              <span class="btn-ghost" aria-disabled="true" style="opacity:.45;pointer-events:none">← Sebelumnya</span>
+              <span class="b info plain">Halaman 1 / 3</span>
+              <a class="btn-ghost" href="#">Berikutnya →</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODAL DETAIL KEJADIAN (CSS :target) ================= -->
+  <!-- Detail E-9020 (Kamera Bisnis + Foto Crop Pelaku Re-ID + Download Aktif) -->
+  <div class="ud-backdrop" id="detail-e9020">
+    <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
+    <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="ev9020Title">
+      <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
+      <div class="spread">
+        <div>
+          <h2 id="ev9020Title">Detail Kejadian · E-9020</h2>
+          <p class="ud-modal__desc">Gerbang Utama (Pos 1) · <span class="b info plain">Dibagikan · PT Sinar Logistik</span> · 06/12/2026 13:48</p>
+        </div>
+        <span class="b err">VadCLIP · Pencurian</span>
+      </div>
+
+      <div class="grid g-21 mt">
+        <div>
+          <div class="thumb">
+            <span class="lbl">Klip Bukti −10 dtk / +10 dtk (20 dtk)</span>
+            <svg class="ic ph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span class="ts">06/12/2026 13:48:12 · Presigned URL MinIO</span>
+          </div>
+          <div class="clip-bar">
+            <span>▶ 00:10</span>
+            <div class="clip-track"><div class="clip-fill"></div></div>
+            <span>00:20</span>
+          </div>
+          <div class="row mt-sm">
+            <a class="btn-ghost" href="#detail-e9020" download="E-9020-Gerbang-Utama.mp4">⬇ Download Klip (.mp4)</a>
+            <span class="mini">Tersimpan 90 hari (Paket Bisnis · sisa 89 hari)</span>
+          </div>
+        </div>
+
+        <div class="grid" style="align-content:start">
+          <div class="reid-box">
+            <div class="reid-crop">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+              <span>ID #7</span>
+            </div>
+            <div>
+              <b style="font-size:13px">Foto Crop Terduga Pelaku (OSNet Re-ID)</b>
+              <div class="mini mt-sm">Track ID #7 · Jaket gelap, mendekati motor di area Pos 1.</div>
+              <span class="b info plain mt-sm">Fitur Paket Bisnis</span>
+            </div>
+          </div>
+
+          <div class="card" style="border:1px solid var(--line);box-shadow:none">
+            <b style="font-size:13px">Feedback ke Tim Validasi Admin</b>
+            <div class="mini mt-sm mb">Jawaban Anda diteruskan sebagai <span class="mono">user_feedback</span> untuk evaluasi akurasi AI.</div>
+            <div class="fb-group mb">
+              <label class="fb-pill ok"><input type="radio" name="d-fb-9020"><span>✓ Benar, Kejadian Nyata</span></label>
+              <label class="fb-pill err"><input type="radio" name="d-fb-9020"><span>✕ Alarm Palsu</span></label>
+            </div>
+            <div class="ud-field" style="margin-bottom:8px">
+              <label for="n9020">Catatan singkat (opsional)</label>
+              <textarea class="ud-input" id="n9020" rows="2" placeholder="Contoh: Kurir mengantar paket / orang tidak dikenal"></textarea>
+            </div>
+            <a class="ud-btn ud-btn--primary ud-btn--sm ud-btn--full" href="#"><span class="ud-btn__label">Kirim Feedback</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail E-9021 (Kamera Pro — Tanpa Crop Re-ID) -->
+  <div class="ud-backdrop" id="detail-e9021">
+    <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
+    <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="ev9021Title">
+      <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
+      <div class="spread">
+        <div>
+          <h2 id="ev9021Title">Detail Kejadian · E-9021</h2>
+          <p class="ud-modal__desc">Kasir (Lantai 1) · Paket Pro (GPU) · 06/12/2026 14:30</p>
+        </div>
+        <span class="b err">VadCLIP · Perkelahian</span>
+      </div>
+
+      <div class="grid g-21 mt">
+        <div>
+          <div class="thumb">
+            <span class="lbl">Klip Bukti −10 dtk / +10 dtk (20 dtk)</span>
+            <svg class="ic ph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span class="ts">06/12/2026 14:30:05</span>
+          </div>
+          <div class="clip-bar">
+            <span>▶ 00:10</span>
+            <div class="clip-track"><div class="clip-fill"></div></div>
+            <span>00:20</span>
+          </div>
+          <div class="row mt-sm">
+            <a class="btn-ghost" href="#detail-e9021" download="E-9021-Kasir.mp4">⬇ Download Klip (.mp4)</a>
+            <span class="mini">Tersimpan 30 hari (Paket Pro)</span>
+          </div>
+        </div>
+
+        <div class="grid" style="align-content:start">
+          <div class="callout">
+            <div class="callout-main">
+              <div><b>🔒 Foto Crop Terduga Pelaku (Re-ID)</b> tidak aktif pada Paket Pro. <a class="link" href="user-paket.html">Upgrade ke Paket Bisnis</a> untuk menandai pelaku otomatis.</div>
+            </div>
+          </div>
+          <div class="card" style="border:1px solid var(--line);box-shadow:none">
+            <b style="font-size:13px">Feedback Anda</b>
+            <div class="fb-group mt-sm mb">
+              <label class="fb-pill ok"><input type="radio" name="d-fb-9021"><span>✓ Benar</span></label>
+              <label class="fb-pill err"><input type="radio" name="d-fb-9021"><span>✕ Alarm Palsu</span></label>
+            </div>
+            <div class="ud-field" style="margin-bottom:8px">
+              <label for="n9021">Catatan singkat (opsional)</label>
+              <textarea class="ud-input" id="n9021" rows="2" placeholder="Tambahkan keterangan..."></textarea>
+            </div>
+            <a class="ud-btn ud-btn--primary ud-btn--sm ud-btn--full" href="#"><span class="ud-btn__label">Kirim Feedback</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail E-9019 (Kamera Gratis/Dasar — Dalam Retensi 7 Hari) -->
+  <div class="ud-backdrop" id="detail-e9019">
+    <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
+    <div class="ud-modal mid" role="dialog" aria-modal="true">
+      <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
+      <h2>Detail Kejadian · E-9019</h2>
+      <p class="ud-modal__desc">Pintu Depan (Teras) · Slot Gratis (Dasar / CPU) · 06/12/2026 12:35</p>
+      <div class="thumb mt"><span class="lbl">Zona Pagar · Klip 20 dtk</span><span class="ts">06/12/2026 12:35:18</span></div>
+      <div class="row mt">
+        <a class="btn-ghost" href="#detail-e9019" download="E-9019-Pintu-Depan.mp4">⬇ Download Klip (.mp4)</a>
+        <span class="mini">Masa simpan 7 hari (tersisa 6 hari)</span>
+      </div>
+      <div class="mfoot">
+        <a class="btn-ghost ok" href="#">✓ Tandai Benar</a>
+        <a class="btn-ghost err" href="#">✕ Tandai Alarm Palsu</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detail E-9010 (Klip Kedaluwarsa > 7 Hari — Download Nonaktif) -->
+  <div class="ud-backdrop" id="detail-e9010">
+    <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
+    <div class="ud-modal mid" role="dialog" aria-modal="true">
+      <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
+      <h2>Detail Kejadian · E-9010</h2>
+      <p class="ud-modal__desc">Pintu Depan (Teras) · Slot Gratis (Dasar / CPU) · 26/11/2026 16:05 (10 hari lalu)</p>
+      <div class="callout warn mt">
+        <div class="callout-main">
+          <div><b>Masa retensi klip 7 hari telah berakhir.</b> Klip video telah dihapus otomatis sesuai tier kamera Dasar. <a class="link" href="user-paket.html">Upgrade ke Pro (30 hari) atau Bisnis (90 hari)</a> untuk penyimpanan lebih lama.</div>
+        </div>
+      </div>
+      <div class="row mt">
+        <button class="btn-ghost" type="button" disabled>⬇ Download Klip (Kedaluwarsa)</button>
+        <span class="b err">Dijawab: Alarm Palsu</span>
+      </div>
+      <div class="mfoot"><a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a></div>
+    </div>
+  </div>
+
+  <!-- Popup Simulasi Alarm -->
+  <aside class="alarm-pop" id="sim-alarm" role="alert">
+    <div class="spread">
+      <span class="b err">ALARM REAL-TIME</span>
+      <a class="btn-ghost" href="#" style="padding:2px 7px">✕</a>
+    </div>
+    <div style="margin-top:8px">
+      <b>Zona Pagar · Intrusi Area</b>
+      <div class="mini">Pintu Depan · Teras · baru saja</div>
+    </div>
+    <div class="row mt-sm">
+      <a class="ud-btn ud-btn--primary ud-btn--sm" href="#detail-e9019"><span class="ud-btn__label">Buka Detail</span></a>
+      <a class="btn-ghost ok" href="#">✓ Benar</a>
+      <a class="btn-ghost err" href="#">✕ Palsu</a>
+    </div>
+  </aside>
+</body>
+</html>

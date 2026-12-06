@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk · Satpamku Portal Pelanggan</title>
+  <link rel="stylesheet" href="./shared/udinus/fonts.css">
+  <link rel="stylesheet" href="./shared/udinus/styles.css">
+  <link rel="stylesheet" href="./shared/user-portal.css">
+</head>
+<body class="ud-root">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <div>
+          <b>Satpamku</b>
+          <small>Masuk ke Portal Pelanggan</small>
+        </div>
+      </div>
+
+      <form action="user-beranda.html" method="get">
+        <div class="ud-field">
+          <label for="loginEmail">Email</label>
+          <input class="ud-input" id="loginEmail" name="email" type="email" value="budi@contoh.id" placeholder="nama@contoh.id" required autocomplete="email">
+        </div>
+        <div class="ud-field">
+          <div class="spread">
+            <label for="loginPassword">Password</label>
+            <a class="link mini" href="user-lupa-password.html">Lupa password?</a>
+          </div>
+          <input class="ud-input" id="loginPassword" name="password" type="password" value="satpam123" placeholder="Masukkan password" required autocomplete="current-password">
+        </div>
+        <button class="ud-btn ud-btn--primary ud-btn--md ud-btn--full" type="submit">
+          <span class="ud-btn__label">
+            <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+            Masuk
+          </span>
+        </button>
+      </form>
+
+      <div class="auth-divider">atau</div>
+
+      <a class="btn-google" href="#google-step">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="21.17" x2="12" y1="8" y2="8"/><line x1="3.95" x2="8.54" y1="6.06" y2="14"/><line x1="10.88" x2="21.94" y1="21.94" y2="14"/></svg>
+        <span>Lanjutkan dengan Google</span>
+      </a>
+
+      <div class="callout mt" style="font-size:12px">
+        <div class="callout-main">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <div>
+            <b>Mockup statis:</b> Klik <b>Masuk</b> untuk membuka Beranda sebagai akun contoh <b>Toko Maju Jaya</b> (<span class="mono">budi@contoh.id</span>).
+          </div>
+        </div>
+      </div>
+
+      <p class="mini mt" style="text-align:center">
+        Belum punya akun? <a class="link" href="user-register.html">Daftar gratis 1 kamera</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- Modal Lengkapi Profil Akun Google Baru (CSS :target) -->
+  <div class="ud-backdrop" id="google-step">
+    <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
+    <div class="ud-modal mid" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+      <a class="ud-modal__close" href="#" aria-label="Tutup">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </a>
+      <h2 id="gTitle">Lanjutkan dengan Google</h2>
+      <p class="ud-modal__desc">Akun Google Anda otomatis terverifikasi. Lengkapi nama tempat dan tipe akun (khusus pendaftaran pertama).</p>
+      <form action="user-beranda.html" method="get" class="mt">
+        <div class="ud-field">
+          <label for="gEmail">Akun Google terpilih</label>
+          <input class="ud-input" id="gEmail" value="sinta.dewi@gmail.com" readonly style="background:var(--gray-50)">
+        </div>
+        <div class="ud-field">
+          <label for="gNamaAkun">Nama tempat / akun</label>
+          <input class="ud-input" id="gNamaAkun" placeholder="Contoh: Kafe Sinta / Rumah Keluarga" required>
+        </div>
+        <div class="ud-field">
+          <label for="gTipeAkun">Tipe akun</label>
+          <select class="ud-input" id="gTipeAkun" required>
+            <option value="Perorangan">Perorangan</option>
+            <option value="Toko" selected>Toko</option>
+            <option value="Perusahaan">Perusahaan</option>
+          </select>
+        </div>
+        <div class="mfoot">
+          <a class="btn-ghost" href="#">Batal</a>
+          <button class="ud-btn ud-btn--primary ud-btn--sm" type="submit">
+            <span class="ud-btn__label">Simpan &amp; Masuk ke Beranda</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
