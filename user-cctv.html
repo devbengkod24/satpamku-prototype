@@ -3,19 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Daftar CCTV · Satpamku Portal Pelanggan</title>
+  <title>Daftar CCTV · Satpamku</title>
   <link rel="stylesheet" href="./shared/udinus/fonts.css">
   <link rel="stylesheet" href="./shared/udinus/styles.css">
   <link rel="stylesheet" href="./shared/user-portal.css">
 </head>
 <body class="ud-root">
   <div class="app">
+    <input type="checkbox" id="navToggle" class="nav-toggle" aria-hidden="true">
+    <label for="navToggle" class="side-backdrop" aria-label="Tutup menu"></label>
     <aside class="side">
       <div class="brand">
         <div class="brand-mark">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
         </div>
         <div><b>Satpamku</b><small>Portal Pelanggan</small></div>
+        <label for="navToggle" class="side-close" aria-label="Tutup menu">✕</label>
       </div>
       <nav class="nav" aria-label="Menu utama">
         <a href="user-beranda.html">
@@ -59,6 +62,9 @@
 
     <div class="main">
       <header class="top">
+        <label for="navToggle" class="menu-btn" aria-label="Buka menu navigasi">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </label>
         <nav aria-label="Breadcrumb" class="ud-breadcrumb">
           <ol>
             <li><a href="user-beranda.html">Portal User</a> <span class="sep">›</span></li>
@@ -66,7 +72,6 @@
           </ol>
         </nav>
         <div class="demo-bar">
-          <span class="b warn plain">Data dummy</span>
         </div>
         <div class="me">
           <div class="av">BS</div>
@@ -88,113 +93,140 @@
               </div>
               <div class="ud-section-title__label"><h2>Daftar CCTV</h2></div>
             </div>
-            <p>Kelola kamera milik sendiri, cek koneksi RTSP otomatis, gambar zona terlarang, dan atur detektor AI sesuai paket.</p>
+            <p>Pratinjau memakai snapshot berkala. Klik Putar Live untuk siaran langsung.</p>
           </div>
           <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step1">
             <span class="ud-btn__label">
               <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-              Tambah Kamera
+              Tambah kamera
             </span>
           </a>
         </div>
 
-        <div class="callout mb">
-          <div class="callout-main">
-            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <div>
-              <b>Ringkasan Slot Kamera:</b> <b>1 Slot Gratis (Dasar / CPU)</b> dipakai oleh <b>Pintu Depan</b>, dan <b>2 kamera berbayar (Paket Pro · GPU)</b> dipakai oleh <b>Kasir</b> &amp; <b>Gudang Stok</b>. Tambah kamera baru langsung melewati cek RTSP otomatis tanpa review manual admin.
-            </div>
+        <div class="css-tabs cam-tabs">
+          <input type="radio" name="camTab" id="camTabAll" checked>
+          <input type="radio" name="camTab" id="camTabOwn">
+          <input type="radio" name="camTab" id="camTabShared">
+
+          <div class="css-tab-bar" role="tablist" aria-label="Filter kepemilikan kamera">
+            <label for="camTabAll">Semua</label>
+            <label for="camTabOwn">Kamera saya</label>
+            <label for="camTabShared">Dibagikan ke saya</label>
           </div>
-          <a class="btn-ghost" href="user-berbagi.html">Lihat Kamera Dibagikan ›</a>
-        </div>
 
-        <div class="camgrid">
-          <!-- Kamera 1: Kasir (Pro GPU) -->
-          <article class="card cam">
-            <div class="thumb">
-              <span class="lbl live">LIVE</span>
-              <svg class="ic ph" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-              <span class="ts">C-101</span>
-            </div>
-            <div class="spread mt-sm">
-              <h4>Kasir</h4>
-              <span class="b ok">Online</span>
-            </div>
-            <div class="spread">
-              <span class="mini">Lantai 1</span>
-              <span class="b info plain">Paket Pro (GPU)</span>
-            </div>
-            <div class="kv">
-              <div>FPS<b>15</b></div>
-              <div>Detektor<b>3 aktif</b></div>
-              <div>Zona<b>Belum</b></div>
-            </div>
-            <div class="mini mono">rtsp://***@192.168.1.10:554/stream1</div>
-            <div class="row mt">
-              <a class="btn-ghost" href="#live-c101">▶ Live</a>
-              <a class="btn-ghost" href="#detail-c101">Zona &amp; Detektor</a>
-              <a class="btn-ghost" href="#edit-c101">Edit</a>
-              <a class="btn-ghost err" href="#hapus-c101">Hapus</a>
-            </div>
-          </article>
+          <div class="camgrid">
+            <!-- Kamera 1: Kasir (Pro GPU) -->
+            <article class="card cam" data-owner="own">
+              <div class="thumb snap">
+                <a class="thumb-play" href="#live-c101" aria-label="Putar siaran langsung Kasir">
+                  <span class="thumb-play__btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    Putar Live
+                  </span>
+                </a>
+              </div>
+              <div class="cam-head">
+                <h4>Kasir</h4>
+                <span class="b ok">Online</span>
+              </div>
+              <div class="cam-meta">
+                <span class="mini">Uptime 336 jam</span>
+              </div>
+              <div class="kv kv-2">
+                <div>Detektor<b>3 aktif</b></div>
+                <div>Zona<b>Belum diatur</b></div>
+              </div>
+              <div class="cam-actions">
+                <a class="btn-ghost cam-act-main" href="#detail-c101"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Zona &amp; Detektor</a>
+                <a class="btn-ghost" href="#edit-c101"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit</a>
+                <a class="btn-ghost err" href="#hapus-c101"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>Hapus</a>
+              </div>
+            </article>
 
-          <!-- Kamera 2: Pintu Depan (Gratis Dasar CPU) -->
-          <article class="card cam">
-            <div class="thumb">
-              <span class="lbl live">LIVE</span>
-              <svg class="ic ph" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-              <span class="ts">C-102</span>
-            </div>
-            <div class="spread mt-sm">
-              <h4>Pintu Depan</h4>
-              <span class="b ok">Online</span>
-            </div>
-            <div class="spread">
-              <span class="mini">Teras · Dibagikan ke 2 orang</span>
-              <span class="b ok plain">Gratis · Dasar (CPU)</span>
-            </div>
-            <div class="kv">
-              <div>FPS<b>15</b></div>
-              <div>Detektor<b>2 aktif</b></div>
-              <div>Zona<b>Terpasang</b></div>
-            </div>
-            <div class="mini mono">rtsp://***@192.168.1.11:554/stream1</div>
-            <div class="row mt">
-              <a class="btn-ghost" href="#live-c102">▶ Live</a>
-              <a class="btn-ghost" href="#detail-c102">Zona &amp; Detektor</a>
-              <a class="btn-ghost" href="#edit-c102">Edit</a>
-              <a class="btn-ghost err" href="#hapus-c102">Hapus</a>
-            </div>
-          </article>
+            <!-- Kamera 2: Pintu Depan (Gratis Dasar CPU) -->
+            <article class="card cam" data-owner="own">
+              <div class="thumb snap">
+                <a class="thumb-play" href="#live-c102" aria-label="Putar siaran langsung Pintu Depan">
+                  <span class="thumb-play__btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    Putar Live
+                  </span>
+                </a>
+              </div>
+              <div class="cam-head">
+                <h4>Pintu Depan</h4>
+                <span class="b ok">Online</span>
+              </div>
+              <div class="cam-meta">
+                <span class="mini">Uptime 216 jam</span>
+              </div>
+              <div class="kv kv-2">
+                <div>Detektor<b>2 aktif</b></div>
+                <div>Zona<b>Terpasang</b></div>
+              </div>
+              <div class="cam-actions">
+                <a class="btn-ghost cam-act-main" href="#detail-c102"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Zona &amp; Detektor</a>
+                <a class="btn-ghost" href="#edit-c102"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit</a>
+                <a class="btn-ghost err" href="#hapus-c102"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>Hapus</a>
+              </div>
+            </article>
 
-          <!-- Kamera 3: Gudang Stok (Offline Pro GPU) -->
-          <article class="card cam">
-            <div class="thumb off">
-              <span class="lbl">Tidak ada sinyal</span>
-              <svg class="ic ph" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.66 6H14a2 2 0 0 1 2 2v2.5l5.248-3.062A.5.5 0 0 1 22 7.87v8.196"/><path d="M16 16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"/><path d="m2 2 20 20"/></svg>
-              <span class="ts">C-103</span>
-            </div>
-            <div class="spread mt-sm">
-              <h4>Gudang Stok</h4>
-              <span class="b err">Offline</span>
-            </div>
-            <div class="spread">
-              <span class="mini">Belakang · Terakhir 27 mnt lalu</span>
-              <span class="b info plain">Paket Pro (GPU)</span>
-            </div>
-            <div class="kv">
-              <div>FPS<b>0</b></div>
-              <div>Detektor<b>3 aktif</b></div>
-              <div>Zona<b>Terpasang</b></div>
-            </div>
-            <div class="mini mono">rtsp://***@192.168.1.12:554/stream1</div>
-            <div class="row mt">
-              <a class="btn-ghost" href="#live-c103">Status</a>
-              <a class="btn-ghost" href="#detail-c101">Zona &amp; Detektor</a>
-              <a class="btn-ghost" href="#edit-c103">Edit / Cek RTSP</a>
-              <a class="btn-ghost err" href="#hapus-c101">Hapus</a>
-            </div>
-          </article>
+            <!-- Kamera 3: Gudang Stok (Offline Pro GPU) -->
+            <article class="card cam" data-owner="own">
+              <div class="thumb off">
+                <span class="lbl">Tidak ada sinyal</span>
+                <a class="thumb-play" href="#edit-c103" aria-label="Cek koneksi RTSP Gudang Stok">
+                  <span class="thumb-play__btn">
+                    <svg class="ic" style="fill:none;stroke:currentColor;stroke-width:2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                    Cek RTSP
+                  </span>
+                </a>
+              </div>
+              <div class="cam-head">
+                <h4>Gudang Stok</h4>
+                <span class="b err">Offline</span>
+              </div>
+              <div class="cam-meta">
+                <span class="mini">Uptime 0 jam</span>
+              </div>
+              <div class="kv kv-2">
+                <div>Detektor<b>3 aktif</b></div>
+                <div>Zona<b>Terpasang</b></div>
+              </div>
+              <div class="cam-actions">
+                <a class="btn-ghost cam-act-main" href="#detail-c101"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>Zona &amp; Detektor</a>
+                <a class="btn-ghost" href="#edit-c103"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>Edit</a>
+                <a class="btn-ghost err" href="#hapus-c101"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>Hapus</a>
+              </div>
+            </article>
+
+            <!-- Kamera 4: Gerbang Utama (Dibagikan ke Saya) -->
+            <article class="card cam" data-owner="shared">
+              <div class="thumb snap">
+                <a class="thumb-play" href="#live-c201" aria-label="Putar siaran langsung Gerbang Utama">
+                  <span class="thumb-play__btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    Putar Live
+                  </span>
+                </a>
+              </div>
+              <div class="cam-head">
+                <h4>Gerbang Utama</h4>
+                <span class="b ok">Online</span>
+              </div>
+              <div class="cam-meta">
+                <span class="mini">Uptime 480 jam</span>
+              </div>
+              <div class="kv kv-2">
+                <div>Pemilik<b>PT Sinar Logistik</b></div>
+                <div>Akses<b>Live &amp; Alert</b></div>
+              </div>
+              <div class="cam-actions">
+                <a class="btn-ghost cam-act-main" href="user-riwayat.html#detail-e9020"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Lihat alert</a>
+                <a class="btn-ghost err" href="#leave-sh03"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>Keluar</a>
+              </div>
+            </article>
+          </div>
         </div>
       </main>
     </div>
@@ -206,32 +238,32 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="w1Title">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2 id="w1Title">Tambah Kamera CCTV</h2>
-      <p class="ud-modal__desc">Hubungkan kamera lewat cek RTSP otomatis tanpa menunggu persetujuan manual admin.</p>
+      <h2 id="w1Title">Tambah kamera CCTV</h2>
+      <p class="ud-modal__desc">Isi detail kamera dan alamat RTSP untuk menguji koneksi.</p>
       <div class="stepper">
-        <div class="step on"><span class="step-num">1</span>Info &amp; URL RTSP</div>
-        <div class="step"><span class="step-num">2</span>Cek RTSP Otomatis</div>
-        <div class="step"><span class="step-num">3</span>Zona &amp; Aktifkan</div>
+        <div class="step on"><span class="step-num">1</span>Info dan URL RTSP</div>
+        <div class="step"><span class="step-num">2</span>Cek koneksi RTSP</div>
+        <div class="step"><span class="step-num">3</span>Zona dan aktivasi</div>
       </div>
       <div class="grid g2">
         <div class="ud-field">
           <label for="wNama">Nama kamera</label>
-          <input class="ud-input" id="wNama" value="Parkir Motor" placeholder="Contoh: Parkir Motor / Teras">
+          <input class="ud-input" id="wNama" value="Parkir Motor" placeholder="Contoh: Parkir Motor atau Teras">
         </div>
         <div class="ud-field">
           <label for="wLokasi">Lokasi pemasangan</label>
-          <input class="ud-input" id="wLokasi" value="Halaman Samping" placeholder="Contoh: Lantai 1 / Gerbang">
+          <input class="ud-input" id="wLokasi" value="Halaman Samping" placeholder="Contoh: Lantai 1 atau Gerbang">
         </div>
       </div>
       <div class="ud-field">
         <label for="wRtsp">URL RTSP kamera</label>
         <input class="ud-input mono" id="wRtsp" value="rtsp://admin:rahasia123@192.168.1.25:554/stream1">
-        <span class="mini">Panduan format umum: <span class="mono">rtsp://user:pass@IP:554/stream1</span> (Hikvision: <span class="mono">/Streaming/Channels/101</span>, Dahua: <span class="mono">/cam/realmonitor</span>). Password disimpan terenkripsi.</span>
+        <span class="mini">Format umum: <span class="mono">rtsp://user:pass@IP:554/stream1</span>. Hikvision memakai <span class="mono">/Streaming/Channels/101</span>, Dahua memakai <span class="mono">/cam/realmonitor</span>. Password disimpan terenkripsi.</span>
       </div>
       <div class="mfoot">
         <a class="btn-ghost" href="#">Batal</a>
-        <a class="btn-ghost err" href="#wizard-step2-gagal">Pratinjau Hasil Gagal</a>
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step2"><span class="ud-btn__label">Lanjut: Cek Koneksi RTSP</span></a>
+        <a class="btn-ghost err" href="#wizard-step2-gagal">Uji kondisi gagal</a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step2"><span class="ud-btn__label">Cek koneksi RTSP</span></a>
       </div>
     </div>
   </div>
@@ -241,39 +273,39 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="w2Title">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2 id="w2Title">Tambah Kamera CCTV · Hasil Cek Otomatis</h2>
-      <p class="ud-modal__desc">Sistem menjalankan uji koneksi otomatis (ffprobe + 1 frame snapshot).</p>
+      <h2 id="w2Title">Hasil cek RTSP</h2>
+      <p class="ud-modal__desc">Sistem menguji koneksi kamera dan mengambil satu gambar pratinjau.</p>
       <div class="stepper">
-        <div class="step done"><span class="step-num">✓</span>Info &amp; URL RTSP</div>
-        <div class="step on"><span class="step-num">2</span>Cek RTSP Otomatis</div>
-        <div class="step"><span class="step-num">3</span>Zona &amp; Aktifkan</div>
+        <div class="step done"><span class="step-num">✓</span>Info dan URL RTSP</div>
+        <div class="step on"><span class="step-num">2</span>Cek koneksi RTSP</div>
+        <div class="step"><span class="step-num">3</span>Zona dan aktivasi</div>
       </div>
       <div class="callout mb">
         <div class="callout-main">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-          <div><b>Koneksi RTSP berhasil diverifikasi otomatis.</b> Kamera siap dipasang tanpa menunggu review admin.</div>
+          <div>Koneksi RTSP terhubung. Kamera siap diaktifkan.</div>
         </div>
       </div>
       <div class="grid g2">
         <div>
           <div class="thumb">
-            <span class="lbl live">Snapshot Uji · Lolos</span>
+            <span class="lbl live">Pratinjau · Terhubung</span>
             <svg class="ic ph" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
             <span class="ts">H.264 · 1920×1080 · 15 fps</span>
           </div>
           <div class="mini mono mt-sm">rtsp://***@192.168.1.25:554/stream1</div>
         </div>
         <div>
-          <b style="font-size:13px">Rincian Cek Otomatis</b>
+          <b style="font-size:13px">Rincian pengecekan</b>
           <div class="swl"><span>✓ Format URL RTSP</span><span class="b ok">Valid</span></div>
-          <div class="swl"><span>✓ Koneksi &amp; Port</span><span class="mini">Terbuka dalam 0,68 dtk</span></div>
-          <div class="swl"><span>✓ Codec &amp; Resolusi</span><span class="mini">H.264 · 1920×1080</span></div>
-          <div class="swl"><span>✓ FPS &amp; Snapshot</span><span class="mini">15 fps · 1 frame diambil</span></div>
+          <div class="swl"><span>✓ Koneksi dan port</span><span class="mini">Terbuka dalam 0,68 detik</span></div>
+          <div class="swl"><span>✓ Codec dan resolusi</span><span class="mini">H.264 · 1920×1080</span></div>
+          <div class="swl"><span>✓ FPS dan pratinjau</span><span class="mini">15 fps · 1 gambar diambil</span></div>
         </div>
       </div>
       <div class="mfoot">
-        <a class="btn-ghost" href="#wizard-step1">← Ubah URL RTSP</a>
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step3"><span class="ud-btn__label">Lanjut: Zona &amp; Aktivasi</span></a>
+        <a class="btn-ghost" href="#wizard-step1"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Ubah URL RTSP</a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step3"><span class="ud-btn__label">Lanjut ke zona</span></a>
       </div>
     </div>
   </div>
@@ -283,28 +315,28 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="w2gTitle">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2 id="w2gTitle">Tambah Kamera CCTV · Cek RTSP Gagal</h2>
-      <p class="ud-modal__desc">Contoh tampilan ketika koneksi kamera tidak dapat dijangkau.</p>
+      <h2 id="w2gTitle">Cek RTSP gagal</h2>
+      <p class="ud-modal__desc">Kamera tidak merespons uji koneksi.</p>
       <div class="stepper">
-        <div class="step done"><span class="step-num">✓</span>Info &amp; URL RTSP</div>
-        <div class="step on"><span class="step-num">2</span>Cek RTSP Otomatis</div>
-        <div class="step"><span class="step-num">3</span>Zona &amp; Aktifkan</div>
+        <div class="step done"><span class="step-num">✓</span>Info dan URL RTSP</div>
+        <div class="step on"><span class="step-num">2</span>Cek koneksi RTSP</div>
+        <div class="step"><span class="step-num">3</span>Zona dan aktivasi</div>
       </div>
       <div class="callout err mb">
         <div class="callout-main">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
           <div>
-            <b>Koneksi timeout (10 dtk): port RTSP tidak dapat dijangkau.</b>
-            <div>Saran perbaikan: Pastikan kamera menyala, port 554 terbuka / port forwarding aktif, dan username/password RTSP benar lalu tes ulang.</div>
+            <b>Koneksi habis waktu setelah 10 detik.</b>
+            <div>Pastikan kamera menyala, port 554 terbuka, serta username dan password RTSP sudah benar.</div>
           </div>
         </div>
       </div>
       <div class="swl"><span>✓ Format URL RTSP</span><span class="b ok">Valid</span></div>
-      <div class="swl"><span>✕ Koneksi &amp; Port</span><span class="b err">Timeout 10 dtk (port tertutup?)</span></div>
-      <div class="swl"><span>— Codec &amp; Resolusi</span><span class="mini">Belum dicek</span></div>
+      <div class="swl"><span>✕ Koneksi dan port</span><span class="b err">Habis waktu 10 detik</span></div>
+      <div class="swl"><span>- Codec dan resolusi</span><span class="mini">Belum dicek</span></div>
       <div class="mfoot">
-        <a class="btn-ghost" href="#wizard-step1">← Perbaiki URL RTSP</a>
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step2"><span class="ud-btn__label">Simulasikan Lolos</span></a>
+        <a class="btn-ghost" href="#wizard-step1"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Perbaiki URL RTSP</a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step2"><span class="ud-btn__label">Coba cek ulang</span></a>
       </div>
     </div>
   </div>
@@ -314,12 +346,12 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="w3Title">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2 id="w3Title">Tambah Kamera CCTV · Zona &amp; Aktivasi</h2>
-      <p class="ud-modal__desc">Tandai area terlarang (opsional, bisa diatur kapan saja) lalu aktifkan kamera.</p>
+      <h2 id="w3Title">Zona dan aktivasi</h2>
+      <p class="ud-modal__desc">Gambar area terlarang jika perlu, lalu aktifkan kamera.</p>
       <div class="stepper">
-        <div class="step done"><span class="step-num">✓</span>Info &amp; URL RTSP</div>
-        <div class="step done"><span class="step-num">✓</span>Cek RTSP Otomatis</div>
-        <div class="step on"><span class="step-num">3</span>Zona &amp; Aktifkan</div>
+        <div class="step done"><span class="step-num">✓</span>Info dan URL RTSP</div>
+        <div class="step done"><span class="step-num">✓</span>Cek koneksi RTSP</div>
+        <div class="step on"><span class="step-num">3</span>Zona dan aktivasi</div>
       </div>
       <div class="zone-stage mb">
         <svg class="zone-svg" viewBox="0 0 640 360" aria-label="Pratinjau poligon zona">
@@ -329,28 +361,20 @@
           <circle cx="580" cy="320" r="6" fill="#fff" stroke="#114d91" stroke-width="3"/>
           <circle cx="60" cy="320" r="6" fill="#fff" stroke="#114d91" stroke-width="3"/>
         </svg>
-        <span class="lbl">Zona Terlarang (Opsional · Koordinat 0..1)</span>
+        <span class="lbl">Zona terlarang (opsional)</span>
         <span class="ts">Parkir Motor · Halaman Samping</span>
       </div>
       <div class="callout warn mb">
         <div class="callout-main">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
           <div>
-            <b>Slot 1 Kamera Gratis Sudah Terpakai (Pintu Depan)</b>
-            <div>Menambah kamera ke-4 pada akun <b>Paket Pro</b> dikenakan biaya prorata sisa bulan ini (estimasi <b>Rp 107.500</b> untuk 25 hari sisa, selanjutnya <b>Rp 129.000/bulan</b>).</div>
+            <b>Slot gratis sudah dipakai oleh Pintu Depan.</b>
+            <div>Menambah kamera ke-4 pada Paket Pro dikenakan biaya prorata Rp 107.500 untuk 25 hari sisa bulan ini, lalu Rp 129.000 per bulan.</div>
           </div>
         </div>
       </div>
-      <details class="ud-det">
-        <summary><span>Jika ini kamera ke-1 (slot gratis masih kosong)</span><span class="mini">Lihat ▾</span></summary>
-        <div class="callout gold mt-sm">
-          <div class="callout-main">
-            <div><b>Kamera ke-1 Gratis Selamanya (Dasar / CPU):</b> Langsung aktif dengan ZoneGuard &amp; BehaviorGuard tanpa pembayaran.</div>
-          </div>
-        </div>
-      </details>
       <div class="mfoot">
-        <a class="btn-ghost" href="#wizard-step2">← Kembali</a>
+        <a class="btn-ghost" href="#wizard-step2"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Kembali</a>
         <a class="ud-btn ud-btn--primary ud-btn--sm" href="user-paket.html"><span class="ud-btn__label">Lanjut ke Paket &amp; Tagihan</span></a>
       </div>
     </div>
@@ -364,15 +388,15 @@
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
       <div class="spread">
         <div>
-          <h2 id="d102Title">Pintu Depan · Zona &amp; Detektor AI</h2>
-          <p class="ud-modal__desc">Teras · <span class="b ok plain">Gratis · Dasar (CPU)</span> · Koordinat zona tersimpan ternormalisasi (0..1)</p>
+          <h2 id="d102Title">Pintu Depan · Zona dan detektor AI</h2>
+          <p class="ud-modal__desc">Teras · <span class="b ok plain">Gratis · Dasar (CPU)</span></p>
         </div>
       </div>
 
       <div class="grid g2 mt">
         <div>
-          <b style="font-size:14px">Editor Poligon Zona Terlarang (ZoneGuard)</b>
-          <div class="mini mb">Area terlarang aktif saat orang memasuki batas poligon kuning.</div>
+          <b style="font-size:14px">Zona terlarang (ZoneGuard)</b>
+          <div class="mini mb">Alarm berbunyi saat orang masuk ke area kuning.</div>
           <div class="zone-stage">
             <svg class="zone-svg" viewBox="0 0 640 360" aria-label="Poligon zona Pintu Depan">
               <polygon points="90,185 550,185 588,316 52,316" fill="rgba(243,188,69,0.28)" stroke="#f3bc45" stroke-width="3"/>
@@ -381,18 +405,18 @@
               <circle cx="588" cy="316" r="7" fill="#fff" stroke="#114d91" stroke-width="3"/>
               <circle cx="52" cy="316" r="7" fill="#fff" stroke="#114d91" stroke-width="3"/>
             </svg>
-            <span class="lbl">4 titik vertex aktif</span>
-            <span class="ts">ROI · (0.14,0.52) … (0.08,0.88)</span>
+            <span class="lbl">4 titik aktif</span>
+            <span class="ts">Pintu Depan · Teras</span>
           </div>
           <div class="row mt-sm">
-            <a class="btn-ghost" href="#detail-c102">Reset Poligon</a>
-            <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan Zona</span></a>
+            <a class="btn-ghost" href="#detail-c102">Reset zona</a>
+            <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan zona</span></a>
           </div>
         </div>
 
         <div>
-          <b style="font-size:14px">Detektor AI Kamera Ini</b>
-          <div class="mini mb">Nyalakan atau matikan detektor yang termasuk dalam tier kamera.</div>
+          <b style="font-size:14px">Detektor AI</b>
+          <div class="mini mb">Pilih detektor yang aktif di kamera ini.</div>
 
           <div class="swl">
             <div><b>ZoneGuard (Zona Pagar)</b><div class="mini">Alarm saat orang masuk zona terlarang</div></div>
@@ -413,15 +437,15 @@
 
           <div class="swl det-locked">
             <div>
-              <b>🔒 VadCLIP (4 Kategori Anomali)</b>
-              <div class="mini">Perkelahian, penyerangan, pencurian, vandalisme · Butuh <b>Paket Pro (GPU)</b></div>
+              <b class="row" style="gap:6px"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>VadCLIP (4 kategori anomali)</b>
+              <div class="mini">Perkelahian, penyerangan, pencurian, vandalisme · Butuh Paket Pro</div>
             </div>
             <a class="btn-ghost" href="user-paket.html">Upgrade</a>
           </div>
           <div class="swl det-locked">
             <div>
-              <b>🔒 Tebak Pelaku (OSNet Re-ID)</b>
-              <div class="mini">Foto crop &amp; ID terduga pelaku · Butuh <b>Paket Bisnis (GPU)</b></div>
+              <b class="row" style="gap:6px"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Tebak Pelaku (OSNet Re-ID)</b>
+              <div class="mini">Potongan foto dan ID terduga pelaku · Butuh Paket Bisnis</div>
             </div>
             <a class="btn-ghost" href="user-paket.html">Upgrade</a>
           </div>
@@ -439,32 +463,32 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="d101Title">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2 id="d101Title">Kasir · Zona &amp; Detektor AI</h2>
+      <h2 id="d101Title">Kasir · Zona dan detektor AI</h2>
       <p class="ud-modal__desc">Lantai 1 · <span class="b info plain">Paket Pro (GPU)</span></p>
       <div class="grid g2 mt">
         <div>
-          <b style="font-size:14px">Editor Poligon Zona Terlarang</b>
-          <div class="mini mb">Belum ada zona terpasang pada kamera Kasir.</div>
+          <b style="font-size:14px">Zona terlarang (ZoneGuard)</b>
+          <div class="mini mb">Belum ada zona pada kamera Kasir.</div>
           <div class="zone-stage">
-            <span class="lbl">Klik area frame untuk menambahkan titik poligon</span>
+            <span class="lbl">Klik area gambar untuk menambah titik zona</span>
             <span class="ts">Kasir · Lantai 1</span>
           </div>
         </div>
         <div>
-          <b style="font-size:14px">Detektor AI Kamera Ini</b>
+          <b style="font-size:14px">Detektor AI</b>
           <div class="swl"><div><b>ZoneGuard (Zona Pagar)</b></div><label class="switch"><input type="checkbox"><span></span></label></div>
           <div class="swl"><div><b>BehaviorGuard · Running</b></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
           <div class="swl"><div><b>BehaviorGuard · Loitering</b></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
           <div class="swl"><div><b>BehaviorGuard · Crowded</b></div><label class="switch"><input type="checkbox"><span></span></label></div>
-          <div class="swl"><div><b>VadCLIP (4 Kategori Anomali)</b><div class="mini">Aktif di server GPU (Paket Pro)</div></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="swl"><div><b>VadCLIP (4 kategori anomali)</b><div class="mini">Aktif di Paket Pro</div></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
           <div class="swl det-locked">
-            <div><b>🔒 Tebak Pelaku (OSNet Re-ID)</b><div class="mini">Butuh <b>Paket Bisnis (GPU)</b></div></div>
+            <div><b class="row" style="gap:6px"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Tebak Pelaku (OSNet Re-ID)</b><div class="mini">Butuh Paket Bisnis</div></div>
             <a class="btn-ghost" href="user-paket.html">Upgrade</a>
           </div>
         </div>
       </div>
       <div class="mfoot">
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan Pengaturan</span></a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan pengaturan</span></a>
       </div>
     </div>
   </div>
@@ -475,8 +499,7 @@
     <div class="ud-modal wide" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
       <h2>Live View · Kasir</h2>
-      <p class="ud-modal__desc">Lantai 1 · Paket Pro (GPU) · WebRTC MediaMTX</p>
-      <div class="thumb mt"><span class="lbl live">LIVE · WebRTC</span><span class="ts">2026-12-06 15:21:08</span></div>
+      <div class="thumb mt"><span class="lbl live">LIVE</span><span class="ts">2026-12-06 15:21:08</span></div>
       <div class="mfoot"><a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a></div>
     </div>
   </div>
@@ -486,8 +509,7 @@
     <div class="ud-modal wide" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
       <h2>Live View · Pintu Depan</h2>
-      <p class="ud-modal__desc">Teras · Slot Gratis (Dasar / CPU) · WebRTC MediaMTX</p>
-      <div class="thumb mt"><span class="lbl live">LIVE · WebRTC</span><span class="ts">2026-12-06 15:21:08</span></div>
+      <div class="thumb mt"><span class="lbl live">LIVE</span><span class="ts">2026-12-06 15:21:08</span></div>
       <div class="mfoot"><a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a></div>
     </div>
   </div>
@@ -497,8 +519,8 @@
     <div class="ud-modal wide" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
       <h2>Live View · Gudang Stok</h2>
-      <p class="ud-modal__desc">Belakang · Kamera sedang tidak mengirim sinyal RTSP.</p>
-      <div class="thumb off mt"><span class="lbl">Tidak ada sinyal</span><span class="ts">Terakhir aktif 27 mnt lalu</span></div>
+      <p class="ud-modal__desc">Belakang · Kamera tidak mengirim sinyal RTSP.</p>
+      <div class="thumb off mt"><span class="lbl">Tidak ada sinyal</span><span class="ts">Terakhir aktif 27 menit lalu</span></div>
       <div class="mfoot">
         <a class="btn-ghost" href="#edit-c103">Perbarui URL RTSP</a>
         <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a>
@@ -510,17 +532,17 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2>Edit Kamera · Kasir</h2>
-      <p class="ud-modal__desc">URL RTSP tersimpan terenkripsi dan tidak pernah ditampilkan utuh.</p>
+      <h2>Edit kamera · Kasir</h2>
+      <p class="ud-modal__desc">URL RTSP disimpan terenkripsi dan tidak ditampilkan utuh.</p>
       <div class="mt">
         <div class="ud-field"><label>Nama kamera</label><input class="ud-input" value="Kasir"></div>
         <div class="ud-field"><label>Lokasi</label><input class="ud-input" value="Lantai 1"></div>
-        <div class="ud-field"><label>URL RTSP tersimpan (tersamar)</label><input class="ud-input mono" value="rtsp://***@192.168.1.10:554/stream1" readonly style="background:var(--gray-50)"></div>
-        <div class="ud-field"><label>URL RTSP baru (opsional — diuji otomatis sebelum disimpan)</label><input class="ud-input mono" placeholder="Kosongkan jika tidak berubah"></div>
+        <div class="ud-field"><label>URL RTSP tersimpan</label><input class="ud-input mono" value="rtsp://***@192.168.1.10:554/stream1" readonly style="background:var(--gray-50)"></div>
+        <div class="ud-field"><label>URL RTSP baru (opsional, diuji sebelum disimpan)</label><input class="ud-input mono" placeholder="Kosongkan jika tidak berubah"></div>
       </div>
       <div class="mfoot">
         <a class="btn-ghost" href="#">Batal</a>
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan Perubahan</span></a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan perubahan</span></a>
       </div>
     </div>
   </div>
@@ -529,17 +551,17 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2>Edit Kamera · Pintu Depan</h2>
-      <p class="ud-modal__desc">URL RTSP tersimpan terenkripsi dan tidak pernah ditampilkan utuh.</p>
+      <h2>Edit kamera · Pintu Depan</h2>
+      <p class="ud-modal__desc">URL RTSP disimpan terenkripsi dan tidak ditampilkan utuh.</p>
       <div class="mt">
         <div class="ud-field"><label>Nama kamera</label><input class="ud-input" value="Pintu Depan"></div>
         <div class="ud-field"><label>Lokasi</label><input class="ud-input" value="Teras"></div>
-        <div class="ud-field"><label>URL RTSP tersimpan (tersamar)</label><input class="ud-input mono" value="rtsp://***@192.168.1.11:554/stream1" readonly style="background:var(--gray-50)"></div>
-        <div class="ud-field"><label>URL RTSP baru (opsional — diuji otomatis sebelum disimpan)</label><input class="ud-input mono" placeholder="Kosongkan jika tidak berubah"></div>
+        <div class="ud-field"><label>URL RTSP tersimpan</label><input class="ud-input mono" value="rtsp://***@192.168.1.11:554/stream1" readonly style="background:var(--gray-50)"></div>
+        <div class="ud-field"><label>URL RTSP baru (opsional, diuji sebelum disimpan)</label><input class="ud-input mono" placeholder="Kosongkan jika tidak berubah"></div>
       </div>
       <div class="mfoot">
         <a class="btn-ghost" href="#">Batal</a>
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan Perubahan</span></a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Simpan perubahan</span></a>
       </div>
     </div>
   </div>
@@ -548,17 +570,17 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2>Edit &amp; Cek Ulang · Gudang Stok</h2>
+      <h2>Cek ulang RTSP · Gudang Stok</h2>
       <p class="ud-modal__desc">Perbarui URL RTSP bila IP atau kredensial kamera berubah.</p>
       <div class="mt">
         <div class="ud-field"><label>Nama kamera</label><input class="ud-input" value="Gudang Stok"></div>
         <div class="ud-field"><label>Lokasi</label><input class="ud-input" value="Belakang"></div>
-        <div class="ud-field"><label>URL RTSP tersimpan (tersamar)</label><input class="ud-input mono" value="rtsp://***@192.168.1.12:554/stream1" readonly style="background:var(--gray-50)"></div>
+        <div class="ud-field"><label>URL RTSP tersimpan</label><input class="ud-input mono" value="rtsp://***@192.168.1.12:554/stream1" readonly style="background:var(--gray-50)"></div>
         <div class="ud-field"><label>URL RTSP baru</label><input class="ud-input mono" placeholder="rtsp://user:pass@IP:554/stream1"></div>
       </div>
       <div class="mfoot">
         <a class="btn-ghost" href="#">Batal</a>
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step2"><span class="ud-btn__label">Cek Ulang &amp; Simpan</span></a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#wizard-step2"><span class="ud-btn__label">Cek ulang dan simpan</span></a>
       </div>
     </div>
   </div>
@@ -567,11 +589,11 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2>Hapus kamera "Kasir"?</h2>
-      <p class="ud-modal__desc">Stream pada AI worker akan dihentikan dan seluruh akses Share Cam untuk kamera ini akan otomatis dicabut.</p>
+      <h2>Hapus kamera Kasir?</h2>
+      <p class="ud-modal__desc">Pemantauan kamera Kasir akan dihentikan dan semua akses berbagi untuk kamera ini ikut dicabut.</p>
       <div class="mfoot">
         <a class="btn-ghost" href="#">Batal</a>
-        <a class="btn-ghost err" href="#">Ya, Hapus Kamera</a>
+        <a class="btn-ghost err" href="#">Hapus kamera</a>
       </div>
     </div>
   </div>
@@ -580,11 +602,34 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2>Hapus kamera "Pintu Depan"?</h2>
-      <p class="ud-modal__desc">Stream pada AI worker akan dihentikan dan akses <b>2 penerima Share Cam</b> (Hadi Wibowo &amp; Sari Puspita) pada kamera ini akan otomatis dicabut.</p>
+      <h2>Hapus kamera Pintu Depan?</h2>
+      <p class="ud-modal__desc">Pemantauan kamera Pintu Depan akan dihentikan. Akses berbagi milik Hadi Wibowo dan Sari Puspita ikut dicabut.</p>
       <div class="mfoot">
         <a class="btn-ghost" href="#">Batal</a>
-        <a class="btn-ghost err" href="#">Ya, Hapus Kamera</a>
+        <a class="btn-ghost err" href="#">Hapus kamera</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="ud-backdrop" id="live-c201">
+    <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
+    <div class="ud-modal wide" role="dialog" aria-modal="true">
+      <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
+      <h2>Live View · Gerbang Utama</h2>
+      <div class="thumb mt"><span class="lbl live">LIVE</span><span class="ts">2026-12-06 15:22:10</span></div>
+      <div class="mfoot"><a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a></div>
+    </div>
+  </div>
+
+  <div class="ud-backdrop" id="leave-sh03">
+    <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
+    <div class="ud-modal mid" role="dialog" aria-modal="true">
+      <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
+      <h2>Keluar dari kamera Gerbang Utama?</h2>
+      <p class="ud-modal__desc">Anda tidak lagi menerima alert atau melihat Live View dari kamera milik PT Sinar Logistik.</p>
+      <div class="mfoot">
+        <a class="btn-ghost" href="#">Batal</a>
+        <a class="btn-ghost err" href="#">Keluar akses</a>
       </div>
     </div>
   </div>
