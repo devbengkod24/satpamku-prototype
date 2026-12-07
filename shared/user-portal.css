@@ -1458,6 +1458,961 @@ textarea.ud-input {
   font-variant-numeric: tabular-nums;
 }
 
+/* Paket & Tagihan Workspace Switcher (0 JS via :has(:target)) */
+.pkg-view-add {
+  display: none;
+}
+
+.pkg-workspace:has(.flow-step:target) .pkg-view-overview {
+  display: none;
+}
+
+.pkg-workspace:has(.flow-step:target) .pkg-view-add {
+  display: block;
+}
+
+.pkg-view-add .bento {
+  align-items: start;
+}
+
+.pkg-view-add .flow-wrap {
+  width: 100%;
+}
+
+.pkg-view-add .bento > .card {
+  height: auto;
+}
+
+/* 5-Step Add-Camera Stepper (adapted from reference) */
+.flow-stepper {
+  display: flex;
+  padding: 6px 4px 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.flow-st {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+}
+
+.flow-st:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: calc(50% + 16px);
+  right: calc(-50% + 16px);
+  height: 2px;
+  background: var(--gray-200);
+}
+
+.flow-st__dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--gray-100);
+  color: var(--gray-500);
+  border: 2px solid var(--gray-200);
+  position: relative;
+  z-index: 1;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+.flow-st__dot .ic-chk {
+  display: none;
+  width: 14px;
+  height: 14px;
+}
+
+.flow-st__lb {
+  font-size: 12px;
+  line-height: 16px;
+  margin-top: 6px;
+  color: var(--gray-500);
+  font-weight: 500;
+  text-align: center;
+}
+
+.flow-st:hover .flow-st__dot {
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+
+/* Active step states via :has(:target) */
+.flow-card:has(#tambah-kamera:target) .flow-st[data-step="1"] .flow-st__dot,
+.flow-card:has(#tambah-model:target) .flow-st[data-step="2"] .flow-st__dot,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="3"] .flow-st__dot,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="4"] .flow-st__dot {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(17, 77, 145, 0.14);
+}
+
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="5"] .flow-st__dot {
+  background: var(--ok);
+  color: #fff;
+  border-color: var(--ok);
+  box-shadow: 0 0 0 4px rgba(21, 128, 61, 0.16);
+}
+
+.flow-card:has(#tambah-kamera:target) .flow-st[data-step="1"] .flow-st__lb,
+.flow-card:has(#tambah-model:target) .flow-st[data-step="2"] .flow-st__lb,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="3"] .flow-st__lb,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="4"] .flow-st__lb {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="5"] .flow-st__lb {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+/* Done step states */
+.flow-card:has(#tambah-model:target) .flow-st[data-step="1"] .flow-st__dot,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="1"] .flow-st__dot,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="2"] .flow-st__dot,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="1"] .flow-st__dot,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="2"] .flow-st__dot,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="3"] .flow-st__dot,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="1"] .flow-st__dot,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="2"] .flow-st__dot,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="3"] .flow-st__dot,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="4"] .flow-st__dot {
+  background: #fff;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.flow-card:has(#tambah-model:target) .flow-st[data-step="1"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="1"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="2"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="1"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="2"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="3"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="1"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="2"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="3"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="4"] .flow-st__dot .st-n,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="5"] .flow-st__dot .st-n {
+  display: none;
+}
+
+.flow-card:has(#tambah-model:target) .flow-st[data-step="1"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="1"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="2"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="1"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="2"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="3"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="1"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="2"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="3"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="4"] .flow-st__dot .ic-chk,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="5"] .flow-st__dot .ic-chk {
+  display: block;
+}
+
+.flow-card:has(#tambah-model:target) .flow-st[data-step="1"]::after,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="1"]::after,
+.flow-card:has(#tambah-ringkasan:target) .flow-st[data-step="2"]::after,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="1"]::after,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="2"]::after,
+.flow-card:has(#tambah-bayar:target) .flow-st[data-step="3"]::after,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="1"]::after,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="2"]::after,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="3"]::after,
+.flow-card:has(#tambah-selesai:target) .flow-st[data-step="4"]::after {
+  background: var(--primary);
+}
+
+/* Flow step visibility */
+.flow-step {
+  display: none;
+  scroll-margin-top: 340px;
+}
+
+.flow-step:target {
+  display: block;
+}
+
+.flow-step__title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--primary-navy);
+  margin: 0 0 4px;
+}
+
+.flow-step__sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 16px;
+}
+
+/* Camera Item Box inside Flow */
+.flow-box {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+.flow-box__hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.flow-box__num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--info-bg);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.flow-box__hd b {
+  flex: 1;
+  font-size: 14.5px;
+  color: var(--primary-navy);
+}
+
+.flow-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.flow-hint svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.flow-test {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gray-100);
+}
+
+.flow-err {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: var(--err-bg);
+  border: 1px solid var(--red-200);
+  color: var(--err);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+/* Pure-CSS 3-state RTSP Test Toggle */
+.rtsp-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rtsp-st-idle,
+.rtsp-st-ok,
+.rtsp-st-fail {
+  display: none;
+}
+
+.flow-box:has(.rtsp-idle:checked) .rtsp-st-idle {
+  display: inline-flex;
+}
+
+.flow-box:has(.rtsp-ok:checked) .rtsp-st-ok {
+  display: inline-flex;
+}
+
+.flow-box:has(.rtsp-fail:checked) .rtsp-st-fail {
+  display: inline-flex;
+}
+
+.flow-box:has(.rtsp-fail:checked) .flow-err.rtsp-st-fail {
+  display: block;
+}
+
+.flow-box:has(.rtsp-fail:checked) .rtsp-url-input {
+  border-color: var(--red-400);
+  background: var(--err-bg);
+}
+
+.flow-add-btn {
+  width: 100%;
+  border: 1.5px dashed var(--primary-light);
+  background: #f4f8fd;
+  color: var(--primary);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 140ms, border-color 140ms;
+}
+
+.flow-add-btn:hover {
+  background: var(--info-bg);
+}
+
+.flow-extra-cam {
+  display: none;
+}
+
+#addFlowCam3:checked ~ .flow-extra-cam {
+  display: block;
+}
+
+#addFlowCam3:checked ~ .flow-add-btn {
+  display: none;
+}
+
+.cam-cnt-3 {
+  display: none;
+}
+
+#addFlowCam3:checked ~ .flow-foot .cam-cnt-2 {
+  display: none;
+}
+
+#addFlowCam3:checked ~ .flow-foot .cam-cnt-3 {
+  display: inline;
+}
+
+/* Step 2: Model Selection Cards (0 JS) */
+.model-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 140ms, background-color 140ms;
+}
+
+.model-opt:hover {
+  border-color: var(--primary-light);
+}
+
+.model-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.model-opt__cbx {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--gray-300);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #fff;
+  color: transparent;
+  transition: background-color 140ms, border-color 140ms;
+}
+
+.model-opt__cbx svg {
+  width: 13px;
+  height: 13px;
+}
+
+.model-opt__ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  transition: background-color 140ms, color 140ms;
+}
+
+.model-opt__txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.model-opt__txt b {
+  font-size: 13.5px;
+  color: var(--text-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.model-opt__txt span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.model-opt__price {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.model-opt__price b {
+  display: block;
+  font-size: 13px;
+  color: var(--primary-navy);
+}
+
+.model-opt__price small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.model-opt:has(input:checked) {
+  border-color: var(--primary);
+  background: #f1f6fc;
+}
+
+.model-opt:has(input:checked) .model-opt__cbx {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.model-opt:has(input:checked) .model-opt__ic {
+  background: var(--primary);
+  color: #fff;
+}
+
+.flow-subtot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px dashed var(--gray-200);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-subtot b {
+  color: var(--primary-navy);
+}
+
+/* Step 3 & 4: Invoice Table & Mid-Cycle Prorata Visual */
+table.inv-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+table.inv-tbl td {
+  padding: 6px 0;
+  vertical-align: top;
+}
+
+table.inv-tbl td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+table.inv-tbl tr.inv-cam td {
+  padding-top: 10px;
+  font-weight: 600;
+  color: var(--primary-navy);
+  border-top: 1px solid var(--gray-100);
+}
+
+table.inv-tbl tr.inv-cam:first-child td {
+  border-top: 0;
+  padding-top: 0;
+}
+
+table.inv-tbl tr.ln td:first-child {
+  padding-left: 14px;
+  color: var(--gray-700);
+}
+
+table.inv-tbl tr.tot td {
+  border-top: 2px solid var(--line);
+  padding-top: 10px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--primary);
+}
+
+.prorata-box {
+  background: var(--gray-50);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+}
+
+.prorata-track {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--gray-200);
+  margin: 8px 0 6px;
+}
+
+.prorata-seg {
+  height: 100%;
+}
+
+.prorata-seg.used {
+  background: var(--gray-300);
+}
+
+.prorata-seg.charge {
+  background: var(--primary);
+}
+
+.prorata-seg.next {
+  background: var(--secondary);
+}
+
+.prorata-axis {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.prorata-axis b {
+  color: var(--primary-navy);
+}
+
+/* Scenario Switcher (0 JS synced across wizard & side panel) */
+.scen-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scen-seg {
+  display: flex;
+  background: var(--gray-100);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.scen-seg label {
+  flex: 1 1 0;
+  text-align: center;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray-600);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms, color 140ms, box-shadow 140ms;
+}
+
+.scen-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scen-list label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: border-color 140ms, background-color 140ms;
+}
+
+.scen-list label:hover {
+  border-color: var(--primary-light);
+}
+
+.scen-list label b {
+  display: block;
+  color: var(--text-dark);
+  font-size: 13px;
+}
+
+.scen-list label span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* Sidebar Demo Scenario Switcher (0 JS, shown during add-camera flow) */
+.side-sim {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 10px 0;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.app:has(.flow-step:target) .side-sim {
+  display: flex;
+}
+
+.side-sim__hd {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  padding: 0 4px 4px;
+}
+
+.side-sim label {
+  cursor: pointer;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.82);
+  transition: background-color 140ms, color 140ms;
+}
+
+.side-sim label:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+#scenMid:checked ~ .side .side-sim label[for="scenMid"],
+#scenNew:checked ~ .side .side-sim label[for="scenNew"],
+#scenLate:checked ~ .side .side-sim label[for="scenLate"] {
+  background: #fff;
+  color: var(--primary-navy);
+  font-weight: 600;
+}
+
+.only-mid,
+.only-new,
+.only-late {
+  display: none;
+}
+
+#scenMid:checked ~ .main .only-mid {
+  display: block;
+}
+
+#scenMid:checked ~ .main .only-mid.inline-el {
+  display: inline;
+}
+
+#scenMid:checked ~ .main .only-mid.flex-el {
+  display: flex;
+}
+
+#scenMid:checked ~ .main .only-mid.btn-el {
+  display: inline-flex;
+}
+
+#scenNew:checked ~ .main .only-new {
+  display: block;
+}
+
+#scenNew:checked ~ .main .only-new.inline-el {
+  display: inline;
+}
+
+#scenNew:checked ~ .main .only-new.flex-el {
+  display: flex;
+}
+
+#scenNew:checked ~ .main .only-new.btn-el {
+  display: inline-flex;
+}
+
+#scenLate:checked ~ .main .only-late {
+  display: block;
+}
+
+#scenLate:checked ~ .main .only-late.inline-el {
+  display: inline;
+}
+
+#scenLate:checked ~ .main .only-late.flex-el {
+  display: flex;
+}
+
+#scenLate:checked ~ .main .only-late.btn-el {
+  display: inline-flex;
+}
+
+/* Step 4: QRIS Payment View */
+.qris-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px;
+}
+
+.qris-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.qris-logo {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--primary-navy);
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--info-bg);
+}
+
+.qris-frame {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qris-svg {
+  width: 204px;
+  height: 204px;
+  display: block;
+}
+
+.qris-amt {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.qris-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Step 4: Payment Method Radio Cards */
+.pm-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 140ms, background-color 140ms;
+}
+
+.pm-card:hover {
+  border-color: var(--primary-light);
+}
+
+.pm-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pm-card__radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--gray-300);
+  flex-shrink: 0;
+}
+
+.pm-card:has(input:checked) {
+  border-color: var(--primary);
+  background: #f1f6fc;
+}
+
+.pm-card:has(input:checked) .pm-card__radio {
+  border: 5px solid var(--primary);
+}
+
+.pm-card__ic {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pm-card:has(input:checked) .pm-card__ic {
+  background: var(--primary);
+  color: #fff;
+}
+
+.pm-card__txt b {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-dark);
+}
+
+.pm-card__txt span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Step 5: Success View & Chips */
+.flow-done {
+  text-align: center;
+  padding: 10px 8px 16px;
+}
+
+.flow-done .flow-step__title {
+  display: block;
+  text-align: center;
+}
+
+.flow-done__ic {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--ok-bg);
+  color: var(--ok);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 12px;
+}
+
+.flow-done__ic svg {
+  width: 30px;
+  height: 30px;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.chip-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--info-bg);
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.flow-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.flow-foot__acts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-ref {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.price-ref li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.price-ref li:last-child {
+  border-bottom: 0;
+}
+
+.rule-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--gray-700);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 @media (max-width: 1040px) {
   .cam-group-grid {
     grid-template-columns: 1fr;
@@ -2316,5 +3271,15 @@ details.ud-det summary::-webkit-details-marker {
   }
   .ud-modal {
     padding: 20px 16px;
+  }
+  .flow-st__lb {
+    font-size: 10.5px;
+  }
+  .flow-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .flow-foot__acts {
+    justify-content: flex-end;
   }
 }

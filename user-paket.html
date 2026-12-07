@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paket &amp; Tagihan · Satpamku</title>
+  <title>Tagihan · Satpamku</title>
   <link rel="stylesheet" href="./shared/udinus/fonts.css">
   <link rel="stylesheet" href="./shared/udinus/styles.css">
   <link rel="stylesheet" href="./shared/user-portal.css">
@@ -11,6 +11,9 @@
 <body class="ud-root">
   <div class="app">
     <input type="checkbox" id="navToggle" class="nav-toggle" aria-hidden="true">
+    <input type="radio" name="billScen" id="scenMid" class="scen-radio" checked>
+    <input type="radio" name="billScen" id="scenNew" class="scen-radio">
+    <input type="radio" name="billScen" id="scenLate" class="scen-radio">
     <label for="navToggle" class="side-backdrop" aria-label="Tutup menu"></label>
     <aside class="side">
       <div class="brand">
@@ -42,7 +45,7 @@
         </a>
         <a href="user-paket.html" class="on">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-          <span>Paket &amp; Tagihan</span>
+          <span>Tagihan</span>
           <span class="pill warn">H-3</span>
         </a>
         <a href="user-profil.html">
@@ -50,6 +53,12 @@
           <span>Profil</span>
         </a>
       </nav>
+      <div class="side-sim" role="group" aria-label="Simulasi periode">
+        <div class="side-sim__hd">Simulasi periode</div>
+        <label for="scenMid">Tengah periode (15 Des)</label>
+        <label for="scenNew">Pelanggan baru</label>
+        <label for="scenLate">Akhir periode (29 Des)</label>
+      </div>
       <div class="side-foot">
         <nav class="nav">
           <a href="user-login.html">
@@ -68,7 +77,7 @@
         <nav aria-label="Breadcrumb" class="ud-breadcrumb">
           <ol>
             <li><a href="user-beranda.html">Portal User</a> <span class="sep">›</span></li>
-            <li><span class="current" aria-current="page">Paket &amp; Tagihan</span></li>
+            <li><span class="current" aria-current="page">Tagihan</span></li>
           </ol>
         </nav>
         <div class="demo-bar">
@@ -91,318 +100,641 @@
                   <div class="ud-section-title__dot"></div>
                 </div>
               </div>
-              <div class="ud-section-title__label"><h2>Paket &amp; Tagihan</h2></div>
+              <div class="ud-section-title__label"><h2>Tagihan</h2></div>
             </div>
-            <p>Pilih model AI untuk tiap kamera. Tagihan dihitung dari model yang aktif tanpa biaya dasar.</p>
+            <p>Kelola model AI per kamera, tambah kamera baru, dan pantau tagihan bulanan.</p>
           </div>
-          <a class="ud-btn ud-btn--primary ud-btn--sm" href="#modal-bayar">
-            <span class="ud-btn__label">Bayar INV-2026-1201</span>
+          <a class="ud-btn ud-btn--primary ud-btn--sm" href="#tambah-kamera">
+            <span class="ud-btn__label">
+              <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              Tambah kamera
+            </span>
           </a>
         </div>
 
-        <!-- BENTO GRID 12-KOLOM -->
-        <div class="bento">
-          <!-- BARIS 1: 4 KPI (3 + 3 + 3 + 3) -->
-          <div class="ud-stat b-3">
-            <div class="ud-stat__icon">
-              <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/></svg>
-            </div>
-            <div class="ud-stat__body">
-              <p class="ud-stat__value">3</p>
-              <p class="ud-stat__label">Kamera aktif</p>
-            </div>
-          </div>
-          <div class="ud-stat b-3">
-            <div class="ud-stat__icon">
-              <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-            </div>
-            <div class="ud-stat__body">
-              <p class="ud-stat__value">Rp 365.000</p>
-              <p class="ud-stat__label">Estimasi bulanan</p>
-            </div>
-          </div>
-          <div class="ud-stat b-3">
-            <div class="ud-stat__icon">
-              <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
-            </div>
-            <div class="ud-stat__body">
-              <p class="ud-stat__value">Tanggal 1</p>
-              <p class="ud-stat__label">Tanggal tagihan</p>
-            </div>
-          </div>
-          <div class="ud-stat b-3">
-            <div class="ud-stat__icon">
-              <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
-            </div>
-            <div class="ud-stat__body">
-              <p class="ud-stat__value">Rp 0</p>
-              <p class="ud-stat__label">Biaya dasar</p>
-            </div>
-          </div>
-
-          <!-- BARIS 2: Atur Model per Kamera (8) + Ringkasan Bulanan (4) -->
-          <section class="card b-8">
-            <input type="checkbox" id="addGrp1" class="add-group-toggle" aria-hidden="true">
-            <input type="checkbox" id="addGrp2" class="add-group-toggle" aria-hidden="true">
-
-            <div class="chead">
-              <div>
-                <h3>Atur model per kamera</h3>
+        <div class="pkg-workspace">
+          <!-- ================= VIEW 1: LANGGANAN & TAGIHAN ================= -->
+          <div class="pkg-view-overview">
+            <div class="bento">
+              <!-- BARIS 1: 3 KPI (4 + 4 + 4) -->
+              <div class="ud-stat b-4">
+                <div class="ud-stat__icon">
+                  <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/></svg>
+                </div>
+                <div class="ud-stat__body">
+                  <p class="ud-stat__value">3</p>
+                  <p class="ud-stat__label">Kamera aktif</p>
+                </div>
               </div>
-              <label for="addGrp1" class="btn-ghost add-btn-1">
-                <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                Tambah kelompok
-              </label>
-              <label for="addGrp2" class="btn-ghost add-btn-2">
-                <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                Tambah kelompok
-              </label>
-            </div>
+              <div class="ud-stat b-4">
+                <div class="ud-stat__icon">
+                  <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                </div>
+                <div class="ud-stat__body">
+                  <p class="ud-stat__value">Rp 365.000</p>
+                  <p class="ud-stat__label">Tagihan bulanan</p>
+                </div>
+              </div>
+              <div class="ud-stat b-4">
+                <div class="ud-stat__icon">
+                  <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+                </div>
+                <div class="ud-stat__body">
+                  <p class="ud-stat__value">28 September 2023</p>
+                  <p class="ud-stat__label">Tenggat</p>
+                </div>
+              </div>
 
-            <div class="cam-group-grid">
-              <!-- Kelompok 1: Kasir -->
-              <div class="cam-group">
-                <div class="cam-group-head">
-                  <div class="cam-group-title">
-                    <input class="cam-group-name" type="text" value="Kasir" aria-label="Nama kelompok kamera 1" placeholder="Nama kamera atau area">
+              <!-- BARIS 2: Ringkasan Bulanan (12) -->
+              <section class="card b-12">
+                <div class="chead">
+                  <div>
+                    <h3>Detail Tagihan</h3>
                   </div>
-                  <label class="cam-group-qty">
-                    <span>Kamera</span>
-                    <input class="ud-input" type="number" min="1" max="99" value="1">
-                  </label>
                 </div>
-                <div class="model-pills">
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Zona Pagar <span class="model-pill__price">+35rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">Perilaku <span class="model-pill__price">+40rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Kebakaran* <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+45rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">VadCLIP 4 kejadian <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+85rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Tebak pelaku <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+55rb</span></span></label>
-                </div>
-                <div class="cam-group-foot">
-                  <span>Rp 125.000 per kamera</span>
-                  <span><b>Rp 125.000</b> per bulan</span>
-                </div>
-              </div>
-
-              <!-- Kelompok 2: Pintu Depan -->
-              <div class="cam-group">
-                <div class="cam-group-head">
-                  <div class="cam-group-title">
-                    <input class="cam-group-name" type="text" value="Pintu Depan" aria-label="Nama kelompok kamera 2" placeholder="Nama kamera atau area">
+                <div>
+                  <div class="swl">
+                    <div><b>Kasir</b><div class="mini">Lantai 1 · Perilaku, VadCLIP</div></div>
+                    <b>Rp 125.000</b>
                   </div>
-                  <label class="cam-group-qty">
-                    <span>Kamera</span>
-                    <input class="ud-input" type="number" min="1" max="99" value="1">
-                  </label>
-                </div>
-                <div class="model-pills">
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">Zona Pagar <span class="model-pill__price">+35rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">Perilaku <span class="model-pill__price">+40rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Kebakaran* <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+45rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">VadCLIP 4 kejadian <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+85rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Tebak pelaku <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+55rb</span></span></label>
-                </div>
-                <div class="cam-group-foot">
-                  <span>Rp 75.000 per kamera</span>
-                  <span><b>Rp 75.000</b> per bulan</span>
-                </div>
-              </div>
-
-              <!-- Kelompok 3: Gudang Stok -->
-              <div class="cam-group">
-                <div class="cam-group-head">
-                  <div class="cam-group-title">
-                    <input class="cam-group-name" type="text" value="Gudang Stok" aria-label="Nama kelompok kamera 3" placeholder="Nama kamera atau area">
+                  <div class="swl">
+                    <div><b>Pintu Depan</b><div class="mini">Teras · Zona terlarang, Perilaku</div></div>
+                    <b>Rp 75.000</b>
                   </div>
-                  <label class="cam-group-qty">
-                    <span>Kamera</span>
-                    <input class="ud-input" type="number" min="1" max="99" value="1">
-                  </label>
-                </div>
-                <div class="model-pills">
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">Zona Pagar <span class="model-pill__price">+35rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Perilaku <span class="model-pill__price">+40rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">Kebakaran* <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+45rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">VadCLIP 4 kejadian <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+85rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Tebak pelaku <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+55rb</span></span></label>
-                </div>
-                <div class="cam-group-foot">
-                  <span>Rp 165.000 per kamera</span>
-                  <span><b>Rp 165.000</b> per bulan</span>
-                </div>
-              </div>
-
-              <!-- Tile Tambah Kelompok 1 (berubah di tempat menjadi kartu baru) -->
-              <label for="addGrp1" class="cam-group-add add-slot-1">
-                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                <b>Tambah kelompok kamera</b>
-                <span class="mini">Beri nama bebas dan pilih model AI</span>
-              </label>
-
-              <!-- Kelompok Tambahan 1 -->
-              <div class="cam-group extra-slot-1">
-                <div class="cam-group-head">
-                  <div class="cam-group-title">
-                    <input class="cam-group-name" type="text" value="" aria-label="Nama kelompok kamera baru 1" placeholder="Contoh: Halaman atau Garasi">
+                  <div class="swl">
+                    <div><b>Gudang Stok</b><div class="mini">Belakang · Zona terlarang, Kebakaran, VadCLIP</div></div>
+                    <b>Rp 165.000</b>
                   </div>
-                  <label class="cam-group-qty">
-                    <span>Kamera</span>
-                    <input class="ud-input" type="number" min="1" max="99" value="1">
-                  </label>
-                  <label for="addGrp1" class="btn-ghost err" style="padding:4px 8px" aria-label="Hapus kelompok baru">✕</label>
                 </div>
-                <div class="model-pills">
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">Zona Pagar <span class="model-pill__price">+35rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Perilaku <span class="model-pill__price">+40rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Kebakaran* <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+45rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">VadCLIP 4 kejadian <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+85rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Tebak pelaku <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+55rb</span></span></label>
-                </div>
-                <div class="cam-group-foot">
-                  <span>Rp 35.000 per kamera</span>
-                  <span><b>Rp 35.000</b> per bulan</span>
-                </div>
-              </div>
-
-              <!-- Tile Tambah Kelompok 2 -->
-              <label for="addGrp2" class="cam-group-add add-slot-2">
-                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
-                <b>Tambah kelompok lagi</b>
-                <span class="mini">Klik untuk menambah area baru</span>
-              </label>
-
-              <!-- Kelompok Tambahan 2 -->
-              <div class="cam-group extra-slot-2">
-                <div class="cam-group-head">
-                  <div class="cam-group-title">
-                    <input class="cam-group-name" type="text" value="" aria-label="Nama kelompok kamera baru 2" placeholder="Contoh: Parkir atau Gerbang">
-                  </div>
-                  <label class="cam-group-qty">
-                    <span>Kamera</span>
-                    <input class="ud-input" type="number" min="1" max="99" value="1">
-                  </label>
-                  <label for="addGrp2" class="btn-ghost err" style="padding:4px 8px" aria-label="Hapus kelompok baru kedua">✕</label>
-                </div>
-                <div class="model-pills">
-                  <label class="model-pill"><input type="checkbox" checked><span class="model-pill__body">Zona Pagar <span class="model-pill__price">+35rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Perilaku <span class="model-pill__price">+40rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Kebakaran* <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+45rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">VadCLIP 4 kejadian <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+85rb</span></span></label>
-                  <label class="model-pill"><input type="checkbox"><span class="model-pill__body">Tebak pelaku <span class="model-pill__gpu">GPU</span> <span class="model-pill__price">+55rb</span></span></label>
-                </div>
-                <div class="cam-group-foot">
-                  <span>Rp 35.000 per kamera</span>
-                  <span><b>Rp 35.000</b> per bulan</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mini mt-sm">* Deteksi api dan asap.</div>
-          </section>
-
-          <!-- Ringkasan Bulanan (4) -->
-          <aside class="card b-4">
-            <div class="chead">
-              <div>
-                <h3>Ringkasan bulanan</h3>
-              </div>
-            </div>
-            <div class="bento-grow">
-              <div>
-                <div class="swl">
-                  <div><b>Kasir</b><div class="mini">1 kamera · Perilaku, VadCLIP</div></div>
-                  <b>Rp 125.000</b>
-                </div>
-                <div class="swl">
-                  <div><b>Pintu Depan</b><div class="mini">1 kamera · Zona Pagar, Perilaku</div></div>
-                  <b>Rp 75.000</b>
-                </div>
-                <div class="swl">
-                  <div><b>Gudang Stok</b><div class="mini">1 kamera · Zona Pagar, Kebakaran, VadCLIP</div></div>
-                  <b>Rp 165.000</b>
-                </div>
-              </div>
-              <div>
                 <div class="sum-total">
-                  <span>Total per bulan</span>
+                  <span>Total</span>
                   <b>Rp 365.000</b>
                 </div>
-                <div class="mt">
-                  <a class="ud-btn ud-btn--primary ud-btn--sm ud-btn--full" href="#modal-simpan-paket">
-                    <span class="ud-btn__label">Simpan konfigurasi</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </aside>
+              </section>
 
-          <!-- BARIS 3: Daftar Tagihan (12) -->
-          <section class="card b-12">
-            <div class="chead">
-              <div>
-                <h3>Daftar tagihan</h3>
-              </div>
+              <!-- BARIS 3: Riwayat Tagihan (12) -->
+              <section class="card b-12">
+                <div class="chead">
+                  <div>
+                    <h3>Riwayat tagihan</h3>
+                  </div>
+                </div>
+                <div class="twrap">
+                  <table class="tbl tbl-center">
+                    <colgroup>
+                      <col style="width:8%">
+                      <col style="width:22%">
+                      <col style="width:32%">
+                      <col style="width:20%">
+                      <col style="width:18%">
+                    </colgroup>
+                    <thead>
+                      <tr>
+                        <th>No</th>
+                        <th>Invoice</th>
+                        <th>Jenis tagihan</th>
+                        <th>Tanggal bayar</th>
+                        <th>Total</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mini"><b>1</b></td>
+                        <td class="mono"><b>INV-2026-1201</b></td>
+                        <td>Bulanan · 3 kamera</td>
+                        <td>01 Des 2026</td>
+                        <td>Rp 365.000</td>
+                      </tr>
+                      <tr>
+                        <td class="mini"><b>2</b></td>
+                        <td class="mono"><b>INV-2026-1115</b></td>
+                        <td>Prorata tambah kamera (16/30 hr)</td>
+                        <td>15 Nov 2026</td>
+                        <td>Rp 88.000</td>
+                      </tr>
+                      <tr>
+                        <td class="mini"><b>3</b></td>
+                        <td class="mono"><b>INV-2026-1101</b></td>
+                        <td>Bulanan · 2 kamera</td>
+                        <td>01 Nov 2026</td>
+                        <td>Rp 200.000</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             </div>
-            <div class="twrap">
-              <table class="tbl tbl-center">
-                <colgroup>
-                  <col style="width:7%">
-                  <col style="width:19%">
-                  <col style="width:15%">
-                  <col style="width:15%">
-                  <col style="width:15%">
-                  <col style="width:15%">
-                  <col style="width:14%">
-                </colgroup>
-                <thead>
-                  <tr>
-                    <th>No</th>
-                    <th>Invoice</th>
-                    <th>Tanggal terbit</th>
-                    <th>Jatuh tempo</th>
-                    <th>Total</th>
-                    <th>Status</th>
-                    <th>Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td class="mini"><b>1</b></td>
-                    <td class="mono"><b>INV-2026-1201</b></td>
-                    <td>01 Des 2026</td>
-                    <td>10 Des 2026</td>
-                    <td><b>Rp 365.000</b></td>
-                    <td><span class="b warn">Belum bayar</span></td>
-                    <td><a class="ud-btn ud-btn--primary ud-btn--sm" href="#modal-bayar" style="min-width:92px"><span class="ud-btn__label">Bayar</span></a></td>
-                  </tr>
-                  <tr>
-                    <td class="mini"><b>2</b></td>
-                    <td class="mono"><b>INV-2026-1115</b></td>
-                    <td>15 Nov 2026</td>
-                    <td>15 Nov 2026</td>
-                    <td>Rp 88.000</td>
-                    <td><span class="b ok">Lunas</span></td>
-                    <td><a class="btn-ghost" href="#modal-inv-lunas" style="min-width:92px">Rincian</a></td>
-                  </tr>
-                  <tr>
-                    <td class="mini"><b>3</b></td>
-                    <td class="mono"><b>INV-2026-1101</b></td>
-                    <td>01 Nov 2026</td>
-                    <td>10 Nov 2026</td>
-                    <td>Rp 365.000</td>
-                    <td><span class="b ok">Lunas</span></td>
-                    <td><a class="btn-ghost" href="#modal-inv-lunas" style="min-width:92px">Rincian</a></td>
-                  </tr>
-                </tbody>
-              </table>
+          </div>
+
+          <!-- ================= VIEW 2: ALUR TAMBAH KAMERA (5 LANGKAH, 0 JS) ================= -->
+          <div class="pkg-view-add">
+            <div class="flow-wrap">
+              <section class="card flow-card">
+                <nav class="flow-stepper" aria-label="Tahapan tambah kamera">
+                  <a class="flow-st" data-step="1" href="#tambah-kamera">
+                    <span class="flow-st__dot">
+                      <span class="st-n">1</span>
+                      <svg class="ic ic-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="flow-st__lb">Kamera</span>
+                  </a>
+                  <a class="flow-st" data-step="2" href="#tambah-model">
+                    <span class="flow-st__dot">
+                      <span class="st-n">2</span>
+                      <svg class="ic ic-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="flow-st__lb">Model</span>
+                  </a>
+                  <a class="flow-st" data-step="3" href="#tambah-ringkasan">
+                    <span class="flow-st__dot">
+                      <span class="st-n">3</span>
+                      <svg class="ic ic-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="flow-st__lb">Ringkasan</span>
+                  </a>
+                  <a class="flow-st" data-step="4" href="#tambah-bayar">
+                    <span class="flow-st__dot">
+                      <span class="st-n">4</span>
+                      <svg class="ic ic-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="flow-st__lb">Bayar</span>
+                  </a>
+                  <a class="flow-st" data-step="5" href="#tambah-selesai">
+                    <span class="flow-st__dot">
+                      <span class="st-n">5</span>
+                      <svg class="ic ic-chk" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </span>
+                    <span class="flow-st__lb">Selesai</span>
+                  </a>
+                </nav>
+
+                <!-- ========== LANGKAH 1: DATA KAMERA & CEK KONEKSI ========== -->
+                <div class="flow-step" id="tambah-kamera">
+                  <h3 class="flow-step__title">Data kamera dan cek koneksi</h3>
+                  <p class="flow-step__sub">Isi detail kamera dan alamat RTSP, lalu tes koneksi.</p>
+
+                  <!-- Kamera 1 -->
+                  <div class="flow-box">
+                    <input type="radio" name="rtspCam1" id="c1Ok" class="rtsp-radio rtsp-ok" checked>
+                    <div class="flow-box__hd">
+                      <span class="flow-box__num">1</span>
+                      <b>Parkir Depan</b>
+                    </div>
+                    <div class="grid g2">
+                      <div class="ud-field">
+                        <label for="fCam1Name">Nama kamera</label>
+                        <input class="ud-input" id="fCam1Name" value="Parkir Depan" placeholder="Contoh: Parkir Depan">
+                      </div>
+                      <div class="ud-field">
+                        <label for="fCam1Loc">Lokasi</label>
+                        <input class="ud-input" id="fCam1Loc" value="Halaman depan" placeholder="Contoh: Halaman depan">
+                      </div>
+                    </div>
+                    <div class="ud-field">
+                      <label for="fCam1Url">Alamat RTSP</label>
+                      <input class="ud-input mono rtsp-url-input" id="fCam1Url" value="rtsp://192.168.1.25:554/stream2" placeholder="rtsp://ip:554/stream2">
+                    </div>
+                    <div class="grid g2">
+                      <div class="ud-field">
+                        <label for="fCam1User">Username kamera</label>
+                        <input class="ud-input" id="fCam1User" value="admin" placeholder="admin">
+                      </div>
+                      <div class="ud-field">
+                        <label for="fCam1Pass">Password kamera</label>
+                        <input class="ud-input" id="fCam1Pass" type="password" value="contoh123" placeholder="Masukkan password">
+                      </div>
+                    </div>
+                    <div class="flow-hint">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      <span>Password disimpan terenkripsi.</span>
+                    </div>
+                    <div class="flow-test">
+                      <label for="c1Ok" class="btn-ghost">
+                        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                        Tes koneksi
+                      </label>
+                      <span class="b ok rtsp-st-ok">Terhubung · 1080p · 15 fps</span>
+                    </div>
+                  </div>
+
+                  <!-- Kamera 2 -->
+                  <div class="flow-box">
+                    <input type="radio" name="rtspCam2" id="c2Idle" class="rtsp-radio rtsp-idle" checked>
+                    <input type="radio" name="rtspCam2" id="c2Ok" class="rtsp-radio rtsp-ok">
+                    <div class="flow-box__hd">
+                      <span class="flow-box__num">2</span>
+                      <b>Teras Samping</b>
+                    </div>
+                    <div class="grid g2">
+                      <div class="ud-field">
+                        <label for="fCam2Name">Nama kamera</label>
+                        <input class="ud-input" id="fCam2Name" value="Teras Samping" placeholder="Contoh: Gudang belakang">
+                      </div>
+                      <div class="ud-field">
+                        <label for="fCam2Loc">Lokasi</label>
+                        <input class="ud-input" id="fCam2Loc" value="Samping toko" placeholder="Contoh: Samping toko">
+                      </div>
+                    </div>
+                    <div class="ud-field">
+                      <label for="fCam2Url">Alamat RTSP</label>
+                      <input class="ud-input mono rtsp-url-input" id="fCam2Url" value="rtsp://192.168.1.26:554/stream2" placeholder="rtsp://ip:554/stream2">
+                    </div>
+                    <div class="grid g2">
+                      <div class="ud-field">
+                        <label for="fCam2User">Username kamera</label>
+                        <input class="ud-input" id="fCam2User" value="admin" placeholder="admin">
+                      </div>
+                      <div class="ud-field">
+                        <label for="fCam2Pass">Password kamera</label>
+                        <input class="ud-input" id="fCam2Pass" type="password" value="" placeholder="Masukkan password">
+                      </div>
+                    </div>
+                    <div class="flow-hint">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                      <span>Password disimpan terenkripsi.</span>
+                    </div>
+                    <div class="flow-test">
+                      <label for="c2Ok" class="btn-ghost">
+                        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                        Tes koneksi
+                      </label>
+                      <span class="b mute rtsp-st-idle">Belum dites</span>
+                      <span class="b ok rtsp-st-ok">Terhubung · 720p · 15 fps</span>
+                    </div>
+                  </div>
+
+                  <!-- Kamera 3 (opsional) -->
+                  <input type="checkbox" id="addFlowCam3" class="add-group-toggle" aria-hidden="true">
+                  <div class="flow-box flow-extra-cam">
+                    <input type="radio" name="rtspCam3" id="c3Idle" class="rtsp-radio rtsp-idle" checked>
+                    <input type="radio" name="rtspCam3" id="c3Ok" class="rtsp-radio rtsp-ok">
+                    <div class="flow-box__hd">
+                      <span class="flow-box__num">3</span>
+                      <b>Kamera baru</b>
+                      <label for="addFlowCam3" class="btn-ghost err" style="padding:4px 8px" aria-label="Hapus kamera 3">✕</label>
+                    </div>
+                    <div class="grid g2">
+                      <div class="ud-field">
+                        <label for="fCam3Name">Nama kamera</label>
+                        <input class="ud-input" id="fCam3Name" placeholder="Contoh: Garasi">
+                      </div>
+                      <div class="ud-field">
+                        <label for="fCam3Loc">Lokasi</label>
+                        <input class="ud-input" id="fCam3Loc" placeholder="Contoh: Samping kanan">
+                      </div>
+                    </div>
+                    <div class="ud-field">
+                      <label for="fCam3Url">Alamat RTSP</label>
+                      <input class="ud-input mono rtsp-url-input" id="fCam3Url" placeholder="rtsp://ip:554/stream2">
+                    </div>
+                    <div class="grid g2">
+                      <div class="ud-field">
+                        <label for="fCam3User">Username kamera</label>
+                        <input class="ud-input" id="fCam3User" placeholder="admin">
+                      </div>
+                      <div class="ud-field">
+                        <label for="fCam3Pass">Password kamera</label>
+                        <input class="ud-input" id="fCam3Pass" type="password" placeholder="Masukkan password">
+                      </div>
+                    </div>
+                    <div class="flow-test">
+                      <label for="c3Ok" class="btn-ghost">
+                        <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                        Tes koneksi
+                      </label>
+                      <span class="b mute rtsp-st-idle">Belum dites</span>
+                      <span class="b ok rtsp-st-ok">Terhubung · 720p · 15 fps</span>
+                    </div>
+                  </div>
+
+                  <label for="addFlowCam3" class="flow-add-btn">
+                    <svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                    Tambah kamera lain
+                  </label>
+
+                  <div class="flow-foot">
+                    <span class="mini"><b class="cam-cnt-2">2 kamera</b><b class="cam-cnt-3">3 kamera</b> disiapkan</span>
+                    <div class="flow-foot__acts">
+                      <a class="btn-ghost" href="#">Batal</a>
+                      <a class="ud-btn ud-btn--primary ud-btn--sm" href="#tambah-model">
+                        <span class="ud-btn__label">Lanjut pilih model</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========== LANGKAH 2: PILIH MODEL PER KAMERA ========== -->
+                <div class="flow-step" id="tambah-model">
+                  <h3 class="flow-step__title">Pilih model per kamera</h3>
+                  <p class="flow-step__sub">Pilih satu atau lebih model AI untuk tiap kamera.</p>
+
+                  <!-- Model untuk Kamera 1 -->
+                  <div class="flow-box">
+                    <div class="flow-box__hd">
+                      <span class="flow-box__num">1</span>
+                      <div>
+                        <b>Parkir Depan</b>
+                        <div class="mini">Halaman depan</div>
+                      </div>
+                    </div>
+
+                    <label class="model-opt">
+                      <input type="checkbox" checked>
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
+                      <span class="model-opt__txt"><b>Zona terlarang</b><span>Alarm saat orang masuk area yang ditandai</span></span>
+                      <span class="model-opt__price"><b>Rp 35.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox">
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg></span>
+                      <span class="model-opt__txt"><b>Perilaku mencurigakan</b><span>Mondar-mandir, berlari mendadak, kerumunan</span></span>
+                      <span class="model-opt__price"><b>Rp 40.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox">
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+                      <span class="model-opt__txt"><b>Kebakaran <span class="model-pill__gpu">GPU</span></b><span>Deteksi api dan asap</span></span>
+                      <span class="model-opt__price"><b>Rp 45.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox" checked>
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/></svg></span>
+                      <span class="model-opt__txt"><b>VadCLIP <span class="model-pill__gpu">GPU</span></b><span>Kekerasan, perkelahian, pencurian, vandalisme</span></span>
+                      <span class="model-opt__price"><b>Rp 85.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox">
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M10.3 15H7a4 4 0 0 0-4 4v2"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.9-1.9"/></svg></span>
+                      <span class="model-opt__txt"><b>Tebak pelaku <span class="model-pill__gpu">GPU</span></b><span>Cocokkan orang yang sama antar kamera</span></span>
+                      <span class="model-opt__price"><b>Rp 55.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <div class="flow-subtot">
+                      <span class="mini">2 model dipilih</span>
+                      <b>Rp 120.000/bulan</b>
+                    </div>
+                  </div>
+
+                  <!-- Model untuk Kamera 2 -->
+                  <div class="flow-box">
+                    <div class="flow-box__hd">
+                      <span class="flow-box__num">2</span>
+                      <div>
+                        <b>Teras Samping</b>
+                        <div class="mini">Samping toko</div>
+                      </div>
+                    </div>
+
+                    <label class="model-opt">
+                      <input type="checkbox">
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
+                      <span class="model-opt__txt"><b>Zona terlarang</b><span>Alarm saat orang masuk area yang ditandai</span></span>
+                      <span class="model-opt__price"><b>Rp 35.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox" checked>
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg></span>
+                      <span class="model-opt__txt"><b>Perilaku mencurigakan</b><span>Mondar-mandir, berlari mendadak, kerumunan</span></span>
+                      <span class="model-opt__price"><b>Rp 40.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox">
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+                      <span class="model-opt__txt"><b>Kebakaran <span class="model-pill__gpu">GPU</span></b><span>Deteksi api dan asap</span></span>
+                      <span class="model-opt__price"><b>Rp 45.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox">
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/></svg></span>
+                      <span class="model-opt__txt"><b>VadCLIP <span class="model-pill__gpu">GPU</span></b><span>Kekerasan, perkelahian, pencurian, vandalisme</span></span>
+                      <span class="model-opt__price"><b>Rp 85.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <label class="model-opt">
+                      <input type="checkbox">
+                      <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M10.3 15H7a4 4 0 0 0-4 4v2"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.9-1.9"/></svg></span>
+                      <span class="model-opt__txt"><b>Tebak pelaku <span class="model-pill__gpu">GPU</span></b><span>Cocokkan orang yang sama antar kamera</span></span>
+                      <span class="model-opt__price"><b>Rp 55.000</b><small>/bulan</small></span>
+                    </label>
+
+                    <div class="flow-subtot">
+                      <span class="mini">1 model dipilih</span>
+                      <b>Rp 40.000/bulan</b>
+                    </div>
+                  </div>
+
+                  <div class="flow-foot">
+                    <div>
+                      <div class="mini">2 kamera baru</div>
+                      <b style="font-size:17px;color:var(--primary-navy)">Rp 160.000/bulan</b>
+                    </div>
+                    <div class="flow-foot__acts">
+                      <a class="btn-ghost" href="#tambah-kamera">Kembali</a>
+                      <a class="ud-btn ud-btn--primary ud-btn--sm" href="#tambah-ringkasan">
+                        <span class="ud-btn__label">Lanjut ke ringkasan</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========== LANGKAH 3: RINGKASAN PESANAN ========== -->
+                <div class="flow-step" id="tambah-ringkasan">
+                  <div class="spread" style="margin-bottom:4px">
+                    <h3 class="flow-step__title" style="margin:0">Ringkasan pesanan</h3>
+                    <span class="b info only-mid inline-el">Prorata tengah periode</span>
+                    <span class="b ok only-new inline-el">Pesanan pertama</span>
+                    <span class="b warn only-late inline-el">Prorata + bulan berikut</span>
+                  </div>
+                  <p class="flow-step__sub">Periksa kamera, model, dan rincian tagihan.</p>
+
+                  <div class="flow-box">
+                    <table class="inv-tbl">
+                      <tr class="inv-cam"><td>Parkir Depan</td><td>Rp 120.000</td></tr>
+                      <tr class="ln"><td>Zona terlarang</td><td>Rp 35.000</td></tr>
+                      <tr class="ln"><td>VadCLIP</td><td>Rp 85.000</td></tr>
+                      <tr class="inv-cam"><td>Teras Samping</td><td>Rp 40.000</td></tr>
+                      <tr class="ln"><td>Perilaku mencurigakan</td><td>Rp 40.000</td></tr>
+                      <tr class="tot"><td>Tarif bulanan kamera baru</td><td>Rp 160.000/bulan</td></tr>
+                    </table>
+
+                    <!-- Tengah periode -->
+                    <div class="only-mid" style="border-top:1px solid var(--line);margin-top:12px;padding-top:6px">
+                      <div class="swl"><span>Kamera aktif saat ini</span><b>3 kamera · Rp 365.000/bulan</b></div>
+                      <div class="swl"><span>Sisa periode (15 sampai 31 Des 2026)</span><b>17 dari 31 hari</b></div>
+                      <div class="swl"><span>Bayar sekarang (prorata)</span><b style="color:var(--primary);font-size:15px">Rp 87.742</b></div>
+                      <div class="swl"><span>Tagihan mulai 1 Januari 2027 (5 kamera)</span><b>Rp 525.000/bulan</b></div>
+                    </div>
+
+                    <!-- Pelanggan baru -->
+                    <div class="only-new" style="border-top:1px solid var(--line);margin-top:12px;padding-top:6px">
+                      <div class="swl"><span>Periode pertama</span><b>15 Des 2026 sampai 14 Jan 2027</b></div>
+                      <div class="swl"><span>Tanggal tagihan akun</span><b>Setiap tanggal 15</b></div>
+                      <div class="swl"><span>Bayar sekarang</span><b style="color:var(--primary);font-size:15px">Rp 160.000</b></div>
+                      <div class="swl"><span>Tagihan berikutnya (15 Januari 2027)</span><b>Rp 160.000/bulan</b></div>
+                    </div>
+
+                    <!-- Akhir periode -->
+                    <div class="only-late" style="border-top:1px solid var(--line);margin-top:12px;padding-top:6px">
+                      <div class="swl"><span>Prorata 29 sampai 31 Des 2026 (3 dari 31 hari)</span><b>Rp 15.484</b></div>
+                      <div class="swl"><span>Periode Januari 2027 (2 kamera baru)</span><b>Rp 160.000</b></div>
+                      <div class="swl"><span>Bayar sekarang</span><b style="color:var(--primary);font-size:15px">Rp 175.484</b></div>
+                      <div class="swl"><span>Tagihan 1 Januari 2027 (3 kamera lama)</span><b>Rp 365.000</b></div>
+                      <div class="swl"><span>Tagihan mulai 1 Februari 2027 (5 kamera)</span><b>Rp 525.000/bulan</b></div>
+                    </div>
+                  </div>
+
+                  <div class="flow-foot">
+                    <div>
+                      <div class="mini">Total bayar sekarang</div>
+                      <b class="only-mid" style="font-size:18px;color:var(--primary)">Rp 87.742</b>
+                      <b class="only-new" style="font-size:18px;color:var(--primary)">Rp 160.000</b>
+                      <b class="only-late" style="font-size:18px;color:var(--primary)">Rp 175.484</b>
+                    </div>
+                    <div class="flow-foot__acts">
+                      <a class="btn-ghost" href="#tambah-model">Kembali</a>
+                      <a class="ud-btn ud-btn--primary ud-btn--sm" href="#tambah-bayar">
+                        <span class="ud-btn__label">Lanjut ke pembayaran</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========== LANGKAH 4: PEMBAYARAN QRIS ========== -->
+                <div class="flow-step" id="tambah-bayar">
+                  <div class="spread" style="margin-bottom:4px">
+                    <h3 class="flow-step__title" style="margin:0">Pembayaran QRIS</h3>
+                    <span class="b warn">Berlaku 15 menit</span>
+                  </div>
+                  <p class="flow-step__sub">
+                    <span class="only-mid inline-el">INV-2026-1215 · Prorata 17 dari 31 hari</span>
+                    <span class="only-new inline-el">INV-2026-1215 · Periode 1 bulan penuh</span>
+                    <span class="only-late inline-el">INV-2026-1229 · Prorata 3 hari + Januari 2027</span>
+                  </p>
+
+                  <div class="flow-box qris-card">
+                    <div class="qris-head">
+                      <span class="qris-logo">QRIS</span>
+                      <span class="mini">Satpamku · PT Satpamku Indonesia</span>
+                    </div>
+
+                    <div class="qris-frame">
+                      <svg class="qris-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="Kode QR pembayaran QRIS Satpamku">
+                        <rect width="29" height="29" fill="#ffffff"/>
+                        <!-- Finder top-left -->
+                        <path fill="#003366" d="M1 1h7v7H1zM2 2v5h5V2zM3 3h3v3H3z"/>
+                        <!-- Finder top-right -->
+                        <path fill="#003366" d="M21 1h7v7h-7zM22 2v5h5V2zM23 3h3v3h-3z"/>
+                        <!-- Finder bottom-left -->
+                        <path fill="#003366" d="M1 21h7v7H1zM2 22v5h5v-5zM3 23h3v3H3z"/>
+                        <!-- Timing & data modules -->
+                        <path fill="#0f172a" d="M10 1h2v1h-2zM14 1h1v2h-1zM17 1h2v2h-2zM10 3h1v2h-1zM12 3h2v1h-2zM16 4h3v1h-3zM9 6h2v1H9zM13 6h1v1h-1zM15 6h2v1h-2zM19 6h1v2h-1zM11 8h3v1h-3zM16 8h2v2h-2zM1 10h2v1H1zM5 10h2v2H5zM9 10h1v3H9zM12 10h2v2h-2zM15 11h1v2h-1zM19 10h3v1h-3zM24 10h2v2h-2zM27 10h1v3h-1zM2 12h2v2H2zM7 13h1v2H7zM11 13h3v1h-3zM17 12h2v2h-2zM21 12h2v1h-2zM25 13h2v2h-2zM1 15h3v1H1zM6 15h1v2H6zM10 15h2v2h-2zM14 15h2v1h-2zM18 15h1v3h-1zM21 15h3v2h-3zM26 16h2v1h-2zM2 17h2v2H2zM8 17h2v1H8zM12 17h3v2h-3zM16 17h1v2h-1zM20 18h2v2h-2zM24 18h2v1h-2zM1 19h2v1H1zM5 19h3v1H5zM10 19h1v2h-1zM15 20h2v1h-2zM18 20h1v2h-1zM22 20h3v2h-3zM27 19h1v3h-1zM10 22h2v2h-2zM13 21h2v2h-2zM16 22h3v1h-3zM20 22h1v3h-1zM24 23h2v2h-2zM10 25h1v3h-1zM12 25h3v1h-3zM16 24h2v2h-2zM19 26h2v2h-2zM22 26h3v2h-3zM26 26h2v2h-2zM13 27h2v1h-2zM17 27h1v1h-1z"/>
+                      </svg>
+                    </div>
+
+                    <div class="qris-amt only-mid">Rp 87.742</div>
+                    <div class="qris-amt only-new">Rp 160.000</div>
+                    <div class="qris-amt only-late">Rp 175.484</div>
+                    <div class="qris-meta">Pindai kode QR lewat aplikasi bank atau e-wallet.</div>
+                  </div>
+
+                  <div class="flow-foot">
+                    <a class="btn-ghost" href="#tambah-ringkasan">Kembali</a>
+                    <div class="flow-foot__acts">
+                      <a class="btn-ghost" href="#tambah-bayar">Unduh QR</a>
+                      <a class="ud-btn ud-btn--primary ud-btn--sm" href="#tambah-selesai"><span class="ud-btn__label">Saya sudah bayar</span></a>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ========== LANGKAH 5: SELESAI ========== -->
+                <div class="flow-step" id="tambah-selesai">
+                  <div class="flow-done">
+                    <div class="flow-done__ic">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                    </div>
+                    <h3 class="flow-step__title">Pembayaran berhasil</h3>
+                    <p class="flow-step__sub" style="margin-bottom:0">
+                      <span class="only-mid inline-el">Rp 87.742 · INV-2026-1215</span>
+                      <span class="only-new inline-el">Rp 160.000 · INV-2026-1215</span>
+                      <span class="only-late inline-el">Rp 175.484 · INV-2026-1229</span>
+                    </p>
+                  </div>
+
+                  <div class="flow-box">
+                    <div style="font-size:13px;font-weight:600;color:var(--primary-navy);margin-bottom:6px">Kamera baru aktif</div>
+                    <div class="swl" style="align-items:flex-start">
+                      <div>
+                        <b>Parkir Depan</b>
+                        <div class="chip-row">
+                          <span class="chip-tag">Zona terlarang</span>
+                          <span class="chip-tag">VadCLIP</span>
+                        </div>
+                      </div>
+                      <span class="b ok">Aktif</span>
+                    </div>
+                    <div class="swl" style="align-items:flex-start">
+                      <div>
+                        <b>Teras Samping</b>
+                        <div class="chip-row">
+                          <span class="chip-tag">Perilaku mencurigakan</span>
+                        </div>
+                      </div>
+                      <span class="b ok">Aktif</span>
+                    </div>
+                    <div class="flow-hint mt-sm">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+                      <span>Kamera aktif dan mulai memantau dalam beberapa menit.</span>
+                    </div>
+                  </div>
+
+                  <div class="flow-box only-mid">
+                    <div class="swl"><span>Tagihan berikutnya</span><b>1 Januari 2027</b></div>
+                    <div class="swl"><span>Jumlah kamera</span><b>5 kamera</b></div>
+                    <div class="swl"><span>Tagihan bulanan</span><b>Rp 525.000</b></div>
+                  </div>
+                  <div class="flow-box only-new">
+                    <div class="swl"><span>Tagihan berikutnya</span><b>15 Januari 2027</b></div>
+                    <div class="swl"><span>Jumlah kamera</span><b>2 kamera</b></div>
+                    <div class="swl"><span>Tagihan bulanan</span><b>Rp 160.000</b></div>
+                  </div>
+                  <div class="flow-box only-late">
+                    <div class="swl"><span>Tagihan 1 Januari 2027 (3 kamera lama)</span><b>Rp 365.000</b></div>
+                    <div class="swl"><span>Tagihan mulai 1 Februari 2027 (5 kamera)</span><b>Rp 525.000</b></div>
+                  </div>
+
+                  <div class="flow-foot">
+                    <a class="btn-ghost" href="user-cctv.html#detail-c101">Atur zona di Daftar CCTV</a>
+                    <a class="ud-btn ud-btn--primary ud-btn--sm" href="#">
+                      <span class="ud-btn__label">Kembali ke Tagihan</span>
+                    </a>
+                  </div>
+                </div>
+              </section>
             </div>
-          </section>
+          </div>
         </div>
       </main>
     </div>
   </div>
 
-  <!-- ================= MODAL BAYAR & SIMPAN KONFIGURASI ================= -->
+  <!-- ================= MODAL BAYAR & RINCIAN ================= -->
   <div class="ud-backdrop" id="modal-bayar">
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true" aria-labelledby="bTitle">
@@ -410,17 +742,17 @@
       <h2 id="bTitle">Rincian dan bayar · INV-2026-1201</h2>
       <p class="ud-modal__desc">Periode 1 sampai 31 Desember 2026 · Jatuh tempo 10 Desember 2026</p>
       <div class="mt">
-        <div class="swl"><span>Kasir (1 kamera · Perilaku, VadCLIP)</span><b>Rp 125.000</b></div>
-        <div class="swl"><span>Pintu Depan (1 kamera · Zona Pagar, Perilaku)</span><b>Rp 75.000</b></div>
-        <div class="swl"><span>Gudang Stok (1 kamera · Zona Pagar, Kebakaran, VadCLIP)</span><b>Rp 165.000</b></div>
+        <div class="swl"><span>Kasir (Perilaku, VadCLIP)</span><b>Rp 125.000</b></div>
+        <div class="swl"><span>Pintu Depan (Zona terlarang, Perilaku)</span><b>Rp 75.000</b></div>
+        <div class="swl"><span>Gudang Stok (Zona terlarang, Kebakaran, VadCLIP)</span><b>Rp 165.000</b></div>
         <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total tagihan</b><b style="font-size:18px;color:var(--primary)">Rp 365.000</b></div>
       </div>
       <div class="ud-field mt">
         <label for="payMethod">Metode pembayaran</label>
         <select class="ud-input" id="payMethod">
+          <option>Virtual Account (BCA, BNI, BRI, Mandiri)</option>
           <option>QRIS</option>
-          <option>Virtual Account (BCA, Mandiri, BRI)</option>
-          <option>Kartu Debit atau Kredit</option>
+          <option>E-wallet (GoPay, OVO, DANA, ShopeePay)</option>
         </select>
       </div>
       <div class="mfoot">
@@ -430,27 +762,34 @@
     </div>
   </div>
 
-  <div class="ud-backdrop" id="modal-simpan-paket">
+  <div class="ud-backdrop" id="modal-inv-prorata">
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
-    <div class="ud-modal mid" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+    <div class="ud-modal mid" role="dialog" aria-modal="true" aria-labelledby="ipTitle">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2 id="spTitle">Konfigurasi tersimpan</h2>
-      <p class="ud-modal__desc">Model AI untuk 3 kamera diperbarui dengan estimasi Rp 365.000 per bulan.</p>
-      <div class="mfoot">
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">OK</span></a>
+      <h2 id="ipTitle">Rincian prorata · INV-2026-1115</h2>
+      <p class="ud-modal__desc">Penambahan kamera Gudang Stok pada 15 November 2026 (sisa 16 dari 30 hari).</p>
+      <div class="mt">
+        <div class="swl"><div><b>Zona terlarang</b><div class="mini">Rp 35.000 × 16 ÷ 30 hari</div></div><b>Rp 18.667</b></div>
+        <div class="swl"><div><b>Kebakaran (GPU)</b><div class="mini">Rp 45.000 × 16 ÷ 30 hari</div></div><b>Rp 24.000</b></div>
+        <div class="swl"><div><b>VadCLIP (GPU)</b><div class="mini">Rp 85.000 × 16 ÷ 30 hari</div></div><b>Rp 45.333</b></div>
+        <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total prorata</b><b style="color:var(--primary)">Rp 88.000</b></div>
+        <div class="swl"><span>Status pembayaran</span><span class="b ok">Lunas (15 November 2026)</span></div>
       </div>
+      <div class="mfoot"><a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a></div>
     </div>
   </div>
 
-  <div class="ud-backdrop" id="modal-inv-lunas">
+  <div class="ud-backdrop" id="modal-inv-nov">
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
-    <div class="ud-modal mid" role="dialog" aria-modal="true">
+    <div class="ud-modal mid" role="dialog" aria-modal="true" aria-labelledby="inTitle">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2>Rincian tagihan · INV-2026-1115</h2>
-      <p class="ud-modal__desc">Tagihan prorata kamera Gudang Stok untuk 16 dari 30 hari pada November 2026.</p>
+      <h2 id="inTitle">Rincian tagihan · INV-2026-1101</h2>
+      <p class="ud-modal__desc">Tagihan bulanan periode 1 sampai 30 November 2026 (2 kamera aktif sebelum penambahan Gudang Stok).</p>
       <div class="mt">
-        <div class="swl"><span>Gudang Stok (16 dari 30 hari)</span><b>Rp 88.000</b></div>
-        <div class="swl"><span>Status pembayaran</span><span class="b ok">Lunas (15 November 2026)</span></div>
+        <div class="swl"><span>Kasir (Perilaku, VadCLIP)</span><b>Rp 125.000</b></div>
+        <div class="swl"><span>Pintu Depan (Zona terlarang, Perilaku)</span><b>Rp 75.000</b></div>
+        <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total tagihan</b><b style="color:var(--primary)">Rp 200.000</b></div>
+        <div class="swl"><span>Status pembayaran</span><span class="b ok">Lunas (02 November 2026)</span></div>
       </div>
       <div class="mfoot"><a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a></div>
     </div>
