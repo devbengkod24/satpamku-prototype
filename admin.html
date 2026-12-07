@@ -2326,12 +2326,19 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
   .g2,.g3{grid-template-columns:1fr}
   .kv{grid-template-columns:repeat(2,1fr)}
 }
+.info-i{all:unset;cursor:pointer;display:inline-flex;vertical-align:-3px;margin-left:5px;color:var(--primary);border-radius:999px}
+.info-i svg{width:15px;height:15px}
+.info-i:focus-visible{outline:2px solid var(--primary-light);outline-offset:2px}
+.tip-pop{position:fixed;z-index:60;width:320px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-lg);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55;color:var(--text-dark);display:none}
+.tip-pop.on{display:block}
+.tip-pop .tr{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.tip-pop .tr .b{flex-shrink:0;min-width:62px;justify-content:center}
 </style>
 </head>
 <body class="ud-root">
 <div class="app">
   <aside class="side">
-    <div class="brand"><div class="brand-mark"><i data-lucide="shield-check"></i></div><div><b>Satpamku</b><small>Panel Admin · mockup v2</small></div></div>
+    <div class="brand"><div class="brand-mark"><i data-lucide="shield-check"></i></div><div><b>Satpamku</b><small>Panel Admin · mockup v3</small></div></div>
     <nav class="nav" id="nav"></nav>
   </aside>
   <div class="main">
@@ -2346,49 +2353,25 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
 <section class="page" id="p-ringkasan">
   <div class="phead"><div>
     <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Ringkasan</h2></div></div>
-    <p>Kondisi seluruh kamera, alarm, dan server dalam 24 jam terakhir.</p></div>
+    <p>Alarm terkirim, report dari pengguna, dan beban server dalam 24 jam terakhir.</p></div>
   </div>
   <div class="stats">
-    <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="cctv" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value">63 / 66</p><p class="ud-stat__label">Kamera online</p></div></div>
+    <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="cctv" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value" id="stCams"></p><p class="ud-stat__label">Kamera terdaftar</p></div></div>
     <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="siren" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value">148</p><p class="ud-stat__label">Alarm terkirim ke pengguna (24 jam)</p></div></div>
-    <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="circle-x" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value">18%</p><p class="ud-stat__label">Alarm palsu (dari event tervalidasi)</p></div></div>
-    <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="cpu" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value">62%</p><p class="ud-stat__label">Rata-rata beban GPU semua server</p></div></div>
+    <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="message-square-warning" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value" id="stRep"></p><p class="ud-stat__label">Report pengguna masuk (24 jam)</p></div></div>
   </div>
-  <div class="grid g-21">
-    <div class="card chart">
-      <div class="chead">
-        <div><h3><i data-lucide="chart-column"></i><span id="chartTitle"></span></h3><div class="sub" id="chartSub"></div></div>
-        <div class="tabs" id="chartTabs"></div>
-      </div>
-      <div id="chartBox"></div>
-      <div class="legend mt" id="chartLegend"></div>
-      <div class="callout gold mt"><i data-lucide="lightbulb"></i><div><b>Saran isi grafik (revisi #3).</b> Ada 3 pilihan pada tab di atas. Rekomendasi saya: <b>Alarm per jam</b> sebagai grafik utama, karena langsung menjawab "jam berapa paling rawan, dan detektor mana yang paling ramai". <b>Tren alarm palsu</b> cocok untuk memantau kualitas model setelah ambang diubah. <b>Beban GPU</b> menunjukkan jam sibuk server. Pilih satu untuk versi final, sisanya bisa dipindah ke halaman Evaluasi.</div></div>
+  <div class="grid g2">
+    <div class="card">
+      <div class="chead"><h3><i data-lucide="server"></i>Rata-rata Beban GPU per Server</h3>
+        <select class="ud-input" id="avgRange" style="width:auto;padding:4px 8px;font-size:12px"><option value="h1">1 jam</option><option value="h24" selected>24 jam</option><option value="d7">7 hari</option></select></div>
+      <div id="avgSrv"></div>
     </div>
-    <div class="grid" style="align-content:start">
-      <div class="card">
-        <div class="chead"><h3><i data-lucide="server"></i>Rata-rata Beban GPU per Server</h3>
-          <select class="ud-input" id="avgRange" style="width:auto;padding:4px 8px;font-size:12px"><option value="h1">1 jam</option><option value="h24" selected>24 jam</option><option value="d7">7 hari</option></select></div>
-        <div id="avgSrv"></div>
-      </div>
-      <div class="card">
-        <h3 style="margin-bottom:6px"><i data-lucide="bell-ring"></i>Perlu Perhatian</h3>
-        <div class="att"><i data-lucide="wifi-off" style="color:var(--err)"></i><div><b>3 kamera offline</b> &gt; 10 menit<div class="mini">Kos Melati · Gerbang, Gudang Berkah · Dok 2, Klinik · Parkir</div></div></div>
-        <div class="att"><i data-lucide="inbox" style="color:var(--primary)"></i><div><b>4 pengajuan CCTV</b> menunggu review<div class="mini">1 gagal cek koneksi RTSP</div></div></div>
-        <div class="att"><i data-lucide="thermometer" style="color:var(--warn)"></i><div><b>gpu-node-02</b> beban 91%, suhu 82°C<div class="mini">23 / 24 kamera, pertimbangkan tambah device</div></div></div>
-        <div class="att"><i data-lucide="send" style="color:var(--warn)"></i><div><b>2 notifikasi gagal terkirim</b><div class="mini">Token FCM pengguna kedaluwarsa</div></div></div>
-      </div>
+    <div class="card">
+      <div class="chead"><div><h3><i data-lucide="bell-ring"></i>Perlu Perhatian</h3><div class="sub">Report dari pengguna: alert yang ternyata salah setelah dicek. Hanya laporan, tanpa tindak lanjut.</div></div>
+        <button class="btn-ghost" onclick="openReports()"><i data-lucide="list"></i>Lihat semua</button></div>
+      <div id="repList"></div>
     </div>
   </div>
-</section>
-
-<!-- ================= 2. PENGAJUAN ================= -->
-<section class="page" id="p-pengajuan">
-  <div class="phead"><div>
-    <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Pengajuan CCTV</h2></div></div>
-    <p>Kamera yang diajukan pengguna dari aplikasi. Sistem menjalankan 7 cek otomatis, lalu admin memutuskan <b>Acceptable</b> atau <b>Ditolak</b>.</p></div>
-    <div class="tabs" id="subTabs"></div>
-  </div>
-  <div class="card"><div class="twrap"><table class="tbl" id="subTbl"></table></div></div>
 </section>
 
 <!-- ================= 3. CCTV TERDAFTAR ================= -->
@@ -2396,7 +2379,7 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
   <div id="cctvUsers">
     <div class="phead"><div>
       <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>CCTV Terdaftar</h2></div></div>
-      <p>Daftar pengguna yang punya kamera aktif. Klik baris untuk melihat semua kamera milik pengguna itu.</p></div>
+      <p>Daftar pengguna yang punya kamera. Klik baris untuk melihat semua kamera milik pengguna itu.</p></div>
       <div class="ud-field" style="margin:0;min-width:260px"><div class="ud-field__wrap"><i data-lucide="search" class="ud-icon"></i><input class="ud-input ud-input--icon" id="cctvSearch" placeholder="Cari pengguna…"></div></div>
     </div>
     <div class="card"><div class="twrap"><table class="tbl" id="cctvTbl"></table></div></div>
@@ -2404,76 +2387,17 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
   <div id="cctvDetail" class="hide"></div>
 </section>
 
-<!-- ================= 4. VALIDASI EVENT ================= -->
-<section class="page" id="p-validasi">
+<!-- ================= 4. SERVER ================= -->
+<section class="page" id="p-server">
   <div class="phead"><div>
-    <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Validasi Event</h2></div></div>
-    <p>Alarm sudah terkirim ke pengguna. Di sini tim mengecek kebenarannya untuk statistik dan fine-tuning.</p></div>
-    <div class="tabs" id="evTabs"></div>
+    <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Server</h2></div></div>
+    <p>Penggunaan tiap node. Scheduler membagi kamera ke node lewat heartbeat dan lease. Node baru otomatis menerima kamera.</p></div>
+    <button class="ud-btn ud-btn--primary ud-btn--sm" onclick="openM('mDevice')"><span class="ud-btn__label"><i data-lucide="plus"></i>Tambah Device</span></button>
   </div>
-  <div class="callout mt" style="margin:0 0 16px"><i data-lucide="layers"></i><div><b>Supaya tidak diklik satu per satu:</b> (1) pemilik kamera menjawab <i>Benar / Bukan</i> langsung dari notifikasi di aplikasi, (2) admin hanya melihat event <b>prioritas</b>: skor dekat ambang, dijawab "Bukan" oleh pengguna, atau sampel acak 5%, (3) event mirip dari kamera yang sama dikelompokkan dan divalidasi sekaligus, (4) centang banyak lalu pakai aksi massal, atau pintasan <span class="kbd">B</span> benar · <span class="kbd">P</span> alarm palsu · <span class="kbd">J</span>/<span class="kbd">K</span> pindah event.</div></div>
-  <div class="grid g-21">
-    <div class="card">
-      <div class="bulk" id="bulk"><b id="bulkN">0</b> dipilih
-        <span style="flex:1"></span>
-        <button class="btn-ghost" onclick="bulkSet('Benar')"><i data-lucide="check"></i>Tandai Benar</button>
-        <button class="btn-ghost" onclick="bulkSet('Alarm palsu')"><i data-lucide="x"></i>Tandai Alarm Palsu</button>
-        <button class="btn-ghost" onclick="clearSel()">Batal</button></div>
-      <div class="twrap"><table class="tbl" id="evTbl"></table></div>
-    </div>
-    <div class="card evd" id="evDetail"></div>
-  </div>
-  <div class="card mt">
-    <div class="chead"><div><h3><i data-lucide="history"></i>Riwayat Hasil Audit</h3><div class="sub">Jejak setiap keputusan validasi: siapa, kapan, dan apa yang diubah. Data ini yang dipakai halaman Evaluasi.</div></div>
-      <div class="row"><select class="ud-input" id="histFilter" style="width:auto;padding:6px 10px;font-size:13px"><option value="">Semua hasil</option><option>Benar</option><option>Alarm palsu</option><option>Pelaku dikoreksi</option></select><button class="btn-ghost" onclick="toast('Ekspor labels.csv dimulai (dummy)')"><i data-lucide="download"></i>Ekspor labels.csv</button></div></div>
-    <div class="twrap"><table class="tbl" id="histTbl"></table></div>
-  </div>
+  <div class="card"><div class="twrap"><table class="tbl" id="srvTbl"></table></div></div>
 </section>
 
-<!-- ================= 5. MODEL AI ================= -->
-<section class="page" id="p-model">
-  <div class="phead"><div>
-    <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Model AI</h2></div></div>
-    <p>Versi model yang dipakai worker, dan ambang global yang berlaku untuk semua kamera.</p></div>
-    <button class="ud-btn ud-btn--primary ud-btn--sm" onclick="toast('Form unggah versi model (dummy)')"><span class="ud-btn__label"><i data-lucide="upload"></i>Unggah Versi</span></button>
-  </div>
-  <div class="card"><h3 style="margin-bottom:10px"><i data-lucide="boxes"></i>Versi Model Aktif</h3><div class="twrap"><table class="tbl" id="modelTbl"></table></div></div>
-  <div class="card mt">
-    <div class="chead"><div><h3><i data-lucide="sliders-horizontal"></i>Ambang Global per Kategori</h3><div class="sub">Klik model untuk melihat ambang yang tersedia.</div></div></div>
-    <div class="grid g-12">
-      <div id="modelList"></div>
-      <div id="thrPanel"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= 6. EVALUASI & SERVER ================= -->
-<section class="page" id="p-evaluasi">
-  <div class="phead"><div>
-    <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Evaluasi &amp; Server</h2></div></div>
-    <p>Kualitas model (dari Riwayat Hasil Audit) dan beban tiap node.</p></div>
-    <select class="ud-input" style="width:auto;padding:6px 10px"><option>7 hari terakhir</option><option>30 hari terakhir</option></select>
-  </div>
-  <div class="card">
-    <div class="chead"><div><h3><i data-lucide="send"></i>Pengiriman Alarm ke Pengguna</h3><div class="sub">Alarm dikirim <b>langsung oleh model</b> ke aplikasi pengguna (push FCM), tanpa menunggu validasi admin. Validasi dilakukan sesudahnya.</div></div><span class="b ok">Otomatis</span></div>
-    <div class="grid g3" style="grid-template-columns:repeat(4,minmax(0,1fr))" id="alertStats"></div>
-    <div class="mini mt">Alur: Worker deteksi → klip disimpan → event ke NATS → <b>push langsung ke pengguna</b> → pengguna jawab Benar/Bukan → masuk antrean audit (hanya yang prioritas).</div>
-  </div>
-  <div class="grid g2 mt">
-    <div class="card"><h3 style="margin-bottom:12px"><i data-lucide="target"></i>Precision per Kategori</h3><div id="precBox"></div></div>
-    <div class="card"><h3 style="margin-bottom:12px"><i data-lucide="grid-3x3"></i>Confusion Matrix <span class="sub" style="font-weight:400">(baris = sebenarnya, kolom = prediksi)</span></h3><div class="twrap" id="cmBox"></div></div>
-    <div class="card"><h3 style="margin-bottom:12px"><i data-lucide="user-search"></i>Akurasi Tebakan Pelaku</h3>
-      <div class="row" style="gap:24px;align-items:flex-end"><div><div style="font-size:34px;font-weight:700;color:var(--primary)">74%</div><div class="mini">suspect_track_id = true_suspect_track_id</div></div><div class="mini">dari 212 event dengan pelaku terkoreksi<br>salah tebak paling sering: satpam yang mengejar (31%)</div></div></div>
-    <div class="card"><h3 style="margin-bottom:12px"><i data-lucide="camera-off"></i>Kamera Paling Sering Alarm Palsu</h3><div id="fpCams"></div></div>
-  </div>
-  <div class="card mt">
-    <div class="chead"><div><h3><i data-lucide="server"></i>Beban Server</h3><div class="sub">Scheduler membagi kamera ke node lewat heartbeat & lease. Node baru otomatis menerima kamera.</div></div>
-      <button class="ud-btn ud-btn--primary ud-btn--sm" onclick="openM('mDevice')"><span class="ud-btn__label"><i data-lucide="plus"></i>Tambah Device</span></button></div>
-    <div class="twrap"><table class="tbl" id="srvTbl"></table></div>
-  </div>
-</section>
-
-<!-- ================= 7. PENGGUNA ================= -->
+<!-- ================= 5. PENGGUNA ================= -->
 <section class="page" id="p-pengguna">
   <div class="phead"><div>
     <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Pengguna</h2></div></div>
@@ -2483,35 +2407,44 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
   <div class="card"><div class="twrap"><table class="tbl" id="userTbl"></table></div></div>
 </section>
 
-<!-- ================= 8. MANAJEMEN PAKET ================= -->
-<section class="page" id="p-paket">
+<!-- ================= 6. MANAJEMEN LANGGANAN ================= -->
+<section class="page" id="p-langganan">
   <div class="phead"><div>
-    <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Manajemen Paket</h2></div></div>
-    <p>Paket langganan per kamera per bulan dan simulasi harga saat pengguna memilih model.</p></div>
+    <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Manajemen Langganan</h2></div></div>
+    <p>Tidak ada paket. Pengguna membayar per model per kamera per bulan, dan semua model punya harga yang sama.</p></div>
   </div>
-  <div class="callout gold" style="margin-bottom:16px"><i data-lucide="messages-square"></i><div><b>Seluruh halaman ini bahan diskusi.</b> Nama paket, isi fitur, harga, dan rumus estimasi masih contoh untuk didiskusikan. Belum ada keputusan final.</div></div>
-  <div class="grid g3" id="plans"></div>
-  <div class="card mt">
-    <div class="chead"><div><h3><i data-lucide="calculator"></i>Estimasi Harga Otomatis</h3><div class="sub">Simulasi layar di aplikasi pengguna: pengguna memilih model, harga dan paket yang cocok dihitung otomatis.</div></div><span class="b info plain">Bahan diskusi</span></div>
-    <div class="grid g-21">
-      <div>
-        <div class="sub" style="margin-bottom:8px;font-weight:600;color:var(--text-dark)">1. Pilih model yang ingin dipakai</div>
-        <div id="featList"></div>
-        <div class="grid g2 mt">
-          <div class="ud-field"><label for="estCams">2. Jumlah kamera</label><input class="ud-input" type="number" id="estCams" min="1" max="200" value="4"></div>
-          <div class="ud-field"><label for="estRet">3. Simpan klip</label><select class="ud-input" id="estRet"><option value="7">7 hari</option><option value="30" selected>30 hari</option><option value="90">90 hari</option></select></div>
-        </div>
-      </div>
-      <div class="sum" id="estSum"></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="margin-bottom:12px"><i data-lucide="tag"></i>Harga per Model per Kamera</h3>
+      <div class="ud-field"><label for="priceIn">Harga / model / kamera / bulan (Rp)</label><input class="ud-input" type="number" id="priceIn" min="0" step="1000"></div>
+      <div class="ud-field"><label for="priceFrom">Berlaku mulai</label><input class="ud-input" type="date" id="priceFrom" value="2027-01-01"></div>
+      <div class="mini">Harga baru berlaku untuk tagihan berikutnya. Tagihan yang sudah terbit tidak berubah.</div>
+      <div class="mfoot"><button class="btn-ghost" onclick="resetPrice()">Batal</button><button class="ud-btn ud-btn--primary ud-btn--sm" onclick="savePrice()"><span class="ud-btn__label">Simpan Harga</span></button></div>
     </div>
+    <div class="card">
+      <h3 style="margin-bottom:12px"><i data-lucide="calculator"></i>Contoh Tagihan Pengguna</h3>
+      <div class="grid g2">
+        <div class="ud-field"><label for="simModels">Jumlah model dipakai</label><input class="ud-input" type="number" id="simModels" min="1" max="5" value="2"></div>
+        <div class="ud-field"><label for="simCams">Jumlah kamera</label><input class="ud-input" type="number" id="simCams" min="1" max="200" value="3"></div>
+      </div>
+      <div class="sum" id="simSum"></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <h3 style="margin-bottom:10px"><i data-lucide="boxes"></i>Model yang Bisa Dipilih Pengguna</h3>
+    <div class="twrap"><table class="tbl" id="modelPriceTbl"></table></div>
+  </div>
+  <div class="card mt">
+    <h3 style="margin-bottom:10px"><i data-lucide="history"></i>Riwayat Perubahan Harga</h3>
+    <div class="twrap"><table class="tbl" id="priceHistTbl"></table></div>
   </div>
 </section>
 
-<!-- ================= 9. AUDIT LOG ================= -->
+<!-- ================= 7. AUDIT LOG ================= -->
 <section class="page" id="p-audit">
   <div class="phead"><div>
     <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Audit Log</h2></div></div>
-    <p>Semua aksi admin, termasuk membuka live view kamera pengguna (kebutuhan UU PDP).</p></div>
+    <p>Semua aksi admin: live view, ubah zona atas request, harga langganan, akun, dan server. Akses live view wajib tercatat (kebutuhan UU PDP).</p></div>
   </div>
   <div class="card"><div class="twrap"><table class="tbl" id="auditTbl"></table></div></div>
 </section>
@@ -2521,9 +2454,11 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
 </div>
 
 <!-- ================= MODALS ================= -->
-<div class="ud-backdrop" id="mSub" onclick="bgClose(event)"><div class="ud-modal wide" role="dialog" aria-modal="true">
+<div class="ud-backdrop" id="mRep" onclick="bgClose(event)"><div class="ud-modal wide" role="dialog" aria-modal="true">
   <button class="ud-modal__close" onclick="closeM()" aria-label="Tutup"><i data-lucide="x" class="ud-icon"></i></button>
-  <div id="mSubBody"></div>
+  <h2>Semua Report Pengguna</h2>
+  <p class="ud-modal__desc">Alert yang menurut pengguna salah setelah dicek. Hanya laporan, admin tidak menindaklanjuti.</p>
+  <div class="twrap mt"><table class="tbl" id="repTbl"></table></div>
 </div></div>
 
 <div class="ud-backdrop" id="mUserCams" onclick="bgClose(event)"><div class="ud-modal wide" role="dialog" aria-modal="true">
@@ -2543,7 +2478,6 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
       <div class="ud-field"><label>Alamat (host / IP internal)</label><input class="ud-input" placeholder="10.0.0.14"></div>
       <div class="ud-field"><label>Kapasitas kamera</label><input class="ud-input" type="number" value="24"></div>
     </div>
-    <div class="ud-field"><label>Paket yang dilayani</label><select class="ud-input"><option>Semua paket</option><option>Hanya Dasar (CPU)</option><option>Pro & Bisnis (GPU)</option></select></div>
     <label class="cbl"><input type="checkbox" checked> Langsung terima kamera baru (scheduler boleh memindahkan kamera dari node yang penuh)</label>
   </div>
   <div class="mfoot"><button class="btn-ghost" onclick="closeM()">Batal</button><button class="ud-btn ud-btn--primary ud-btn--sm" onclick="closeM();toast('gpu-node-04 ditambahkan, menunggu heartbeat pertama')"><span class="ud-btn__label">Simpan Device</span></button></div>
@@ -2552,47 +2486,54 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
 <div class="ud-backdrop" id="mLive" onclick="bgClose(event)"><div class="ud-modal wide" role="dialog" aria-modal="true">
   <button class="ud-modal__close" onclick="closeM()" aria-label="Tutup"><i data-lucide="x" class="ud-icon"></i></button>
   <h2 id="mLiveTitle">Live view</h2>
-  <p class="ud-modal__desc">Akses ini tercatat di Audit Log.</p>
+  <p class="ud-modal__desc" id="mLiveDesc">Akses ini tercatat di Audit Log.</p>
   <div class="thumb mt" style="aspect-ratio:16/9"><span class="lbl live">LIVE · WebRTC</span><i data-lucide="video" class="ph"></i><span class="ts" id="mLiveTs"></span></div>
 </div></div>
 
+<div class="ud-backdrop" id="mConfirm" onclick="bgClose(event)"><div class="ud-modal" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle">
+  <button class="ud-modal__close" onclick="closeM()" aria-label="Tutup"><i data-lucide="x" class="ud-icon"></i></button>
+  <div id="cfBody"></div>
+</div></div>
+
+<div class="tip-pop" id="tipPop" role="tooltip"></div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* ======================= DATA DUMMY ======================= */
-const PAGES=[['ringkasan','Ringkasan','layout-dashboard'],['pengajuan','Pengajuan CCTV','inbox','4'],['cctv','CCTV Terdaftar','cctv'],['validasi','Validasi Event','check-check','9'],['model','Model AI','brain'],['evaluasi','Evaluasi & Server','activity'],['pengguna','Pengguna','users'],['paket','Manajemen Paket','package','draf'],['audit','Audit Log','scroll-text']];
+const PAGES=[['ringkasan','Ringkasan','layout-dashboard'],['cctv','CCTV Terdaftar','cctv'],['server','Server','server'],['pengguna','Pengguna','users'],['langganan','Manajemen Langganan','receipt'],['audit','Audit Log','scroll-text']];
 
 const USERS=[
- {id:'U01',akun:'Toko Maju Jaya',pemilik:'Budi Santoso',email:'budi@contoh.id',tipe:'Toko',paket:'Pro',st:'Aktif'},
- {id:'U02',akun:'PT Sinar Logistik',pemilik:'Rina Anggraini',email:'rina@contoh.id',tipe:'Perusahaan',paket:'Bisnis',st:'Aktif'},
- {id:'U03',akun:'Rumah Keluarga Hadi',pemilik:'Hadi Wibowo',email:'hadi@contoh.id',tipe:'Perorangan',paket:'Dasar',st:'Aktif'},
- {id:'U04',akun:'Kos Melati',pemilik:'Sari Puspita',email:'sari@contoh.id',tipe:'Perorangan',paket:'Dasar',st:'Suspend'},
- {id:'U05',akun:'Klinik Sehat Utama',pemilik:'dr. Yoga Pratama',email:'yoga@contoh.id',tipe:'Perusahaan',paket:'Pro',st:'Aktif'},
- {id:'U06',akun:'Gudang Berkah',pemilik:'Andi Kurniawan',email:'andi@contoh.id',tipe:'Perusahaan',paket:'Pro',st:'Aktif'},
+ {id:'U01',akun:'Toko Maju Jaya',pemilik:'Budi Santoso',email:'budi@contoh.id',st:'Aktif'},
+ {id:'U02',akun:'PT Sinar Logistik',pemilik:'Rina Anggraini',email:'rina@contoh.id',st:'Aktif'},
+ {id:'U03',akun:'Rumah Keluarga Hadi',pemilik:'Hadi Wibowo',email:'hadi@contoh.id',st:'Aktif'},
+ {id:'U04',akun:'Kos Melati',pemilik:'Sari Puspita',email:'sari@contoh.id',st:'Suspend'},
+ {id:'U05',akun:'Klinik Sehat Utama',pemilik:'dr. Yoga Pratama',email:'yoga@contoh.id',st:'Aktif'},
+ {id:'U06',akun:'Gudang Berkah',pemilik:'Andi Kurniawan',email:'andi@contoh.id',st:'Aktif'},
 ];
-// det: vad,zona,run,loit,crowd
-function C(id,u,nama,lok,st,fps,rc,last,srv,det,jadwal){return {id,u,nama,lok,st,fps,rc,last,srv,det:det.split('').map(Number),jadwal}}
+// det: vad,zona,run,loit,crowd · priv: publik | terbatas | privat · req: request terbuka dari pengguna (live, zona)
+function C(id,u,nama,lok,st,fps,rc,last,srv,det,jadwal,priv,req){return {id,u,nama,lok,st,fps,rc,last,srv,det:det.split('').map(Number),jadwal,priv,req:req?req.split(','):[]}}
 const CAMS=[
- C('C-101','U01','Kasir','Lantai 1','online',15,0,'baru saja','gpu-node-01','10110','24 jam'),
- C('C-102','U01','Pintu Depan','Teras','online',15,2,'baru saja','gpu-node-01','11100','24 jam'),
- C('C-103','U01','Gudang Stok','Belakang','online',12,1,'baru saja','gpu-node-01','11010','18:00–07:00'),
- C('C-201','U02','Gerbang Utama','Pos 1','online',20,0,'baru saja','gpu-node-02','11111','24 jam'),
- C('C-202','U02','Dok Bongkar 1','Gudang A','online',20,4,'baru saja','gpu-node-02','10111','24 jam'),
- C('C-203','U02','Dok Bongkar 2','Gudang A','online',18,1,'baru saja','gpu-node-02','10111','24 jam'),
- C('C-204','U02','Pagar Timur','Perimeter','online',15,0,'baru saja','gpu-node-02','01010','18:00–06:00'),
- C('C-205','U02','Parkir Truk','Halaman','online',15,3,'baru saja','gpu-node-03','10011','24 jam'),
- C('C-301','U03','Halaman Depan','Rumah','online',10,0,'baru saja','cpu-node-01','01110','24 jam'),
- C('C-302','U03','Garasi','Rumah','online',10,1,'baru saja','cpu-node-01','01010','22:00–05:00'),
- C('C-401','U04','Gerbang','Kos','offline',0,9,'14 menit lalu','cpu-node-01','01100','24 jam'),
- C('C-402','U04','Lorong Kamar','Lantai 2','online',8,2,'baru saja','cpu-node-01','00110','24 jam'),
- C('C-501','U05','Lobi','Lantai 1','online',15,0,'baru saja','gpu-node-03','10101','24 jam'),
- C('C-502','U05','Apotek','Lantai 1','online',15,0,'baru saja','gpu-node-03','10010','07:00–22:00'),
- C('C-503','U05','Parkir','Basement','offline',0,6,'22 menit lalu','gpu-node-03','11110','24 jam'),
- C('C-601','U06','Pintu Gudang','Utama','online',15,1,'baru saja','gpu-node-02','11110','24 jam'),
- C('C-602','U06','Dok 2','Samping','offline',0,12,'31 menit lalu','gpu-node-02','10110','24 jam'),
- C('C-603','U06','Rak Barang','Dalam','online',12,0,'baru saja','gpu-node-01','10010','24 jam'),
+ C('C-101','U01','Kasir','Lantai 1','online',15,0,'baru saja','gpu-node-01','10110','24 jam','terbatas',''),
+ C('C-102','U01','Pintu Depan','Teras','online',15,2,'baru saja','gpu-node-01','11100','24 jam','terbatas',''),
+ C('C-103','U01','Gudang Stok','Belakang','online',12,1,'baru saja','gpu-node-01','11010','18:00–07:00','terbatas','zona'),
+ C('C-201','U02','Gerbang Utama','Pos 1','online',20,0,'baru saja','gpu-node-02','11111','24 jam','publik',''),
+ C('C-202','U02','Dok Bongkar 1','Gudang A','online',20,4,'baru saja','gpu-node-02','10111','24 jam','terbatas',''),
+ C('C-203','U02','Dok Bongkar 2','Gudang A','online',18,1,'baru saja','gpu-node-02','10111','24 jam','terbatas',''),
+ C('C-204','U02','Pagar Timur','Perimeter','online',15,0,'baru saja','gpu-node-02','01010','18:00–06:00','publik','zona'),
+ C('C-205','U02','Parkir Truk','Halaman','online',15,3,'baru saja','gpu-node-03','10011','24 jam','terbatas',''),
+ C('C-301','U03','Halaman Depan','Rumah','online',10,0,'baru saja','cpu-node-01','01110','24 jam','privat','live'),
+ C('C-302','U03','Garasi','Rumah','online',10,1,'baru saja','cpu-node-01','01010','22:00–05:00','privat',''),
+ C('C-401','U04','Gerbang','Kos','offline',0,9,'14 menit lalu','cpu-node-01','01100','24 jam','terbatas',''),
+ C('C-402','U04','Lorong Kamar','Lantai 2','online',8,2,'baru saja','cpu-node-01','00110','24 jam','privat',''),
+ C('C-501','U05','Lobi','Lantai 1','online',15,0,'baru saja','gpu-node-03','10101','24 jam','publik',''),
+ C('C-502','U05','Apotek','Lantai 1','online',15,0,'baru saja','gpu-node-03','10010','07:00–22:00','privat','live,zona'),
+ C('C-503','U05','Parkir','Basement','offline',0,6,'22 menit lalu','gpu-node-03','11110','24 jam','terbatas',''),
+ C('C-601','U06','Pintu Gudang','Utama','online',15,1,'baru saja','gpu-node-02','11110','24 jam','terbatas',''),
+ C('C-602','U06','Dok 2','Samping','offline',0,12,'31 menit lalu','gpu-node-02','10110','24 jam','terbatas',''),
+ C('C-603','U06','Rak Barang','Dalam','online',12,0,'baru saja','gpu-node-01','10010','24 jam','terbatas',''),
 ];
-const DET=[['VadCLIP (4 kategori)','vad'],['Zona Pagar','zona'],['Running','run'],['Loitering','loit'],['Crowded','crowd']];
+const DET=[['VadCLIP (4 kategori)','vad','Perkelahian, penyerangan, pencurian, vandalisme','GPU'],['Zona Pagar','zona','Alarm saat orang masuk area terlarang','CPU'],['Running','run','Orang berlari cepat','CPU'],['Loitering','loit','Orang berlama-lama di satu area','CPU'],['Crowded','crowd','Kerumunan di atas batas jumlah orang','CPU']];
+const PRIV={publik:['ok','Publik','Semua anggota, tamu, dan admin bisa melihat'],terbatas:['info','Terbatas','Semi-privat: admin dan anggota akun bisa melihat, tamu tidak'],privat:['err','Privat','Hanya pemilik dan anggota. Admin perlu request pengguna']};
 
 const SERVERS=[
  {id:'gpu-node-01',hw:'RTX 4090 · 24 GB',util:72,avg:{h1:75,h24:68,d7:64},vram:15.2,vmax:24,temp:71,cams:18,cap:24,lat:180,st:'ok'},
@@ -2601,66 +2542,30 @@ const SERVERS=[
  {id:'cpu-node-01',hw:'CPU · OpenVINO',util:58,avg:{h1:60,h24:55,d7:52},vram:null,vmax:null,temp:58,cams:12,cap:16,lat:420,st:'ok'},
 ];
 
-const CHECKS=['Koneksi RTSP','Codec & resolusi','FPS & stabilitas (30 dtk)','Substream','Ukuran orang (uji YOLO)','Kamera statis','Mode IR malam'];
-const SUBS=[
- {id:'P-031',u:'U02',nama:'Gerbang Belakang',lok:'Gudang B',tgl:'2026-12-05 09:12',rtsp:'rtsp://***@10.8.2.15:554/stream1',st:'Menunggu',
-  c:[['ok','Terbuka dalam 0,8 dtk'],['ok','H.264 · 1920×1080'],['ok','20 fps, 0 frame drop'],['ok','640×360 tersedia'],['ok','Tinggi orang ≈ 140 px'],['ok','Pergeseran 0,3 px'],['ok','IR aktif terdeteksi']]},
- {id:'P-030',u:'U01',nama:'Rak Rokok',lok:'Lantai 1',tgl:'2026-12-05 08:40',rtsp:'rtsp://***@192.168.1.10:554/h264',st:'Menunggu',
-  c:[['ok','Terbuka dalam 1,1 dtk'],['ok','H.265 · 2560×1440'],['warn','15 fps, 3 reconnect'],['ok','704×576 tersedia'],['warn','Tinggi orang ≈ 62 px (kecil)'],['ok','Pergeseran 0,5 px'],['ok','IR aktif terdeteksi']]},
- {id:'P-029',u:'U05',nama:'Ruang Tunggu',lok:'Lantai 2',tgl:'2026-12-04 19:03',rtsp:'rtsp://***@10.8.5.21:554/live',st:'Menunggu',
-  c:[['ok','Terbuka dalam 0,6 dtk'],['ok','H.264 · 1920×1080'],['ok','15 fps, 0 frame drop'],['err','Tidak ada substream'],['ok','Tinggi orang ≈ 180 px'],['ok','Pergeseran 0,2 px'],['warn','Tidak bisa dicek (siang)']]},
- {id:'P-028',u:'U03',nama:'Pintu Samping',lok:'Rumah',tgl:'2026-12-04 15:27',rtsp:'rtsp://***@203.0.113.40:8554/cam',st:'Menunggu',
-  c:[['err','Timeout 10 dtk (port tertutup?)'],['mute','—'],['mute','—'],['mute','—'],['mute','—'],['mute','—'],['mute','—']]},
- {id:'P-027',u:'U06',nama:'Dok 3',lok:'Samping',tgl:'2026-12-03 10:15',rtsp:'rtsp://***@10.8.6.12:554/stream1',st:'Disetujui',
-  c:[['ok','OK'],['ok','H.264 · 1920×1080'],['ok','15 fps'],['ok','Ada'],['ok','≈ 120 px'],['ok','Statis'],['ok','IR aktif']]},
- {id:'P-026',u:'U04',nama:'Atap',lok:'Lantai 3',tgl:'2026-12-02 21:44',rtsp:'rtsp://***@10.8.4.9:554/main',st:'Ditolak',alasan:'Kamera PTZ berputar otomatis',
-  c:[['ok','OK'],['ok','H.264 · 1280×720'],['ok','12 fps'],['ok','Ada'],['warn','≈ 55 px'],['err','Bergerak (PTZ patrol)'],['ok','IR aktif']]},
+// Report: alert yang menurut pengguna salah setelah dicek. Hanya laporan, tanpa tindak lanjut.
+const REPORTS=[
+ {id:'R-118',t:'2026-12-05 14:30',cam:'C-101',det:'VadCLIP · Perkelahian',oleh:'Budi Santoso',ket:'Karyawan bercanda, bukan berkelahi'},
+ {id:'R-117',t:'2026-12-05 13:55',cam:'C-202',det:'Loitering',oleh:'Rina Anggraini',ket:'Sopir menunggu bongkar muat'},
+ {id:'R-116',t:'2026-12-05 11:20',cam:'C-501',det:'Running',oleh:'dr. Yoga Pratama',ket:'Perawat terburu-buru ke ruang tindakan'},
+ {id:'R-115',t:'2026-12-05 08:12',cam:'C-302',det:'Zona Pagar',oleh:'Hadi Wibowo',ket:'Anak sendiri pulang lewat pagar samping'},
+ {id:'R-114',t:'2026-12-04 22:47',cam:'C-603',det:'VadCLIP · Pencurian',oleh:'Andi Kurniawan',ket:'Karyawan stok opname malam'},
+ {id:'R-113',t:'2026-12-04 19:05',cam:'C-601',det:'Crowded',oleh:'Andi Kurniawan',ket:'Briefing shift malam'},
 ];
 
-const EVENTS=[
- {id:'E-9021',cam:'C-101',t:'05/12 14:22',det:'VadCLIP · Perkelahian',skor:.82,thr:.80,user:'Bukan',why:'Pengguna jawab Bukan',grp:'',tr:[3,7],sus:7},
- {id:'E-9019',cam:'C-202',t:'05/12 13:58',det:'Behavior · Loitering',skor:.66,thr:.60,user:'—',why:'Skor dekat ambang',grp:'G-12',tr:[2],sus:2},
- {id:'E-9018',cam:'C-202',t:'05/12 13:51',det:'Behavior · Loitering',skor:.64,thr:.60,user:'—',why:'Skor dekat ambang',grp:'G-12',tr:[2],sus:2},
- {id:'E-9017',cam:'C-202',t:'05/12 13:40',det:'Behavior · Loitering',skor:.63,thr:.60,user:'—',why:'Skor dekat ambang',grp:'G-12',tr:[2],sus:2},
- {id:'E-9015',cam:'C-204',t:'05/12 02:14',det:'Zona Pagar',skor:.97,thr:.50,user:'Benar',why:'Sampel acak 5%',grp:'',tr:[4,7],sus:7},
- {id:'E-9012',cam:'C-501',t:'05/12 01:30',det:'Behavior · Running',skor:.71,thr:.70,user:'Bukan',why:'Pengguna jawab Bukan',grp:'',tr:[1],sus:1},
- {id:'E-9010',cam:'C-102',t:'04/12 23:05',det:'VadCLIP · Pencurian',skor:.87,thr:.85,user:'—',why:'Skor dekat ambang',grp:'',tr:[5,9],sus:5},
- {id:'E-9007',cam:'C-302',t:'04/12 22:41',det:'Zona Pagar',skor:.93,thr:.50,user:'Bukan',why:'Pengguna jawab Bukan',grp:'',tr:[1],sus:1},
- {id:'E-9004',cam:'C-601',t:'04/12 20:12',det:'Behavior · Crowded',skor:.74,thr:.70,user:'—',why:'Sampel acak 5%',grp:'',tr:[1,2,3,4,5,6,7,8,9],sus:null},
+let PRICE=25000;
+const PRICE_HIST=[
+ ['2026-12-01 09:00','—','Rp 25.000','2026-12-01','Laila (admin)','Harga awal'],
 ];
-const HIST=[
- {t:'2026-12-05 14:31',id:'E-9020',cam:'C-205',pred:'VadCLIP · Vandalisme',hasil:'Alarm palsu',pel:'—',oleh:'Pemilik (aplikasi)',cat:'Petugas mengecat ulang dinding'},
- {t:'2026-12-05 14:10',id:'E-9016',cam:'C-204',pred:'Zona Pagar',hasil:'Pelaku dikoreksi',pel:'ID 7 → ID 4',oleh:'Anotator: Nisa',cat:'ID 7 satpam yang mengejar'},
- {t:'2026-12-05 13:02',id:'G-11 (12 event)',cam:'C-603',pred:'Behavior · Loitering',hasil:'Alarm palsu',pel:'—',oleh:'Admin: Dimas (massal)',cat:'Karyawan stok opname'},
- {t:'2026-12-05 11:47',id:'E-9003',cam:'C-101',pred:'VadCLIP · Perkelahian',hasil:'Alarm palsu',pel:'—',oleh:'Admin: Dimas',cat:'Bercanda, bukan berkelahi'},
- {t:'2026-12-05 10:20',id:'E-8998',cam:'C-201',pred:'Zona Pagar',hasil:'Benar',pel:'ID 3 ✓',oleh:'Pemilik (aplikasi)',cat:'—'},
- {t:'2026-12-05 09:55',id:'E-8990',cam:'C-102',pred:'VadCLIP · Pencurian',hasil:'Benar',pel:'ID 5 ✓',oleh:'Anotator: Nisa',cat:'Barang dimasukkan ke tas'},
- {t:'2026-12-04 22:18',id:'E-8971',cam:'C-501',pred:'Behavior · Running',hasil:'Alarm palsu',pel:'—',oleh:'Pemilik (aplikasi)',cat:'Perawat terburu-buru'},
- {t:'2026-12-04 20:03',id:'E-8960',cam:'C-202',pred:'VadCLIP · Penyerangan',hasil:'Pelaku dikoreksi',pel:'ID 2 → ID 6',oleh:'Anotator: Raka',cat:'—'},
-];
-const MODELS=[
- {k:'VadCLIP',d:'Deteksi anomali 4 kategori',file:'model_ucf.pth',ver:'v1.3',fmt:'PyTorch FP16',run:'GPU',used:'41 kamera',upd:'2026-11-28',
-  th:[['Perkelahian',.80,0,1,.01],['Penyerangan',.78,0,1,.01],['Pencurian',.85,0,1,.01],['Vandalisme',.82,0,1,.01]]},
- {k:'YOLO26 (n / s)',d:'Deteksi orang',file:'yolo26s.engine',ver:'v2.1',fmt:'TensorRT FP16 · OpenVINO (CPU)',run:'GPU + CPU',used:'66 kamera',upd:'2026-11-20',
-  th:[['Confidence orang',.40,0,1,.01],['IoU NMS',.50,0,1,.01],['Tinggi orang minimum (px)',48,16,200,1]]},
- {k:'OSNet',d:'Re-ID antar-frame & antar-kamera',file:'osnet_x0_25.engine',ver:'v1.0',fmt:'TensorRT FP16',run:'GPU',used:'41 kamera',upd:'2026-11-12',
-  th:[['Kemiripan galeri',.70,0,1,.01],['Umur track di galeri (dtk)',300,30,1800,30]]},
- {k:'ZoneGuard',d:'Pelanggaran zona pagar',file:'aturan (tanpa bobot)',ver:'v1.2',fmt:'Python',run:'CPU',used:'52 kamera',upd:'2026-11-25',
-  th:[['Overlap kaki dengan zona',.50,0,1,.05],['Lama di zona sebelum alarm (dtk)',3,0,30,1]]},
- {k:'BehaviorGuard',d:'Running / Loitering / Crowded',file:'aturan (tanpa bobot)',ver:'v1.1',fmt:'Python',run:'CPU',used:'58 kamera',upd:'2026-11-25',
-  th:[['Running: kecepatan (× tinggi badan/dtk)',1.5,.5,4,.1],['Loitering: durasi (dtk)',60,10,600,5],['Crowded: jumlah orang',8,3,40,1]]},
- {k:'role_cues',d:'Tebak pelaku dalam event',file:'role_cues.py',ver:'v0.9',fmt:'Python',run:'CPU',used:'41 kamera',upd:'2026-11-30',
-  th:[['Keyakinan minimum pelaku',.60,0,1,.01],['Bobot "mendekati korban"',.40,0,1,.05]]},
-];
+
 const AUDIT=[
- ['2026-12-05 14:40','Dimas (admin)','Membuka live view','C-202 · PT Sinar Logistik','Cek event E-9019'],
- ['2026-12-05 13:02','Dimas (admin)','Validasi massal','G-11 · 12 event','Alarm palsu'],
- ['2026-12-05 11:15','Laila (admin)','Mengubah ambang','VadCLIP · Perkelahian','0,75 → 0,80'],
- ['2026-12-05 09:30','Laila (admin)','Menyetujui pengajuan','P-027 · Gudang Berkah','Ditempatkan ke gpu-node-02'],
- ['2026-12-04 21:50','Dimas (admin)','Menolak pengajuan','P-026 · Kos Melati','Kamera PTZ berputar otomatis'],
- ['2026-12-04 17:22','Laila (admin)','Suspend akun','Kos Melati','Tagihan belum dibayar'],
- ['2026-12-04 16:05','Dimas (admin)','Membuka klip','E-8971 · Klinik Sehat Utama','Validasi'],
+ ['2026-12-05 14:40','Dimas (admin)','Membuka live view','C-202 · PT Sinar Logistik','Kamera Terbatas'],
+ ['2026-12-05 13:10','Laila (admin)','Mengubah zona pagar','C-204 · PT Sinar Logistik','Atas request pengguna (Rina Anggraini)'],
+ ['2026-12-05 11:02','Dimas (admin)','Membuka live view','C-301 · Rumah Keluarga Hadi','Kamera Privat, atas request pengguna'],
+ ['2026-12-05 09:30','Laila (admin)','Menambah device','gpu-node-03','RTX 3090 · kapasitas 20 kamera'],
+ ['2026-12-04 17:22','Laila (admin)','Suspend akun','Kos Melati','Tagihan langganan belum dibayar'],
+ ['2026-12-04 15:05','Dimas (admin)','Drain node','gpu-node-02','Pemeliharaan, kamera dipindah otomatis'],
  ['2026-12-04 10:00','Sistem','Memindahkan kamera','C-205 → gpu-node-03','gpu-node-02 > 90%'],
+ ['2026-12-01 09:00','Laila (admin)','Mengubah harga langganan','Harga per model per kamera','— → Rp 25.000'],
 ];
 
 /* ======================= HELPER ======================= */
@@ -2675,7 +2580,22 @@ function openM(id){document.getElementById(id).classList.add('on');icons()}
 function closeM(){document.querySelectorAll('.ud-backdrop.on').forEach(m=>m.classList.remove('on'))}
 function bgClose(e){if(e.target.classList.contains('ud-backdrop'))closeM()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-const stBadge=s=>({online:'<span class="b ok">Online</span>',offline:'<span class="b err">Offline</span>',paused:'<span class="b mute">Dijeda</span>'}[s]);
+const stBadge=s=>({online:'<span class="b ok">Online</span>',offline:'<span class="b err">Offline</span>'}[s]);
+const privBadge=p=>`<span class="b ${PRIV[p][0]} plain" title="${PRIV[p][2]}"><i data-lucide="${p==='privat'?'lock':p==='publik'?'globe':'users'}" style="width:12px;height:12px"></i>${PRIV[p][1]}</span>`;
+const models=c=>DET.filter((_,i)=>c.det[i]);
+const nowStr=()=>'2026-12-05 14:'+String(45+AUDIT.length%10).padStart(2,'0');
+function logAudit(aksi,obj,ket){AUDIT.unshift([nowStr(),'Anda (admin)',aksi,obj,ket]);renderAudit()}
+
+// Aturan akses live view
+function liveAccess(c){
+  if(c.priv==='privat'&&!c.req.includes('live'))return {show:false,why:'Privat · admin perlu request live view dari pengguna'};
+  if(c.st!=='online')return {show:true,ok:false,why:'Kamera offline'};
+  if(c.priv==='privat')return {show:true,ok:true,req:true,why:'Request live view dari pengguna'};
+  return {show:true,ok:true,why:c.priv==='publik'?'Kamera Publik':'Kamera Terbatas'};
+}
+function liveBtn(c,small){const a=liveAccess(c);
+  if(!a.show)return `<span class="mini" title="${a.why}"><i data-lucide="lock" style="width:13px;height:13px;vertical-align:-2px"></i> ${small?'Privat':a.why}</span>`;
+  return `<button class="btn-ghost" ${a.ok?'':'disabled'} title="${a.why}" onclick="closeM();live('${c.id}')"><i data-lucide="play"></i>${small?'Live':'Live view'}${a.req?' <span class="b warn plain">request</span>':''}</button>`}
 
 /* ======================= NAVIGASI ======================= */
 let cur='ringkasan';
@@ -2687,236 +2607,131 @@ function go(p){cur=p;
   if(p==='cctv')backUsers();
   window.scrollTo(0,0);try{location.hash=p}catch(e){}
 }
-$('#nav').innerHTML=PAGES.map(([id,n,ic,pill])=>`<button data-p="${id}" onclick="go('${id}')"><i data-lucide="${ic}"></i>${n}${pill?`<span class="pill ${pill==='draf'?'draft':''}">${pill}</span>`:''}</button>`).join('');
+$('#nav').innerHTML=PAGES.map(([id,n,ic,pill])=>`<button data-p="${id}" onclick="go('${id}')"><i data-lucide="${ic}"></i>${n}${pill?`<span class="pill">${pill}</span>`:''}</button>`).join('');
 
 /* ======================= 1. RINGKASAN ======================= */
 function renderAvg(){const r=$('#avgRange').value;
   $('#avgSrv').innerHTML=SERVERS.map(s=>{const v=s.avg[r];return `<div class="srvrow"><div><b>${s.id}</b><small>${s.hw} · ${s.cams}/${s.cap} kamera</small></div><div class="meter"><i class="${pct(v)}" style="width:${v}%"></i></div><b class="num" style="text-align:right">${v}%</b></div>`}).join('')}
 $('#avgRange').onchange=renderAvg;
+function repRow(r){const c=CAM(r.cam);return `<div class="att"><i data-lucide="message-square-warning" style="color:var(--warn)"></i><div><b>${c.nama} · ${U(c.u).akun}</b><div class="mini">${r.det} · ${r.t}</div><div style="margin-top:2px">"${r.ket}"</div><div class="mini">Dilaporkan oleh ${r.oleh}</div></div></div>`}
+function renderRing(){$('#stCams').textContent=CAMS.length;$('#stRep').textContent=REPORTS.length;
+  $('#repList').innerHTML=REPORTS.slice(0,4).map(repRow).join('');icons()}
+function openReports(){
+  $('#repTbl').innerHTML=`<thead><tr><th>ID</th><th>Waktu</th><th>Kamera</th><th>Alert</th><th>Isi report</th><th>Pelapor</th></tr></thead><tbody>`+
+   REPORTS.map(r=>{const c=CAM(r.cam);return `<tr><td class="mono">${r.id}</td><td class="mini">${r.t}</td><td><b>${c.nama}</b><div class="mini">${U(c.u).akun}</div></td><td>${r.det}</td><td>${r.ket}</td><td class="mini">${r.oleh}</td></tr>`}).join('')+'</tbody>';
+  openM('mRep')}
 
-function rnd(seed){let x=seed;return()=>((x=(x*9301+49297)%233280)/233280)}
-const CH={
- hour:{t:'Alarm per jam · 24 jam terakhir',s:'Ditumpuk per detektor. Rekomendasi untuk grafik utama.',lg:[['Zona Pagar','var(--primary)'],['VadCLIP','var(--secondary)'],['Behavior','var(--accent-blue)']]},
- fp:{t:'Tren alarm palsu · 7 hari',s:'Jumlah alarm vs persentase alarm palsu (dari event tervalidasi).',lg:[['Total alarm','var(--primary)'],['% alarm palsu','var(--red-600)']]},
- gpu:{t:'Beban GPU per server · 24 jam',s:'Utilisasi rata-rata tiap jam.',lg:SERVERS.map((s,i)=>[s.id,['var(--primary)','var(--red-600)','var(--accent-blue)','var(--yellow-600)'][i]])},
-};
-let chartMode='hour';
-function axis(W,H,P,max,ticks,unit=''){let g='';for(let i=0;i<=ticks;i++){const y=H-P.b-(H-P.t-P.b)*i/ticks;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}" stroke="var(--gray-200)"/><text x="${P.l-6}" y="${y+4}" font-size="10" text-anchor="end" fill="var(--text-muted)">${Math.round(max*i/ticks)}${unit}</text>`}return g}
-function renderChart(){const c=CH[chartMode];$('#chartTitle').textContent=c.t;$('#chartSub').textContent=c.s;
-  $('#chartLegend').innerHTML=c.lg.map(([n,col])=>`<span><i style="background:${col}"></i>${n}</span>`).join('');
-  $('#chartTabs').innerHTML=[['hour','Alarm per jam'],['fp','Tren alarm palsu'],['gpu','Beban GPU']].map(([k,n])=>`<button class="${k===chartMode?'on':''}" onclick="chartMode='${k}';renderChart()">${n}${k==='hour'?' ★':''}</button>`).join('');
-  const W=680,H=240,P={l:34,r:34,t:12,b:24};const iw=W-P.l-P.r,ih=H-P.t-P.b;let svg='';
-  if(chartMode==='hour'){const r=rnd(7);const d=[...Array(24)].map((_,h)=>{const night=(h>=22||h<=4)?1.8:(h>=9&&h<=17?1:0.6);return[Math.round(r()*3*night),Math.round(r()*2*(h>=12&&h<=21?1.6:.7)),Math.round(r()*3*(h>=8&&h<=20?1.4:.6))]});
-    const max=12;svg+=axis(W,H,P,max,4);const bw=iw/24;
-    d.forEach((v,i)=>{let y=H-P.b;['var(--primary)','var(--secondary)','var(--accent-blue)'].forEach((col,k)=>{const h=v[k]/max*ih;y-=h;svg+=`<rect x="${P.l+i*bw+2}" y="${y}" width="${bw-4}" height="${h}" fill="${col}" rx="1.5"><title>${String(i).padStart(2,'0')}:00 · ${c.lg[k][0]}: ${v[k]}</title></rect>`});
-      if(i%3===0)svg+=`<text x="${P.l+i*bw+bw/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--text-muted)">${String(i).padStart(2,'0')}</text>`});}
-  else if(chartMode==='fp'){const days=['29/11','30/11','01/12','02/12','03/12','04/12','05/12'],tot=[132,141,128,155,149,160,148],fp=[27,26,24,23,21,19,18];
-    const max=200;svg+=axis(W,H,P,max,4);const bw=iw/7;
-    tot.forEach((v,i)=>{const h=v/max*ih;svg+=`<rect x="${P.l+i*bw+bw*.25}" y="${H-P.b-h}" width="${bw*.5}" height="${h}" fill="var(--primary)" opacity=".85" rx="3"><title>${days[i]}: ${v} alarm</title></rect><text x="${P.l+i*bw+bw/2}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--text-muted)">${days[i]}</text>`});
-    const pts=fp.map((v,i)=>[P.l+i*bw+bw/2,H-P.b-v/40*ih]);svg+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--red-600)" stroke-width="2.5"/>`+pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fff" stroke="var(--red-600)" stroke-width="2"><title>${days[i]}: ${fp[i]}% alarm palsu</title></circle>`).join('');
-    for(let i=0;i<=4;i++){const y=H-P.b-ih*i/4;svg+=`<text x="${W-P.r+6}" y="${y+4}" font-size="10" fill="var(--red-600)">${i*10}%</text>`}}
-  else{svg+=axis(W,H,P,100,4,'%');const cols=['var(--primary)','var(--red-600)','var(--accent-blue)','var(--yellow-600)'];
-    SERVERS.forEach((s,k)=>{const r=rnd(k*31+3);const pts=[...Array(24)].map((_,h)=>{const base=s.avg.h24+(h>=18||h<=2?10:-6);const v=Math.max(5,Math.min(99,base+(r()-.5)*14));return[P.l+h*iw/23,H-P.b-v/100*ih]});
-      svg+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${cols[k]}" stroke-width="2"><title>${s.id}</title></polyline>`});
-    for(let h=0;h<24;h+=3)svg+=`<text x="${P.l+h*iw/23}" y="${H-6}" font-size="10" text-anchor="middle" fill="var(--text-muted)">${String(h).padStart(2,'0')}</text>`}
-  $('#chartBox').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.t}">${svg}</svg>`;}
-
-/* ======================= 2. PENGAJUAN ======================= */
-let subFilter='Menunggu';
-const ckIcon={ok:'circle-check',warn:'triangle-alert',err:'circle-x',mute:'circle-dashed'};
-function ckSummary(s){const n=s.c.filter(x=>x[0]==='ok').length,e=s.c.some(x=>x[0]==='err');return `<span class="b ${e?'err':n===7?'ok':'warn'}">${n}/7 lulus</span>`}
-function subStatus(s){return s.st==='Menunggu'?'<span class="b info">Menunggu review</span>':s.st==='Disetujui'?'<span class="b ok">Acceptable</span>':`<span class="b err" title="${s.alasan||''}">Ditolak</span>`}
-function renderSubs(){const tabs=['Menunggu','Disetujui','Ditolak','Semua'];
-  $('#subTabs').innerHTML=tabs.map(t=>`<button class="${t===subFilter?'on':''}" onclick="subFilter='${t}';renderSubs()">${t}<span class="n">${t==='Semua'?SUBS.length:SUBS.filter(s=>s.st===t).length}</span></button>`).join('');
-  const rows=SUBS.filter(s=>subFilter==='Semua'||s.st===subFilter);
-  $('#subTbl').innerHTML=`<thead><tr><th>ID</th><th>Pengguna</th><th>Kamera</th><th>Diajukan</th><th>Cek otomatis</th><th>Status</th><th class="num">Aksi</th></tr></thead><tbody>`+
-   (rows.length?rows.map(s=>`<tr><td class="mono">${s.id}</td><td><b>${U(s.u).akun}</b><div class="mini">${U(s.u).paket}</div></td><td>${s.nama}<div class="mini">${s.lok}</div></td><td>${s.tgl}</td><td>${ckSummary(s)}</td><td>${subStatus(s)}${s.alasan?`<div class="mini">${s.alasan}</div>`:''}</td>
-   <td class="num"><div class="row" style="justify-content:flex-end">${s.st==='Menunggu'?`<button class="btn-ghost" onclick="openSub('${s.id}')"><i data-lucide="clipboard-check"></i>Validasi</button><button class="btn-ghost ok" title="Acceptable" onclick="decide('${s.id}','Disetujui')" ${s.c.some(x=>x[0]==='err')?'disabled':''}><i data-lucide="check"></i></button><button class="btn-ghost err" title="Tolak" onclick="openSub('${s.id}',true)"><i data-lucide="x"></i></button>`:`<button class="btn-ghost" onclick="openSub('${s.id}')"><i data-lucide="eye"></i>Lihat</button>`}</div></td></tr>`).join(''):`<tr><td colspan="7"><div class="ud-empty empty-pad"><i data-lucide="inbox" class="ud-icon"></i><p class="ud-empty__title">Tidak ada pengajuan</p></div></td></tr>`)+'</tbody>';icons()}
-function openSub(id,rej){const s=SUBS.find(x=>x.id===id),u=U(s.u),done=s.st!=='Menunggu',hasErr=s.c.some(x=>x[0]==='err');
-  $('#mSubBody').innerHTML=`<h2>Validasi ${s.id} · ${s.nama}</h2><p class="ud-modal__desc">${u.akun} · ${s.lok} · diajukan ${s.tgl}</p>
-  <div class="grid g2 mt">
-   <div><div class="thumb"><span class="lbl">Snapshot uji · YOLO</span><i data-lucide="image" class="ph"></i><span class="ts">${s.tgl}</span></div>
-     <div class="mini mt">Alamat stream: <span class="mono">${s.rtsp}</span><br>Kredensial disimpan terenkripsi, tidak pernah ditampilkan utuh.</div></div>
-   <div><b style="font-size:14px">Cek otomatis</b>${s.c.map((c,i)=>`<div class="chk"><i data-lucide="${ckIcon[c[0]]}" class="${c[0]}"></i><div>${CHECKS[i]}<small>${c[1]}</small></div></div>`).join('')}</div>
-  </div>
-  <div class="grid g2 mt">
-   <div><b style="font-size:14px">Checklist admin</b>
-     ${['Kamera menghadap area yang wajar (bukan ruang pribadi tetangga)','Tidak menghadap langsung ke matahari/lampu','Orang terlihat utuh dari kepala sampai kaki','Pencahayaan malam cukup / IR berfungsi','Sudut cocok untuk Zona Pagar (jika dipakai)'].map((t,i)=>`<label class="cbl"><input type="checkbox" class="adm" ${done&&s.st==='Disetujui'?'checked':''} ${done?'disabled':''} onchange="chkAdm()"> ${t}</label>`).join('')}</div>
-   <div>${done?'':`<div class="ud-field"><label>Tempatkan ke server</label><select class="ud-input"><option>Otomatis (scheduler pilih node paling longgar)</option>${SERVERS.map(v=>`<option>${v.id} · ${v.cams}/${v.cap}</option>`).join('')}</select></div>`}
-     <div class="ud-field ${rej||s.st==='Ditolak'?'':'hide'}" id="rejBox"><label>Alasan penolakan (dikirim ke pengguna)</label>
-       <select class="ud-input" id="rejSel" ${done?'disabled':''}><option>Koneksi RTSP gagal, cek port forwarding / Connector</option><option>Orang terlalu kecil di gambar, dekatkan kamera</option><option>Kamera bergerak (PTZ)</option><option>Tidak ada mode malam</option><option>Lainnya</option></select>
-       <textarea class="ud-input mt" rows="2" placeholder="Catatan tambahan (opsional)" ${done?'disabled':''}>${s.alasan||''}</textarea></div></div>
-  </div>
-  ${hasErr&&!done?`<div class="callout mt" style="background:var(--err-bg)"><i data-lucide="circle-x" style="color:var(--err)"></i><div>Ada cek otomatis yang <b>gagal</b>. Kamera tidak bisa di-Acceptable sampai pengguna memperbaiki dan mengajukan ulang.</div></div>`:''}
-  <div class="mfoot">${done?`<span style="margin-right:auto">${subStatus(s)}</span><button class="btn-ghost" onclick="closeM()">Tutup</button>`:
-   `<button class="btn-ghost err" id="btnRej" onclick="rejStep('${s.id}')"><i data-lucide="x"></i>${rej?'Kirim Penolakan':'Tolak'}</button>
-    <button class="ud-btn ud-btn--primary ud-btn--sm" id="btnAcc" onclick="decide('${s.id}','Disetujui')" ${hasErr?'disabled style="opacity:.45;pointer-events:none"':''}><span class="ud-btn__label"><i data-lucide="check"></i>Acceptable</span></button>`}</div>`;
-  openM('mSub');chkAdm()}
-function chkAdm(){const a=[...document.querySelectorAll('.adm')];const b=$('#btnAcc');if(!b||b.hasAttribute('disabled'))return;const ok=a.every(x=>x.checked);b.style.opacity=ok?1:.55;b.title=ok?'':'Centang semua checklist admin dulu';}
-function rejStep(id){const box=$('#rejBox');if(box.classList.contains('hide')){box.classList.remove('hide');$('#btnRej').innerHTML='<i data-lucide="x"></i>Kirim Penolakan';icons();return}
-  const s=SUBS.find(x=>x.id===id);s.alasan=$('#rejSel').value;decide(id,'Ditolak')}
-function decide(id,st){const s=SUBS.find(x=>x.id===id);
-  if(st==='Disetujui'){const a=[...document.querySelectorAll('#mSub.on .adm')];if(a.length&&!a.every(x=>x.checked)){toast('Centang semua checklist admin dulu');return}}
-  s.st=st;closeM();renderSubs();toast(st==='Disetujui'?`${id} Acceptable · kamera dijadwalkan ke worker`:`${id} ditolak · alasan dikirim ke pengguna`)}
-
-/* ======================= 3. CCTV TERDAFTAR ======================= */
+/* ======================= 2. CCTV TERDAFTAR ======================= */
 function renderCctvUsers(){const q=($('#cctvSearch').value||'').toLowerCase();
   const rows=USERS.filter(u=>CAMS.some(c=>c.u===u.id)&&(u.akun+u.pemilik).toLowerCase().includes(q));
-  $('#cctvTbl').innerHTML=`<thead><tr><th>Pengguna</th><th>Paket</th><th class="num">Kamera</th><th class="num">Online</th><th class="num">Offline</th><th>Server</th><th>Status akun</th><th></th></tr></thead><tbody>`+
-  rows.map(u=>{const cs=CAMS.filter(c=>c.u===u.id),on=cs.filter(c=>c.st==='online').length,off=cs.length-on,sv=[...new Set(cs.map(c=>c.srv))];
-   return `<tr class="click" onclick="showUserCams('${u.id}')"><td><b>${u.akun}</b><div class="mini">${u.pemilik} · ${u.tipe}</div></td><td><span class="ud-tag">${u.paket}</span></td><td class="num"><b>${cs.length}</b></td><td class="num">${on}</td><td class="num">${off?`<span class="b err">${off}</span>`:'0'}</td><td class="mini">${sv.join(', ')}</td><td>${u.st==='Aktif'?'<span class="b ok">Aktif</span>':'<span class="b warn">Suspend</span>'}</td><td class="num"><span class="link">Lihat kamera ›</span></td></tr>`}).join('')+'</tbody>'}
+  $('#cctvTbl').innerHTML=`<thead><tr><th>Pengguna</th><th class="num">Kamera</th><th>Privasi<button class="info-i" aria-label="Penjelasan status privasi" onmouseenter="showTip(this,\'priv\')" onmouseleave="hideTip()" onfocus="showTip(this,\'priv\')" onblur="hideTip()" onclick="event.stopPropagation();showTip(this,\'priv\',true)"><i data-lucide="info"></i></button></th><th>Request terbuka</th><th>Status akun</th><th></th></tr></thead><tbody>`+
+  rows.map(u=>{const cs=CAMS.filter(c=>c.u===u.id),rq=cs.reduce((a,c)=>a+c.req.length,0);
+   const pv=['publik','terbatas','privat'].map(p=>[p,cs.filter(c=>c.priv===p).length]).filter(x=>x[1]);
+   return `<tr class="click" onclick="showUserCams('${u.id}')"><td><b>${u.akun}</b><div class="mini">${u.pemilik}</div></td><td class="num"><b>${cs.length}</b></td><td><div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">${pv.map(([p,n])=>`<span class="b ${PRIV[p][0]} plain">${PRIV[p][1]} ${n}</span>`).join('')}</div></td><td>${rq?`<span class="b warn">${rq} request</span>`:'<span class="mini">—</span>'}</td><td>${u.st==='Aktif'?'<span class="b ok">Aktif</span>':'<span class="b warn">Suspend</span>'}</td><td class="num"><span class="link">Lihat kamera ›</span></td></tr>`}).join('')+'</tbody>';icons()}
 $('#cctvSearch').oninput=renderCctvUsers;
 function backUsers(){$('#cctvUsers').classList.remove('hide');$('#cctvDetail').classList.add('hide')}
-function showUserCams(uid){const u=U(uid),cs=CAMS.filter(c=>c.u===uid);
+let detUser=null;
+function showUserCams(uid){detUser=uid;const u=U(uid),cs=CAMS.filter(c=>c.u===uid);
   $('#cctvUsers').classList.add('hide');const d=$('#cctvDetail');d.classList.remove('hide');
   $('#crumb').innerHTML=`<li><a href="#" onclick="go('ringkasan');return false">Admin</a> <span class="sep">›</span></li><li><a href="#" onclick="backUsers();go('cctv');return false">CCTV Terdaftar</a> <span class="sep">›</span></li><li><span class="current">${u.akun}</span></li>`;
   d.innerHTML=`<div class="phead"><div><button class="btn-ghost" onclick="go('cctv')"><i data-lucide="arrow-left"></i>Semua pengguna</button>
     <div class="ud-section-title ud-section-title--compact mt"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>${u.akun}</h2></div></div>
-    <p>${u.pemilik} · Paket <b>${u.paket}</b> · ${cs.length} kamera (${cs.filter(c=>c.st==='online').length} online)</p></div></div>
+    <p>${u.pemilik} · ${cs.length} kamera</p></div></div>
    <div class="camgrid">${cs.map(camCard).join('')}</div>`;icons();window.scrollTo(0,0)}
-function camCard(c){return `<div class="card cam" id="cc-${c.id}">
-  <div class="thumb ${c.st==='online'?'':'off'}"><span class="lbl ${c.st==='online'?'live':''}">${c.st==='online'?'LIVE':'Tidak ada sinyal'}</span><i data-lucide="${c.st==='online'?'video':'video-off'}" class="ph"></i><span class="ts">${c.id}</span></div>
-  <div class="spread"><h4>${c.nama}</h4><span id="st-${c.id}">${stBadge(c.st)}</span></div><div class="mini">${c.lok} · Jadwal aktif ${c.jadwal}</div>
-  <div class="kv"><div>FPS<b>${c.fps}</b></div><div>Reconnect<b>${c.rc}</b></div><div>Frame akhir<b>${c.last}</b></div><div>Server<b>${c.srv.replace('-node','')}</b></div></div>
-  <details class="det"><summary>Detektor aktif <span class="mini">${c.det.filter(Boolean).length}/5</span></summary>
-   ${DET.map(([n],i)=>`<div class="swl">${n}<label class="switch"><input type="checkbox" ${c.det[i]?'checked':''} onchange="toast('${c.nama}: ${n} '+(this.checked?'aktif':'nonaktif'))"><span></span></label></div>`).join('')}
-   <div class="swl">Jadwal jam aktif<select class="ud-input" style="width:auto;padding:3px 6px;font-size:12px"><option>${c.jadwal}</option><option>24 jam</option><option>18:00–06:00</option><option>Atur…</option></select></div></details>
+function zonaBtn(c){if(!c.det[1])return '';
+  return c.req.includes('zona')
+   ?`<button class="btn-ghost" onclick="editZona('${c.id}')"><i data-lucide="pen-tool"></i>Ubah zona <span class="b warn plain">request</span></button>`
+   :`<button class="btn-ghost" disabled title="Zona hanya bisa diubah atas request pengguna"><i data-lucide="pen-tool"></i>Ubah zona</button>`}
+function camCard(c){const a=liveAccess(c),m=models(c);return `<div class="card cam" id="cc-${c.id}">
+  <div class="thumb ${c.st==='online'&&a.show?'':'off'}"><span class="lbl ${c.st==='online'&&a.show?'live':''}">${!a.show?'Privat':c.st==='online'?'LIVE':'Tidak ada sinyal'}</span><i data-lucide="${!a.show?'lock':c.st==='online'?'video':'video-off'}" class="ph"></i><span class="ts">${c.id}</span></div>
+  <div class="spread"><h4>${c.nama}</h4><span>${privBadge(c.priv)} ${stBadge(c.st)}</span></div><div class="mini">${c.lok} · Jadwal aktif ${c.jadwal}</div>
+  <div class="kv" style="grid-template-columns:repeat(3,1fr)"><div>FPS<b>${c.fps}</b></div><div>Reconnect<b>${c.rc}</b></div><div>Frame akhir<b>${c.last}</b></div></div>
+  <div class="mini" style="margin-bottom:6px">Model terpasang (${m.length})</div>
+  <div class="row">${m.map(d=>`<span class="ud-tag" title="${d[2]}">${d[0]}</span>`).join('')}</div>
+  ${c.req.length?`<div class="callout mt" style="padding:8px 12px;background:var(--warn-bg)"><i data-lucide="mail-question" style="color:var(--warn);width:16px;height:16px"></i><div class="mini" style="color:inherit">Request pengguna: ${c.req.map(r=>r==='live'?'<b>live view</b>':'<b>ubah zona pagar</b>').join(' dan ')}</div></div>`:''}
   <div class="row mt">
-   <button class="btn-ghost" onclick="live('${c.id}')" ${c.st==='online'?'':'disabled'}><i data-lucide="play"></i>Live view</button>
-   <button class="btn-ghost" onclick="toast('Editor poligon zona (preset configs/zones/)')"><i data-lucide="pen-tool"></i>Zona</button>
-   <select class="ud-input" style="width:auto;padding:5px 6px;font-size:12px" onchange="toast('${c.id} dipindah ke '+this.value)" title="Pindah server">${SERVERS.map(s=>`<option ${s.id===c.srv?'selected':''}>${s.id}</option>`).join('')}</select>
-   <button class="btn-ghost" onclick="pauseCam('${c.id}',this)"><i data-lucide="pause"></i>Jeda</button></div></div>`}
-function pauseCam(id,b){const c=CAM(id);c.st=c.st==='paused'?'online':'paused';$('#st-'+id).innerHTML=stBadge(c.st);b.innerHTML=c.st==='paused'?'<i data-lucide="play"></i>Lanjut':'<i data-lucide="pause"></i>Jeda';icons();toast(id+(c.st==='paused'?' dijeda':' dilanjutkan'))}
-function live(id){const c=CAM(id);$('#mLiveTitle').textContent=`Live view · ${c.nama} (${U(c.u).akun})`;$('#mLiveTs').textContent='2026-12-05 14:45:12';openM('mLive');AUDIT.unshift(['2026-12-05 14:45','Anda (admin)','Membuka live view',`${c.id} · ${U(c.u).akun}`,'Dari CCTV Terdaftar']);renderAudit()}
+   ${liveBtn(c)}
+   ${zonaBtn(c)}</div></div>`}
+function editZona(id){const c=CAM(id);c.req=c.req.filter(r=>r!=='zona');logAudit('Mengubah zona pagar',`${id} · ${U(c.u).akun}`,`Atas request pengguna (${U(c.u).pemilik})`);toast(`Editor zona ${c.nama} dibuka · request ditandai selesai`);refreshCams()}
+function live(id){const c=CAM(id),a=liveAccess(c);if(!a.show||!a.ok)return;
+  $('#mLiveTitle').textContent=`Live view · ${c.nama} (${U(c.u).akun})`;$('#mLiveTs').textContent='2026-12-05 14:45:12';
+  $('#mLiveDesc').textContent=`${PRIV[c.priv][1]}: ${a.why}. Akses ini tercatat di Audit Log.`;openM('mLive');
+  logAudit('Membuka live view',`${c.id} · ${U(c.u).akun}`,c.priv==='privat'?'Kamera Privat, atas request pengguna':`Kamera ${PRIV[c.priv][1]}`);
+  if(c.priv==='privat'){c.req=c.req.filter(r=>r!=='live');refreshCams()}}
+function refreshCams(){renderCctvUsers();if(detUser&&!$('#cctvDetail').classList.contains('hide'))showUserCams(detUser)}
 
-/* ======================= 4. VALIDASI ======================= */
-let evTab='prio',sel=new Set(),evCur=EVENTS[0].id;
-function evRows(){if(evTab==='dispute')return EVENTS.filter(e=>e.user==='Bukan');if(evTab==='group')return EVENTS.filter(e=>e.grp);return EVENTS}
-function renderEv(){
-  $('#evTabs').innerHTML=[['prio','Prioritas',EVENTS.length],['dispute','Dijawab "Bukan" oleh pengguna',EVENTS.filter(e=>e.user==='Bukan').length],['group','Dikelompokkan',EVENTS.filter(e=>e.grp).length]].map(([k,n,c])=>`<button class="${k===evTab?'on':''}" onclick="evTab='${k}';clearSel();renderEv()">${n}<span class="n">${c}</span></button>`).join('');
-  const rows=evRows();
-  $('#evTbl').innerHTML=`<thead><tr><th><input type="checkbox" onclick="selAll(this.checked)" ${rows.length&&rows.every(e=>sel.has(e.id))?'checked':''}></th><th>Event</th><th>Kamera</th><th>Deteksi</th><th class="num">Skor</th><th>Jawaban pengguna</th><th>Kenapa dicek</th></tr></thead><tbody>`+
-  rows.map(e=>{const c=CAM(e.cam);return `<tr class="click ${e.id===evCur?'sel':''}" onclick="pickEv('${e.id}')"><td onclick="event.stopPropagation()"><input type="checkbox" ${sel.has(e.id)?'checked':''} onchange="toggleSel('${e.id}',this.checked)"></td>
-   <td class="mono">${e.id}${e.grp?`<div><span class="b info plain">${e.grp}</span></div>`:''}<div class="mini">${e.t}</div></td><td>${c.nama}<div class="mini">${U(c.u).akun}</div></td><td>${e.det}</td>
-   <td class="num"><b>${e.skor.toFixed(2)}</b><div class="mini">ambang ${e.thr.toFixed(2)}</div></td>
-   <td>${e.user==='Bukan'?'<span class="b err">Bukan</span>':e.user==='Benar'?'<span class="b ok">Benar</span>':'<span class="b mute">Belum</span>'}</td><td class="mini">${e.why}</td></tr>`}).join('')+'</tbody>';
-  $('#bulk').classList.toggle('on',sel.size>0);$('#bulkN').textContent=sel.size;renderEvDetail();icons()}
-function renderEvDetail(){const e=EVENTS.find(x=>x.id===evCur);if(!e){$('#evDetail').innerHTML=`<div class="ud-empty empty-pad"><i data-lucide="party-popper" class="ud-icon"></i><p class="ud-empty__title">Antrean prioritas kosong</p><p class="ud-empty__desc">Semua event prioritas sudah divalidasi.</p></div>`;icons();return}
-  const c=CAM(e.cam),g=e.grp?EVENTS.filter(x=>x.grp===e.grp).length:0;
-  $('#evDetail').innerHTML=`<div class="spread"><b class="mono">${e.id}</b>${e.grp?`<span class="b info plain">${e.grp} · ${g} event mirip</span>`:''}</div>
-  <div class="thumb mt"><span class="lbl">Klip −10 dtk / +10 dtk</span><i data-lucide="play-circle" class="ph"></i><span class="ts">${e.t}</span></div>
-  <div class="mini mt">${c.nama} · ${U(c.u).akun}<br>${e.det} · skor ${e.skor.toFixed(2)} (ambang ${e.thr.toFixed(2)})</div>
-  <div class="row mt"><button class="ud-btn ud-btn--primary ud-btn--sm" onclick="judge('Benar')"><span class="ud-btn__label"><i data-lucide="check"></i>Benar <span class="kbd">B</span></span></button>
-   <button class="btn-ghost err" onclick="judge('Alarm palsu')"><i data-lucide="x"></i>Alarm palsu <span class="kbd">P</span></button></div>
-  ${g?`<button class="btn-ghost mt" onclick="judgeGroup('${e.grp}')"><i data-lucide="layers"></i>Terapkan ke semua ${g} event di ${e.grp}</button>`:''}
-  <div class="grid g2 mt"><div class="ud-field"><label>Kejadian sebenarnya</label><select class="ud-input" id="evCls"><option>${e.det.split('· ').pop()}</option><option>Normal</option><option>Perkelahian</option><option>Penyerangan</option><option>Pencurian</option><option>Vandalisme</option></select></div>
-   <div class="ud-field"><label>Pelaku (tebakan: ${e.sus?'ID '+e.sus:'—'})</label><select class="ud-input" id="evSus">${e.tr.map(t=>`<option ${t===e.sus?'selected':''}>ID ${t}</option>`).join('')}<option>Tidak ada</option></select></div></div>
-  <div class="mini"><span class="kbd">J</span> / <span class="kbd">K</span> event sebelumnya / berikutnya</div>`;icons()}
-function pickEv(id){evCur=id;renderEv()}
-function toggleSel(id,on){on?sel.add(id):sel.delete(id);renderEv()}
-function selAll(on){evRows().forEach(e=>on?sel.add(e.id):sel.delete(e.id));renderEv()}
-function clearSel(){sel.clear();renderEv()}
-function now(){return '2026-12-05 14:'+String(46+HIST.length%10).padStart(2,'0')}
-function record(e,hasil,oleh,pelaku){const c=CAM(e.cam);HIST.unshift({t:now(),id:e.id,cam:e.cam,pred:e.det,hasil,pel:pelaku||'—',oleh,cat:'—'});const i=EVENTS.indexOf(e);EVENTS.splice(i,1);}
-function nextAfter(){const r=evRows();evCur=r.length?r[0].id:null}
-function judge(h){const e=EVENTS.find(x=>x.id===evCur);if(!e)return;const sv=$('#evSus')?.value,guess=e.sus?'ID '+e.sus:'Tidak ada';
-  let hasil=h,pel='—';if(h==='Benar'&&sv&&sv!==guess){hasil='Pelaku dikoreksi';pel=`${guess} → ${sv}`}else if(h==='Benar'&&e.sus)pel=guess+' ✓';
-  record(e,hasil,'Anda (admin)',pel);sel.delete(e.id);nextAfter();renderEv();renderHist();toast(`${e.id}: ${hasil}`)}
-function judgeGroup(g){const es=EVENTS.filter(x=>x.grp===g);es.forEach(e=>{sel.delete(e.id);const i=EVENTS.indexOf(e);EVENTS.splice(i,1)});
-  HIST.unshift({t:now(),id:`${g} (${es.length} event)`,cam:es[0].cam,pred:es[0].det,hasil:'Alarm palsu',pel:'—',oleh:'Anda (admin, massal)',cat:'Divalidasi per kelompok'});nextAfter();renderEv();renderHist();toast(`${es.length} event ${g} ditandai sekaligus`)}
-function bulkSet(h){const es=EVENTS.filter(e=>sel.has(e.id));es.forEach(e=>record(e,h,'Anda (admin, massal)',h==='Benar'&&e.sus?'ID '+e.sus+' ✓':'—'));const n=es.length;sel.clear();nextAfter();renderEv();renderHist();toast(`${n} event ditandai "${h}"`)}
-document.addEventListener('keydown',e=>{if(cur!=='validasi'||document.querySelector('.ud-backdrop.on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  const k=e.key.toLowerCase(),r=evRows(),i=r.findIndex(x=>x.id===evCur);
-  if(k==='b')judge('Benar');else if(k==='p')judge('Alarm palsu');else if(k==='j'&&i<r.length-1)pickEv(r[i+1].id);else if(k==='k'&&i>0)pickEv(r[i-1].id)});
-function renderHist(){const f=$('#histFilter').value;const cls={'Benar':'ok','Alarm palsu':'err','Pelaku dikoreksi':'warn'};
-  $('#histTbl').innerHTML=`<thead><tr><th>Waktu</th><th>Event</th><th>Kamera</th><th>Prediksi AI</th><th>Hasil</th><th>Pelaku</th><th>Divalidasi oleh</th><th>Catatan</th></tr></thead><tbody>`+
-  HIST.filter(h=>!f||h.hasil===f).map(h=>{const c=CAM(h.cam);return `<tr><td class="mini">${h.t}</td><td class="mono">${h.id}</td><td>${c?c.nama:h.cam}<div class="mini">${c?U(c.u).akun:''}</div></td><td>${h.pred}</td><td><span class="b ${cls[h.hasil]}">${h.hasil}</span></td><td class="mono">${h.pel}</td><td>${h.oleh}</td><td class="mini">${h.cat}</td></tr>`}).join('')+'</tbody>'}
-$('#histFilter').onchange=renderHist;
-
-/* ======================= 5. MODEL AI ======================= */
-let mSel=null;
-function renderModels(){
-  $('#modelTbl').innerHTML=`<thead><tr><th>Komponen</th><th>Versi aktif</th><th>File</th><th>Format</th><th>Jalan di</th><th>Dipakai</th><th>Diperbarui</th></tr></thead><tbody>`+
-   MODELS.map(m=>`<tr><td><b>${m.k}</b><div class="mini">${m.d}</div></td><td><span class="ud-tag">${m.ver}</span></td><td class="mono">${m.file}</td><td>${m.fmt}</td><td>${m.run}</td><td>${m.used}</td><td class="mini">${m.upd}</td></tr>`).join('')+'</tbody>';
-  $('#modelList').innerHTML=MODELS.map((m,i)=>`<button class="modelbtn ${mSel===i?'on':''}" onclick="mSel=${i};renderModels()"><div><b>${m.k}</b><small>${m.th.length} ambang · ${m.ver}</small></div><i data-lucide="chevron-right"></i></button>`).join('');
-  if(mSel===null){$('#thrPanel').innerHTML=`<div class="ud-empty empty-pad"><i data-lucide="mouse-pointer-click" class="ud-icon"></i><p class="ud-empty__title">Pilih model</p><p class="ud-empty__desc">Klik salah satu model di kiri untuk melihat dan mengubah ambang yang tersedia.</p></div>`}
-  else{const m=MODELS[mSel];const fmt=(v,st)=>st<1?Number(v).toFixed(2):v;
-   $('#thrPanel').innerHTML=`<div class="spread"><div><b style="font-size:16px">${m.k}</b><div class="mini">${m.d} · berlaku untuk semua kamera (bisa ditimpa per kamera)</div></div><span class="ud-tag">${m.ver}</span></div>`+
-    m.th.map(([n,v,mn,mx,st],j)=>`<div class="thr"><div class="spread"><span>${n}</span><b id="tv-${j}">${fmt(v,st)}</b></div><input type="range" min="${mn}" max="${mx}" step="${st}" value="${v}" oninput="MODELS[${mSel}].th[${j}][1]=+this.value;document.getElementById('tv-${j}').textContent=${st<1}?(+this.value).toFixed(2):this.value"><div class="spread mini"><span>${mn}</span><span>${mx}</span></div></div>`).join('')+
-    `<div class="mfoot"><button class="btn-ghost" onclick="toast('Dikembalikan ke nilai default')">Reset default</button><button class="ud-btn ud-btn--primary ud-btn--sm" onclick="toast('Ambang ${m.k} disimpan · dikirim ke worker lewat NATS')"><span class="ud-btn__label">Simpan Ambang</span></button></div>`}
-  icons()}
-
-/* ======================= 6. EVALUASI & SERVER ======================= */
-function renderEval(){
-  $('#alertStats').innerHTML=[['Alarm terkirim (7 hari)','1.013','send'],['Median deteksi → notifikasi','2,4 dtk','timer'],['Gagal terkirim','0,6%','circle-alert'],['Dijawab pengguna','71%','message-circle-reply']].map(([l,v,ic])=>`<div style="padding:12px;background:var(--gray-50);border-radius:10px"><div class="mini row"><i data-lucide="${ic}" style="width:14px;height:14px"></i>${l}</div><div style="font-size:20px;font-weight:700;color:var(--primary);margin-top:4px">${v}</div></div>`).join('');
-  const P=[['Zona Pagar',94],['Perkelahian',81],['Penyerangan',77],['Pencurian',72],['Vandalisme',69],['Running',63],['Loitering',58],['Crowded',66]];
-  $('#precBox').innerHTML=P.map(([n,v])=>`<div class="srvrow" style="grid-template-columns:110px 1fr 44px"><span>${n}</span><div class="meter"><i class="${v<65?'err':v<75?'warn':''}" style="width:${v}%"></i></div><b class="num" style="text-align:right">${v}%</b></div>`).join('');
-  const L=['Normal','Perkelahian','Penyerangan','Pencurian','Vandalisme'],M=[[0,41,18,22,15],[9,96,11,0,2],[4,14,71,2,1],[6,0,3,64,4],[3,1,2,5,48]];
-  $('#cmBox').innerHTML=`<table class="cm"><tr><th></th>${L.map(l=>`<th>${l.slice(0,6)}</th>`).join('')}</tr>${M.map((r,i)=>`<tr><th>${L[i].slice(0,6)}</th>${r.map((v,j)=>{const a=Math.min(1,v/96);return `<td style="background:${i===j?`rgba(17,77,145,${.15+a*.85})`:v?`rgba(220,38,38,${.08+a*1.2})`:'var(--gray-50)'};color:${i===j&&a>.5?'#fff':'inherit'};font-weight:${i===j?600:400}">${v}</td>`}).join('')}</tr>`).join('')}</table><div class="mini mt">Baris "Normal" = alarm palsu: model menebak kejadian padahal normal.</div>`;
-  const F=[['C-603','Rak Barang · Gudang Berkah',23],['C-101','Kasir · Toko Maju Jaya',17],['C-202','Dok Bongkar 1 · PT Sinar Logistik',14],['C-501','Lobi · Klinik Sehat Utama',9]];
-  $('#fpCams').innerHTML=F.map(([id,n,v])=>`<div class="srvrow" style="grid-template-columns:1fr 120px 36px"><div><b>${n}</b><small class="mono">${id}</small></div><div class="meter"><i class="err" style="width:${v/23*100}%"></i></div><b class="num" style="text-align:right">${v}</b></div>`).join('')+`<div class="mini mt">Jumlah alarm palsu 7 hari. Tindakan: naikkan ambang per kamera atau perbaiki zona.</div>`;
+/* ======================= 3. SERVER ======================= */
+function renderSrv(){
   $('#srvTbl').innerHTML=`<thead><tr><th>Node</th><th>Perangkat</th><th style="min-width:140px">Utilisasi</th><th>VRAM</th><th class="num">Suhu</th><th class="num">Kamera</th><th class="num">Latensi</th><th>Status</th><th></th></tr></thead><tbody>`+
-   SERVERS.map(s=>`<tr><td><b>${s.id}</b><div class="mini">heartbeat 2 dtk lalu</div></td><td>${s.hw}</td><td><div class="row" style="flex-wrap:nowrap"><div class="meter"><i class="${pct(s.util)}" style="width:${s.util}%"></i></div><b class="num">${s.util}%</b></div></td><td class="mini">${s.vram?`${s.vram}/${s.vmax} GB`:'—'}</td><td class="num">${s.temp}°C</td><td class="num">${s.cams}/${s.cap}</td><td class="num">${s.lat} ms</td><td>${s.st==='ok'?'<span class="b ok">Sehat</span>':'<span class="b warn">Hampir penuh</span>'}</td><td class="num"><button class="btn-ghost" onclick="toast('Mode drain: kamera ${s.id} dipindah ke node lain')"><i data-lucide="log-out"></i>Drain</button></td></tr>`).join('')+'</tbody>';
+   SERVERS.map(s=>`<tr><td><b>${s.id}</b><div class="mini">heartbeat 2 dtk lalu</div></td><td>${s.hw}</td><td><div class="row" style="flex-wrap:nowrap"><div class="meter"><i class="${pct(s.util)}" style="width:${s.util}%"></i></div><b class="num">${s.util}%</b></div></td><td class="mini">${s.vram?`${s.vram}/${s.vmax} GB`:'—'}</td><td class="num">${s.temp}°C</td><td class="num">${s.cams}/${s.cap}</td><td class="num">${s.lat} ms</td><td>${s.st==='ok'?'<span class="b ok">Sehat</span>':'<span class="b warn">Hampir penuh</span>'}</td><td class="num"><button class="btn-ghost" onclick="drain('${s.id}')"><i data-lucide="log-out"></i>Drain</button></td></tr>`).join('')+'</tbody>';
   icons()}
+function drain(id){logAudit('Drain node',id,'Kamera dipindah ke node lain');toast(`Mode drain: kamera ${id} dipindah ke node lain`)}
 
-/* ======================= 7. PENGGUNA ======================= */
+/* ======================= 4. PENGGUNA ======================= */
 function renderUsers(){const q=($('#userSearch').value||'').toLowerCase();
-  $('#userTbl').innerHTML=`<thead><tr><th>Akun</th><th>Pemilik</th><th>Tipe</th><th>Paket</th><th>Kamera</th><th>Status</th><th class="num">Aksi</th></tr></thead><tbody>`+
+  $('#userTbl').innerHTML=`<thead><tr><th>Akun</th><th>Pemilik</th><th>Kamera</th><th>Status</th><th class="num">Aksi</th></tr></thead><tbody>`+
   USERS.filter(u=>(u.akun+u.pemilik+u.email).toLowerCase().includes(q)).map(u=>{const n=CAMS.filter(c=>c.u===u.id).length;
-   return `<tr><td><b>${u.akun}</b><div class="mini mono">${u.id}</div></td><td>${u.pemilik}<div class="mini">${u.email}</div></td><td>${u.tipe}</td><td><span class="ud-tag">${u.paket}</span></td>
+   return `<tr><td><b>${u.akun}</b><div class="mini mono">${u.id}</div></td><td>${u.pemilik}<div class="mini">${u.email}</div></td>
    <td><button class="link" onclick="userCams('${u.id}')">${n} kamera</button></td><td>${u.st==='Aktif'?'<span class="b ok">Aktif</span>':'<span class="b warn">Suspend</span>'}</td>
    <td class="num"><button class="btn-ghost ${u.st==='Aktif'?'err':'ok'}" onclick="toggleUser('${u.id}')">${u.st==='Aktif'?'<i data-lucide="ban"></i>Suspend':'<i data-lucide="rotate-ccw"></i>Aktifkan'}</button></td></tr>`}).join('')+'</tbody>';icons()}
 $('#userSearch').oninput=renderUsers;
-function toggleUser(id){const u=U(id);u.st=u.st==='Aktif'?'Suspend':'Aktif';renderUsers();renderCctvUsers();toast(`${u.akun}: ${u.st}`)}
+function toggleUser(id){const u=U(id),sus=u.st==='Aktif',n=CAMS.filter(c=>c.u===id).length;
+  $('#cfBody').innerHTML=sus
+   ?`<h2 id="cfTitle">Suspend akun ${u.akun}?</h2>
+     <p class="ud-modal__desc">${u.pemilik} tidak bisa masuk ke aplikasi, dan ${n} kamera di akun ini berhenti dipantau sampai akun diaktifkan lagi.</p>
+     <div class="ud-field mt"><label for="cfReason">Alasan (wajib, tercatat di Audit Log)</label>
+       <select class="ud-input" id="cfReason"><option value="">Pilih alasan…</option><option>Tagihan langganan belum dibayar</option><option>Pelanggaran ketentuan layanan</option><option>Permintaan pemilik akun</option><option>Lainnya</option></select></div>
+     <div class="mfoot"><button class="btn-ghost" onclick="closeM()">Batal</button><button class="btn-ghost err" onclick="confirmToggle('${id}')"><i data-lucide="ban"></i>Ya, suspend akun</button></div>`
+   :`<h2 id="cfTitle">Aktifkan lagi akun ${u.akun}?</h2>
+     <p class="ud-modal__desc">${u.pemilik} bisa masuk ke aplikasi lagi, dan ${n} kamera di akun ini kembali dipantau.</p>
+     <div class="mfoot"><button class="btn-ghost" onclick="closeM()">Batal</button><button class="ud-btn ud-btn--primary ud-btn--sm" onclick="confirmToggle('${id}')"><span class="ud-btn__label"><i data-lucide="rotate-ccw"></i>Ya, aktifkan</span></button></div>`;
+  openM('mConfirm')}
+function confirmToggle(id){const u=U(id),sus=u.st==='Aktif';let why='—';
+  if(sus){why=$('#cfReason').value;if(!why){toast('Pilih alasan suspend dulu');$('#cfReason').focus();return}}
+  u.st=sus?'Suspend':'Aktif';closeM();renderUsers();renderCctvUsers();logAudit(sus?'Suspend akun':'Mengaktifkan akun',u.akun,why);toast(`${u.akun}: ${u.st}`)}
 function userCams(id){const u=U(id),cs=CAMS.filter(c=>c.u===id);
-  $('#mUserCamsBody').innerHTML=`<h2>Kamera · ${u.akun}</h2><p class="ud-modal__desc">${u.pemilik} · Paket ${u.paket} · ${cs.length} kamera</p>
-  <div class="twrap mt"><table class="tbl"><thead><tr><th>ID</th><th>Kamera</th><th>Status</th><th class="num">FPS</th><th>Server</th><th>Detektor</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td class="mono">${c.id}</td><td><b>${c.nama}</b><div class="mini">${c.lok}</div></td><td>${stBadge(c.st)}</td><td class="num">${c.fps}</td><td class="mini">${c.srv}</td><td class="mini">${DET.filter((_,i)=>c.det[i]).map(d=>d[0].replace(' (4 kategori)','')).join(', ')}</td><td class="num"><button class="btn-ghost" ${c.st==='online'?'':'disabled'} onclick="closeM();live('${c.id}')"><i data-lucide="play"></i>Live</button></td></tr>`).join('')}</tbody></table></div>
+  $('#mUserCamsBody').innerHTML=`<h2>Kamera · ${u.akun}</h2><p class="ud-modal__desc">${u.pemilik} · ${cs.length} kamera</p>
+  <div class="twrap mt"><table class="tbl"><thead><tr><th>ID</th><th>Kamera</th><th>Privasi</th><th>Status</th><th>Model terpasang</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td class="mono">${c.id}</td><td><b>${c.nama}</b><div class="mini">${c.lok}</div></td><td>${privBadge(c.priv)}</td><td>${stBadge(c.st)}</td><td class="mini">${models(c).map(d=>d[0].replace(' (4 kategori)','')).join(', ')}</td><td class="num">${liveBtn(c,true)}</td></tr>`).join('')}</tbody></table></div>
   <div class="mfoot"><button class="btn-ghost" onclick="closeM();go('cctv');showUserCams('${id}')"><i data-lucide="settings-2"></i>Kelola di CCTV Terdaftar</button></div>`;openM('mUserCams')}
 
-/* ======================= 8. MANAJEMEN PAKET ======================= */
-const FEAT=[
- {k:'zona',n:'Zona Pagar (ZoneGuard)',d:'Alarm saat orang masuk area terlarang',p:15000,gpu:false},
- {k:'beh',n:'Perilaku: Running, Loitering, Crowded',d:'BehaviorGuard berbasis YOLO + tracking',p:20000,gpu:false},
- {k:'vad',n:'VadCLIP · 4 kategori kejadian',d:'Perkelahian, penyerangan, pencurian, vandalisme',p:60000,gpu:true},
- {k:'reid',n:'Tebak pelaku (OSNet + role_cues)',d:'Menandai ID pelaku di klip. Butuh VadCLIP atau Zona',p:30000,gpu:true},
-];
-const BASE=25000,RET={7:0,30:10000,90:25000};
-const PLANS=[
- {n:'Dasar',p:59000,run:'CPU',f:['zona','beh'],ret:7,d:'Rumah & toko kecil'},
- {n:'Pro',p:129000,run:'GPU',f:['zona','beh','vad'],ret:30,d:'Toko, klinik, kantor'},
- {n:'Bisnis',p:179000,run:'GPU',f:['zona','beh','vad','reid'],ret:90,d:'Gudang & perusahaan'},
-];
-function renderPlans(rec){$('#plans').innerHTML=PLANS.map(pl=>`<div class="plan ${pl.n===rec?'rec':''}">${pl.n===rec?'<span class="b info plain" style="position:absolute;top:14px;right:14px">Cocok untuk pilihan Anda</span>':''}
-  <b style="font-size:17px">${pl.n}</b><div class="mini">${pl.d} · jalan di ${pl.run}</div><div class="price">${rp(pl.p)} <small>/ kamera / bulan</small></div>
-  <ul>${FEAT.map(f=>`<li class="${pl.f.includes(f.k)?'':'no'}"><i data-lucide="${pl.f.includes(f.k)?'check':'minus'}"></i>${f.n}</li>`).join('')}<li><i data-lucide="check"></i>Simpan klip ${pl.ret} hari</li></ul></div>`).join('');icons()}
-function renderEst(){
-  const on=FEAT.filter(f=>document.getElementById('f-'+f.k).checked).map(f=>f.k);
-  const n=Math.max(1,Math.min(200,+$('#estCams').value||1)),ret=+$('#estRet').value;
-  if(on.includes('reid')&&!on.includes('vad')&&!on.includes('zona')){document.getElementById('f-zona').checked=true;return renderEst()}
-  const per=BASE+FEAT.filter(f=>on.includes(f.k)).reduce((a,f)=>a+f.p,0)+RET[ret];
-  const disc=n>=50?.2:n>=10?.1:0;const custom=per*(1-disc);
-  const plan=PLANS.find(p=>on.every(k=>p.f.includes(k))&&p.ret>=ret);const planPer=plan?plan.p*(1-disc):Infinity;
-  const best=plan&&planPer<=custom?{name:'Paket '+plan.n,per:planPer}:{name:'Paket kustom',per:custom};
-  const gpu=on.some(k=>FEAT.find(f=>f.k===k).gpu);
-  $('#estSum').innerHTML=`<div class="mini" style="color:rgba(255,255,255,.7)">Estimasi biaya per bulan</div><div class="big">${rp(best.per*n)}</div>
-   <div style="margin:4px 0 14px;font-size:13px">${best.name} · ${rp(best.per)} / kamera</div>
-   <div class="ln"><span>Biaya dasar platform</span><span>${rp(BASE)}</span></div>
-   ${FEAT.filter(f=>on.includes(f.k)).map(f=>`<div class="ln"><span>${f.n.split(' (')[0].split(':')[0]}</span><span>+${rp(f.p)}</span></div>`).join('')}
-   <div class="ln"><span>Simpan klip ${ret} hari</span><span>+${rp(RET[ret])}</span></div>
-   <div class="ln"><span>Diskon volume (${n} kamera)</span><span>${disc?'−'+disc*100+'%':'—'}</span></div>
-   <div class="ln"><span>Harga rakit sendiri</span><span>${rp(custom)} / kamera</span></div>
-   <div class="ln" style="border:0"><span>Diproses di</span><span>${gpu?'Server GPU':'Server CPU'}</span></div>
-   ${plan&&best.name.startsWith('Paket '+plan.n)&&planPer<custom?`<div style="margin-top:12px;font-size:12px;background:rgba(243,188,69,.15);padding:8px 10px;border-radius:8px">Paket ${plan.n} lebih hemat ${rp((custom-planPer)*n)} / bulan dibanding rakit sendiri.</div>`:''}
-   ${!on.length?`<div style="margin-top:12px;font-size:12px;background:rgba(239,68,68,.2);padding:8px 10px;border-radius:8px">Pilih minimal satu model.</div>`:''}`;
-  renderPlans(plan&&best.name.startsWith('Paket')?plan.n:null)}
-$('#featList').innerHTML=FEAT.map(f=>`<label class="feat"><input type="checkbox" id="f-${f.k}" ${['zona','beh','vad'].includes(f.k)?'checked':''} onchange="renderEst()"><div><b>${f.n}</b><small>${f.d}</small></div><span class="px">+${rp(f.p)}${f.gpu?'<div class="mini" style="text-align:right">GPU</div>':''}</span></label>`).join('');
-$('#estCams').oninput=renderEst;$('#estRet').onchange=renderEst;
+/* ======================= 5. MANAJEMEN LANGGANAN ======================= */
+function renderPrice(){$('#priceIn').value=PRICE;
+  $('#modelPriceTbl').innerHTML=`<thead><tr><th>Model</th><th>Fungsi</th><th>Jalan di</th><th class="num">Dipakai</th><th class="num">Harga / kamera / bulan</th></tr></thead><tbody>`+
+   DET.map((d,i)=>`<tr><td><b>${d[0]}</b></td><td class="mini">${d[2]}</td><td>${d[3]}</td><td class="num">${CAMS.filter(c=>c.det[i]).length} kamera</td><td class="num"><b>${rp(PRICE)}</b></td></tr>`).join('')+'</tbody>';
+  $('#priceHistTbl').innerHTML=`<thead><tr><th>Waktu</th><th>Harga lama</th><th>Harga baru</th><th>Berlaku mulai</th><th>Oleh</th><th>Catatan</th></tr></thead><tbody>`+
+   PRICE_HIST.map(h=>`<tr><td class="mini">${h[0]}</td><td>${h[1]}</td><td><b>${h[2]}</b></td><td>${h[3]}</td><td>${h[4]}</td><td class="mini">${h[5]}</td></tr>`).join('')+'</tbody>';
+  renderSim()}
+function renderSim(){const m=Math.max(1,Math.min(5,+$('#simModels').value||1)),n=Math.max(1,Math.min(200,+$('#simCams').value||1)),pr=+$('#priceIn').value||0;
+  $('#simSum').innerHTML=`<div class="mini" style="color:rgba(255,255,255,.7)">Tagihan per bulan</div><div class="big">${rp(pr*m*n)}</div>
+   <div class="ln"><span>Harga per model per kamera</span><span>${rp(pr)}</span></div>
+   <div class="ln"><span>Jumlah model</span><span>× ${m}</span></div>
+   <div class="ln" style="border:0"><span>Jumlah kamera</span><span>× ${n}</span></div>`}
+function savePrice(){const v=+$('#priceIn').value;if(!v||v<0){toast('Isi harga yang valid');return}if(v===PRICE){toast('Harga tidak berubah');return}
+  const from=$('#priceFrom').value;PRICE_HIST.unshift([nowStr(),rp(PRICE),rp(v),from,'Anda (admin)','—']);
+  logAudit('Mengubah harga langganan','Harga per model per kamera',`${rp(PRICE)} → ${rp(v)}, berlaku ${from}`);PRICE=v;renderPrice();toast(`Harga disimpan: ${rp(v)} / model / kamera`)}
+function resetPrice(){$('#priceIn').value=PRICE;renderSim()}
+$('#priceIn').oninput=renderSim;$('#simModels').oninput=renderSim;$('#simCams').oninput=renderSim;
 
-/* ======================= 9. AUDIT ======================= */
-function renderAudit(){$('#auditTbl').innerHTML=`<thead><tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Objek</th><th>Keterangan</th></tr></thead><tbody>`+AUDIT.map(a=>`<tr><td class="mini">${a[0]}</td><td>${a[1]}</td><td>${/live|klip/i.test(a[2])?`<span class="b warn plain">${a[2]}</span>`:a[2]}</td><td>${a[3]}</td><td class="mini">${a[4]}</td></tr>`).join('')+'</tbody>'}
+/* ======================= 6. AUDIT ======================= */
+function renderAudit(){$('#auditTbl').innerHTML=`<thead><tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Objek</th><th>Keterangan</th></tr></thead><tbody>`+AUDIT.map(a=>`<tr><td class="mini">${a[0]}</td><td>${a[1]}</td><td>${/live|zona|harga/i.test(a[2])?`<span class="b warn plain">${a[2]}</span>`:a[2]}</td><td>${a[3]}</td><td class="mini">${a[4]}</td></tr>`).join('')+'</tbody>'}
+
+
+/* ======================= TOOLTIP INFO ======================= */
+const TIPS={priv:`<b style="color:var(--primary-navy)">Status privasi dipilih oleh pengguna.</b>
+ <div class="tr" style="margin-top:6px"><span class="b ok plain">Publik</span><span>Anggota, tamu, dan admin bisa melihat live view.</span></div>
+ <div class="tr"><span class="b info plain">Terbatas</span><span>Semi-privat. Admin dan anggota akun bisa melihat, tamu tidak.</span></div>
+ <div class="tr"><span class="b err plain">Privat</span><span>Hanya pemilik dan anggota. Admin bisa melihat setelah pengguna mengirim request.</span></div>
+ <div class="mini" style="margin-top:6px">Ubah zona pagar hanya bisa dilakukan atas request pengguna.</div>`};
+let tipPinned=false;
+function showTip(el,k,pin){const p=$('#tipPop');if(pin){tipPinned=!(tipPinned&&p.classList.contains('on'));if(!tipPinned){p.classList.remove('on');return}}
+  p.innerHTML=TIPS[k];p.classList.add('on');const r=el.getBoundingClientRect(),w=p.offsetWidth;
+  p.style.left=Math.max(12,Math.min(r.left-12,innerWidth-w-12))+'px';p.style.top=(r.bottom+8)+'px'}
+function hideTip(){if(!tipPinned)$('#tipPop').classList.remove('on')}
+document.addEventListener('click',e=>{if(!e.target.closest('.info-i')){tipPinned=false;$('#tipPop').classList.remove('on')}});
+addEventListener('scroll',()=>{tipPinned=false;$('#tipPop').classList.remove('on')},true);
 
 /* ======================= INIT ======================= */
-renderAvg();renderChart();renderSubs();renderCctvUsers();renderEv();renderHist();renderModels();renderEval();renderUsers();renderEst();renderAudit();
+renderAvg();renderRing();renderCctvUsers();renderSrv();renderUsers();renderPrice();renderAudit();
 const h=(location.hash||'').slice(1);go(PAGES.some(p=>p[0]===h)?h:'ringkasan');icons();
 </script>
 </body>
