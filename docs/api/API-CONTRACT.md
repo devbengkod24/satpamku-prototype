@@ -3,9 +3,46 @@
 - Versi: 1.0 (2026-12-08)
 - Sumber kebenaran: [openapi.yaml](openapi.yaml). Dokumen ini adalah ringkasan yang mudah dibaca. Jika ada perbedaan, ikuti `openapi.yaml`.
 - Istilah mengikuti [GLOSSARY.md](../../GLOSSARY.md). Aturan bisnis ada di [PRD.md](../PRD.md) dan [spec/](../spec/README.md).
-- Endpoint dikelompokkan **per modul backend**. Satu modul = satu folder di `src/modules/<modul>/` (route, controller, service, repository).
+- Kontrak dibagi **per repo**, lalu **per modul backend**. Satu modul = satu folder di `apps/ronda-api/src/modules/<modul>/` (route, controller, service, repository).
+
+## Pembagian per repo
+
+| Repo | Isi | Peran di kontrak ini |
+|---|---|---|
+| [ronda-app](https://github.com/devbengkod24/ronda-app) → `apps/ronda-api` | Express 5 + TypeScript (monorepo pnpm) | **Penyedia** semua endpoint HTTP `/api/v1` (Bagian A). Publish perintah kamera ke NATS, consume `alarm.baru` dan `worker.heartbeat` |
+| [ronda-app](https://github.com/devbengkod24/ronda-app) → `apps/ronda-web` | Vite + React + TypeScript | **Klien** HTTP: panel Admin (`/admin/*`) dan peta Tamu (`/public/*`) |
+| [worker-ronda](https://github.com/devbengkod24/worker-ronda) | Python (repo masih kosong) | **Tidak punya HTTP.** Bicara lewat NATS + MinIO saja (Bagian B) |
+| Aplikasi Flutter Pemilik/Penerima | Belum ada repo | **Klien** HTTP untuk modul Pemilik/Penerima. Prototipe sementara: `user-*.html` di repo ini |
+
+```mermaid
+flowchart LR
+  FL[Flutter app<br/>Pemilik/Penerima] -->|HTTP /api/v1| API
+  WEB[ronda-app/apps/ronda-web<br/>Admin + Tamu] -->|HTTP /api/v1| API
+  PG[Payment gateway] -->|webhook| API
+  API[ronda-app/apps/ronda-api<br/>Express] <-->|NATS| W[worker-ronda<br/>Python]
+  W -->|klip + crop| S3[(MinIO)]
+  API -->|presigned URL| S3
+```
+
+### Matriks modul × repo
+
+| Modul (Bagian A) | Diimplementasi di | Dipakai oleh |
+|---|---|---|
+| [Auth](#4-modul-auth) | ronda-api | Flutter, ronda-web (login Admin) |
+| [Akun](#5-modul-akun) | ronda-api | Flutter; ronda-web hanya `GET /me` |
+| [Katalog](#6-modul-katalog) | ronda-api | Flutter |
+| [Kamera](#7-modul-kamera) | ronda-api | Flutter |
+| [Permintaan Bantuan](#8-modul-permintaan-bantuan) | ronda-api | Flutter |
+| [Billing](#9-modul-billing) | ronda-api | Flutter; `/payments/webhook` oleh payment gateway |
+| [Berbagi](#10-modul-berbagi) | ronda-api | Flutter |
+| [Alarm](#11-modul-alarm) | ronda-api (+ consumer NATS `alarm.baru`) | Flutter |
+| [Publik](#12-modul-publik-tamu) | ronda-api | ronda-web (halaman Tamu) |
+| [Admin](#13-modul-admin) | ronda-api (+ consumer NATS `worker.heartbeat`) | ronda-web (panel Admin) |
+| [Kontrak NATS](#15-kontrak-nats-antar-proses) (Bagian B) | worker-ronda ↔ ronda-api | – |
 
 ## Daftar isi
+
+**Bagian A — ronda-api (HTTP)**
 
 1. [Konvensi umum](#1-konvensi-umum)
 2. [Peran dan akses](#2-peran-dan-akses)
@@ -21,9 +58,16 @@
 12. [Modul Publik (Tamu)](#12-modul-publik-tamu)
 13. [Modul Admin](#13-modul-admin)
 14. [Bentuk data (schema)](#14-bentuk-data-schema)
+
+**Bagian B — worker-ronda (NATS + MinIO)**
+
 15. [Kontrak NATS antar-proses](#15-kontrak-nats-antar-proses)
 
 ---
+
+# Bagian A — ronda-api (HTTP)
+
+Repo: `ronda-app/apps/ronda-api`. Semua endpoint di bagian ini diimplementasi di sini.
 
 ## 1. Konvensi umum
 
@@ -102,7 +146,7 @@ Status HTTP umum lainnya: `400` input/token salah, `401` belum login atau kreden
 
 ## 4. Modul Auth
 
-`src/modules/auth/`
+`apps/ronda-api/src/modules/auth/` · Klien: **Flutter**, **ronda-web** (login Admin)
 
 | Method | Path | Auth | Ringkasan |
 |---|---|---|---|
@@ -157,7 +201,7 @@ Request:
 
 ## 5. Modul Akun
 
-`src/modules/account/`
+`apps/ronda-api/src/modules/account/` · Klien: **Flutter**; ronda-web hanya `GET /me`
 
 | Method | Path | Auth | Ringkasan |
 |---|---|---|---|
@@ -175,7 +219,7 @@ Request:
 
 ## 6. Modul Katalog
 
-`src/modules/catalog/`
+`apps/ronda-api/src/modules/catalog/` · Klien: **Flutter**
 
 | Method | Path | Auth | Ringkasan |
 |---|---|---|---|
@@ -196,7 +240,7 @@ Respons `200`:
 
 ## 7. Modul Kamera
 
-`src/modules/camera/`
+`apps/ronda-api/src/modules/camera/` · Klien: **Flutter** · Efek ke worker-ronda: publish `kamera.config` saat zona, saklar Perilaku, atau model berubah
 
 | Method | Path | Akses | Ringkasan |
 |---|---|---|---|
@@ -290,7 +334,7 @@ Respons `200` (**LiveUrl**):
 
 ## 8. Modul Permintaan Bantuan
 
-`src/modules/help-request/` — Pemilik memberi izin **sekali pakai** ke Admin.
+`apps/ronda-api/src/modules/help-request/` · Klien: **Flutter** — Pemilik memberi izin **sekali pakai** ke Admin.
 
 | Method | Path | Akses | Ringkasan |
 |---|---|---|---|
@@ -305,7 +349,7 @@ Respons `200` (**LiveUrl**):
 
 ## 9. Modul Billing
 
-`src/modules/billing/` — model harga **per model per kamera**, tanpa biaya dasar ([ADR 0001](../adr/0001-harga-per-model-per-kamera.md)).
+`apps/ronda-api/src/modules/billing/` · Klien: **Flutter**; webhook oleh **payment gateway** · Efek ke worker-ronda: publish `kamera.aktif` saat Tagihan lunas — model harga **per model per kamera**, tanpa biaya dasar ([ADR 0001](../adr/0001-harga-per-model-per-kamera.md)).
 
 | Method | Path | Auth | Ringkasan |
 |---|---|---|---|
@@ -387,7 +431,7 @@ amount = floor(monthlyPrice × days ÷ periodDays)
 
 ## 10. Modul Berbagi
 
-`src/modules/share/`
+`apps/ronda-api/src/modules/share/` · Klien: **Flutter**
 
 | Method | Path | Akses | Ringkasan |
 |---|---|---|---|
@@ -408,7 +452,7 @@ amount = floor(monthlyPrice × days ÷ periodDays)
 
 ## 11. Modul Alarm
 
-`src/modules/alarm/` — juga berisi consumer NATS `alarm.baru` dan pengirim push FCM.
+`apps/ronda-api/src/modules/alarm/` · Klien: **Flutter** — juga berisi consumer NATS `alarm.baru` (dari worker-ronda) dan pengirim push FCM.
 
 | Method | Path | Akses | Ringkasan |
 |---|---|---|---|
@@ -425,7 +469,7 @@ amount = floor(monthlyPrice × days ÷ periodDays)
 
 ## 12. Modul Publik (Tamu)
 
-`src/modules/public/` — tanpa login.
+`apps/ronda-api/src/modules/public/` · Klien: **ronda-web** (halaman Tamu) — tanpa login.
 
 | Method | Path | Ringkasan |
 |---|---|---|
@@ -438,7 +482,7 @@ amount = floor(monthlyPrice × days ÷ periodDays)
 
 ## 13. Modul Admin
 
-`src/modules/admin/` — semua endpoint wajib `role=admin`. Aksi bertanda **(audit)** ditulis ke Audit Log.
+`apps/ronda-api/src/modules/admin/` · Klien: **ronda-web** (panel Admin) · Data server dari consumer NATS `worker.heartbeat` — semua endpoint wajib `role=admin`. Aksi bertanda **(audit)** ditulis ke Audit Log.
 
 | Method | Path | Ringkasan |
 |---|---|---|
@@ -537,16 +581,45 @@ Kredensial RTSP **tidak pernah** dikembalikan.
 - **PriceChange**: `modelCode`, `oldPrice`, `newPrice`, `reason`, `effectiveFrom`, `changedBy`, `changedAt`.
 - **AuditEntry**: `id`, `at`, `actorId` (`null` = sistem), `actorName`, `role` (`admin`|`sistem`), `action`, `object`, `note`.
 
+---
+
+# Bagian B — worker-ronda (NATS + MinIO)
+
+Repo: [worker-ronda](https://github.com/devbengkod24/worker-ronda) (Python, masih kosong).
+
+- worker-ronda **tidak membuka endpoint HTTP**. Heartbeat dan telemetri lewat NATS, bukan HTTP.
+- Video masuk dari MediaMTX (substream), bukan lewat ronda-api.
+- Klip dan crop pelaku ditulis langsung ke MinIO. ronda-api hanya membuat presigned URL dari `klip_key` / `crop_key`.
+
 ## 15. Kontrak NATS antar-proses
 
-Bukan HTTP, tetapi bagian dari kontrak backend. Sumber: [spec/README.md](../spec/README.md#kontrak-antar-proses-nats).
+Sumber: [spec/README.md](../spec/README.md#kontrak-antar-proses-nats).
 
-| Subjek | Arah | Isi |
+| Subjek | Publisher | Subscriber | Isi | Dipicu oleh |
+|---|---|---|---|---|
+| `kamera.aktif` | ronda-api (Billing) | worker-ronda (Scheduler) | Tempatkan kamera ke worker | Tagihan lunas (`/payments/webhook`) |
+| `kamera.dijeda` | ronda-api (Billing/Admin) | worker-ronda (Scheduler) | Lepas kamera dari worker | Telat bayar, suspend akun |
+| `kamera.dihapus` | ronda-api (Kamera) | worker-ronda (Scheduler) | Lepas kamera permanen | `DELETE /cameras/{id}` |
+| `kamera.config` | ronda-api (Kamera) | worker-ronda (Worker) | Model AI aktif, saklar Perilaku, poligon zona, ambang | `PATCH /cameras/{id}`, `PUT .../zone`, model aktif/berakhir |
+| `worker.heartbeat` | worker-ronda (Worker) | worker-ronda (Scheduler), ronda-api (Admin) | Koneksi, FPS, reconnect, frame terakhir, util GPU, VRAM, suhu | Berkala |
+| `alarm.baru` | worker-ronda (Worker) | ronda-api (Alarm) | `kamera_id`, model, kategori, waktu, `klip_key`, `crop_key`, `track_id` | Deteksi kejadian |
+
+Data dari `worker.heartbeat` dipakai ronda-api untuk:
+
+- `GET /admin/summary` (beban GPU);
+- `GET /admin/servers` (telemetri server);
+- `GET /admin/cameras` dan `Camera.connection` / `fps` (status kamera).
+
+### Celah yang belum ada di kontrak NATS [TERBUKA]
+
+Endpoint berikut butuh kerja sama dengan worker-ronda, tetapi subjek NATS-nya belum didefinisikan di spec:
+
+| Endpoint ronda-api | Butuh dari worker-ronda | Usulan |
 |---|---|---|
-| `kamera.aktif` / `kamera.dijeda` / `kamera.dihapus` | API → Scheduler | Tempatkan atau lepas kamera dari worker |
-| `kamera.config` | API → Worker | Model AI aktif, saklar Perilaku, poligon zona, ambang |
-| `worker.heartbeat` | Worker → Scheduler, API | Koneksi, FPS, reconnect, frame terakhir, util GPU, VRAM, suhu |
-| `alarm.baru` | Worker → Modul Alarm | `kamera_id`, model, kategori, waktu, `klip_key`, `crop_key`, `track_id` |
+| `POST /cameras/test-connection` | Siapa yang membuka RTSP dan membaca resolusi/FPS? | ronda-api langsung (ffprobe), atau request-reply NATS ke worker |
+| `POST /admin/servers` | Scheduler perlu tahu ada device baru | Simpan di DB; worker baru mendaftar lewat heartbeat |
+| `POST /admin/servers/{id}/drain` | Scheduler memindahkan kamera | Subjek baru, mis. `server.drain` |
+| Scheduler | Apakah Scheduler ada di repo worker-ronda atau repo terpisah? | Belum diputuskan |
 
 ## Keputusan yang masih terbuka
 
