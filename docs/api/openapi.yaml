@@ -1,0 +1,1579 @@
+openapi: 3.1.0
+info:
+  title: Satpamku API
+  version: 1.0.0
+  description: |
+    Kontrak HTTP Satpamku MVP (2026-12-08). Istilah mengikuti GLOSSARY.md,
+    aturan bisnis mengikuti docs/PRD.md.
+
+    - Semua uang dalam rupiah (integer).
+    - Semua waktu ISO 8601 dengan zona waktu; tanggal `YYYY-MM-DD`.
+    - Video tidak lewat API: endpoint `/live` dan `/clip` hanya mengembalikan URL bertoken pendek.
+    - Galat selalu berbentuk `Error`.
+servers:
+  - url: /api/v1
+security:
+  - bearer: []
+tags:
+  - name: Auth
+  - name: Akun
+  - name: Katalog
+  - name: Kamera
+  - name: Permintaan Bantuan
+  - name: Billing
+  - name: Berbagi
+  - name: Alarm
+  - name: Publik
+  - name: Admin
+
+paths:
+  # ---------------- Auth ----------------
+  /auth/register:
+    post:
+      operationId: postAuthRegister
+      tags: [Auth]
+      summary: Daftar akun Pemilik dengan email
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password, placeName, accountType]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                placeName: { type: string }
+                accountType: { $ref: '#/components/schemas/AccountType' }
+      responses:
+        '201': { $ref: '#/components/responses/Session' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /auth/login:
+    post:
+      operationId: postAuthLogin
+      tags: [Auth]
+      summary: Masuk dengan email dan kata sandi
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/Error' }
+        '403':
+          description: '`ACCOUNT_SUSPENDED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /auth/google:
+    post:
+      operationId: postAuthGoogle
+      tags: [Auth]
+      summary: Masuk atau daftar dengan Google ID token
+      description: Akun baru lewat Google mendapat `profileComplete=false` dan wajib melengkapi lewat `PATCH /me`.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idToken]
+              properties:
+                idToken: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/Error' }
+  /auth/refresh:
+    post:
+      operationId: postAuthRefresh
+      tags: [Auth]
+      summary: Tukar refresh token dengan access token baru
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Session' }
+        '401': { $ref: '#/components/responses/Error' }
+  /auth/logout:
+    post:
+      operationId: postAuthLogout
+      tags: [Auth]
+      summary: Cabut refresh token sesi ini
+      responses:
+        '204': { description: Keluar }
+  /auth/verify-email:
+    post:
+      operationId: postAuthVerifyEmail
+      tags: [Auth]
+      summary: Verifikasi email dari token di tautan
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: { type: string }
+      responses:
+        '204': { description: Terverifikasi }
+        '400': { $ref: '#/components/responses/Error' }
+  /auth/verify-email/resend:
+    post:
+      operationId: postAuthVerifyEmailResend
+      tags: [Auth]
+      summary: Kirim ulang email verifikasi
+      responses:
+        '204': { description: Terkirim }
+        '429': { $ref: '#/components/responses/Error' }
+  /auth/password/forgot:
+    post:
+      operationId: postAuthPasswordForgot
+      tags: [Auth]
+      summary: Kirim kode reset ke email
+      description: Selalu 204 walau email tidak terdaftar.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '204': { description: Diproses }
+  /auth/password/reset:
+    post:
+      operationId: postAuthPasswordReset
+      tags: [Auth]
+      summary: Setel kata sandi baru dengan kode dari email
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code, newPassword]
+              properties:
+                email: { type: string, format: email }
+                code: { type: string }
+                newPassword: { type: string, minLength: 8 }
+      responses:
+        '204': { description: Berhasil }
+        '400': { $ref: '#/components/responses/Error' }
+
+  # ---------------- Akun ----------------
+  /me:
+    get:
+      operationId: getMe
+      tags: [Akun]
+      summary: Profil akun yang sedang masuk
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Account' } } }
+    patch:
+      operationId: patchMe
+      tags: [Akun]
+      summary: Ubah profil (email tidak bisa diubah)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                placeName: { type: string }
+                accountType: { $ref: '#/components/schemas/AccountType' }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Account' } } }
+  /me/password:
+    post:
+      operationId: postMePassword
+      tags: [Akun]
+      summary: Ganti kata sandi
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [newPassword]
+              properties:
+                currentPassword: { type: string, description: Wajib bila akun sudah punya kata sandi }
+                newPassword: { type: string, minLength: 8 }
+      responses:
+        '204': { description: Diganti }
+        '401': { $ref: '#/components/responses/Error' }
+  /me/google:
+    put:
+      operationId: putMeGoogle
+      tags: [Akun]
+      summary: Tautkan akun Google
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idToken]
+              properties:
+                idToken: { type: string }
+      responses:
+        '204': { description: Tertaut }
+        '409': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: deleteMeGoogle
+      tags: [Akun]
+      summary: Lepas akun Google (ditolak bila belum punya kata sandi)
+      responses:
+        '204': { description: Dilepas }
+        '409': { $ref: '#/components/responses/Error' }
+  /me/devices:
+    post:
+      operationId: postMeDevices
+      tags: [Akun]
+      summary: Daftarkan token FCM perangkat untuk push Alarm
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fcmToken, platform]
+              properties:
+                fcmToken: { type: string }
+                platform: { type: string, enum: [android, ios, web] }
+      responses:
+        '204': { description: Terdaftar }
+
+  # ---------------- Katalog ----------------
+  /models:
+    get:
+      operationId: getModels
+      tags: [Katalog]
+      summary: Katalog Model AI dan harga berlaku
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/AiModel' }
+
+  # ---------------- Kamera ----------------
+  /cameras:
+    get:
+      operationId: getCameras
+      tags: [Kamera]
+      summary: Kamera milik saya dan yang dibagikan ke saya
+      parameters:
+        - name: ownership
+          in: query
+          schema: { type: string, enum: [all, mine, shared], default: all }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Camera' }
+  /cameras/test-connection:
+    post:
+      operationId: postCamerasTestConnection
+      tags: [Kamera]
+      summary: Tes koneksi RTSP sebelum kamera disimpan atau diganti
+      description: |
+        Mengembalikan `testToken` yang wajib disertakan saat membuat pesanan
+        atau mengganti RTSP. Token berlaku 30 menit dan terikat ke URL + kredensial.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RtspInput' }
+      responses:
+        '200':
+          description: Hasil tes
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok]
+                properties:
+                  ok: { type: boolean }
+                  resolution: { type: string, examples: ['1920x1080'] }
+                  fps: { type: number, examples: [15] }
+                  testToken: { type: string, description: Hanya ada bila ok }
+                  reason: { type: string, description: Hanya ada bila gagal }
+  /cameras/{cameraId}:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    get:
+      operationId: getCamerasById
+      tags: [Kamera]
+      summary: Detail kamera (Pemilik atau Penerima)
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Camera' } } }
+        '404': { $ref: '#/components/responses/Error' }
+    patch:
+      operationId: patchCamerasById
+      tags: [Kamera]
+      summary: Ubah nama, lokasi, Privasi, RTSP, atau saklar Perilaku (Pemilik)
+      description: Mengganti RTSP wajib menyertakan `testToken` dari tes koneksi.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                location: { type: string }
+                privacy: { $ref: '#/components/schemas/Privacy' }
+                publicInfo: { $ref: '#/components/schemas/PublicInfo' }
+                rtsp:
+                  allOf:
+                    - $ref: '#/components/schemas/RtspInput'
+                    - type: object
+                      required: [testToken]
+                      properties:
+                        testToken: { type: string }
+                behaviorSwitches: { $ref: '#/components/schemas/BehaviorSwitches' }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Camera' } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '422':
+          description: '`CONNECTION_TEST_REQUIRED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    delete:
+      operationId: deleteCamerasById
+      tags: [Kamera]
+      summary: Hapus kamera; semua Berbagi ikut dicabut
+      description: Tagihan turun mulai periode berikutnya, tanpa refund.
+      responses:
+        '204': { description: Dihapus }
+        '403': { $ref: '#/components/responses/Error' }
+  /cameras/{cameraId}/zone:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    put:
+      operationId: putCamerasZone
+      tags: [Kamera]
+      summary: Simpan poligon Zona Terlarang (Pemilik)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Zone' }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Zone' } } }
+        '409':
+          description: Kamera tidak punya Model AI Zona Terlarang
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /cameras/{cameraId}/live:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    post:
+      operationId: postCamerasLive
+      tags: [Kamera]
+      summary: Minta URL live view (Pemilik atau Penerima)
+      responses:
+        '200': { $ref: '#/components/responses/LiveUrl' }
+        '409':
+          description: Kamera dijeda atau offline
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /cameras/{cameraId}/models:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    post:
+      operationId: postCamerasModels
+      tags: [Kamera]
+      summary: Tambah Model AI ke kamera aktif; membuat Tagihan Prorata
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [modelCodes]
+              properties:
+                modelCodes:
+                  type: array
+                  minItems: 1
+                  items: { $ref: '#/components/schemas/ModelCode' }
+      responses:
+        '201':
+          description: Tagihan Prorata terbit; model aktif setelah lunas
+          content: { application/json: { schema: { $ref: '#/components/schemas/Invoice' } } }
+        '422':
+          description: '`MODEL_NOT_AVAILABLE`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /cameras/{cameraId}/models/{modelCode}:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+      - name: modelCode
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/ModelCode' }
+    delete:
+      operationId: deleteCamerasModelsById
+      tags: [Kamera]
+      summary: Jadwalkan penghapusan Model AI di akhir periode
+      description: Model tetap jalan sampai `endsAt`. Ditolak bila ini satu-satunya model aktif.
+      responses:
+        '200':
+          description: Terjadwal
+          content: { application/json: { schema: { $ref: '#/components/schemas/CameraModel' } } }
+        '409': { $ref: '#/components/responses/Error' }
+
+  # ---------------- Permintaan Bantuan ----------------
+  /cameras/{cameraId}/help-requests:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    get:
+      operationId: getCamerasHelpRequests
+      tags: [Permintaan Bantuan]
+      summary: Riwayat Permintaan Bantuan kamera (Pemilik)
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/HelpRequest' }
+    post:
+      operationId: postCamerasHelpRequests
+      tags: [Permintaan Bantuan]
+      summary: Izinkan Admin sekali melihat live view atau mengatur zona
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type]
+              properties:
+                type: { $ref: '#/components/schemas/HelpRequestType' }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '201':
+          description: Terbuka
+          content: { application/json: { schema: { $ref: '#/components/schemas/HelpRequest' } } }
+        '409':
+          description: Sudah ada permintaan terbuka dengan jenis sama
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /cameras/{cameraId}/help-requests/{requestId}:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+      - name: requestId
+        in: path
+        required: true
+        schema: { type: string }
+    delete:
+      operationId: deleteCamerasHelpRequestsById
+      tags: [Permintaan Bantuan]
+      summary: Batalkan Permintaan Bantuan yang belum dipakai
+      responses:
+        '204': { description: Dibatalkan }
+        '409': { $ref: '#/components/responses/Error' }
+
+  # ---------------- Billing ----------------
+  /orders:
+    post:
+      operationId: postOrders
+      tags: [Billing]
+      summary: Checkout tambah kamera; menghitung Prorata dan menerbitkan Tagihan
+      description: |
+        Syarat: email terverifikasi (`EMAIL_NOT_VERIFIED`), setiap kamera punya
+        `testToken` valid (`CONNECTION_TEST_REQUIRED`), minimal 1 model per kamera,
+        semua model tersedia (`MODEL_NOT_AVAILABLE`).
+        Kamera dibuat dengan state `menunggu_pembayaran` dan aktif saat Tagihan lunas.
+        Gunakan `dryRun=true` untuk layar Ringkasan tanpa membuat apa pun.
+      parameters:
+        - name: dryRun
+          in: query
+          schema: { type: boolean, default: false }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [cameras]
+              properties:
+                cameras:
+                  type: array
+                  minItems: 1
+                  items:
+                    type: object
+                    required: [name, rtsp, testToken, modelCodes]
+                    properties:
+                      name: { type: string }
+                      location: { type: string }
+                      privacy: { $ref: '#/components/schemas/Privacy' }
+                      publicInfo: { $ref: '#/components/schemas/PublicInfo' }
+                      rtsp: { $ref: '#/components/schemas/RtspInput' }
+                      testToken: { type: string }
+                      modelCodes:
+                        type: array
+                        minItems: 1
+                        items: { $ref: '#/components/schemas/ModelCode' }
+      responses:
+        '200':
+          description: Hasil `dryRun`
+          content: { application/json: { schema: { $ref: '#/components/schemas/Invoice' } } }
+        '201':
+          description: Tagihan terbit
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  invoice: { $ref: '#/components/schemas/Invoice' }
+                  cameras:
+                    type: array
+                    items: { $ref: '#/components/schemas/Camera' }
+        '403':
+          description: '`EMAIL_NOT_VERIFIED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422':
+          description: '`CONNECTION_TEST_REQUIRED` atau `MODEL_NOT_AVAILABLE`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /subscription:
+    get:
+      operationId: getSubscription
+      tags: [Billing]
+      summary: Langganan saya
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Subscription' } } }
+  /invoices:
+    get:
+      operationId: getInvoices
+      tags: [Billing]
+      summary: Daftar Tagihan saya
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/Invoice' }
+  /invoices/{invoiceId}:
+    parameters:
+      - $ref: '#/components/parameters/InvoiceId'
+    get:
+      operationId: getInvoicesById
+      tags: [Billing]
+      summary: Detail Tagihan dengan rincian per kamera per model
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Invoice' } } }
+  /invoices/{invoiceId}/payments:
+    parameters:
+      - $ref: '#/components/parameters/InvoiceId'
+    post:
+      operationId: postInvoicesPayments
+      tags: [Billing]
+      summary: Buat pembayaran (QRIS, VA, atau e-wallet)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [method]
+              properties:
+                method: { $ref: '#/components/schemas/PaymentMethod' }
+                channel:
+                  type: string
+                  description: Bank untuk VA atau penyedia e-wallet
+                  enum: [bca, bni, bri, mandiri, gopay, ovo, dana, shopeepay]
+      responses:
+        '201':
+          description: Instruksi bayar
+          content: { application/json: { schema: { $ref: '#/components/schemas/Payment' } } }
+        '409':
+          description: Tagihan sudah lunas
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /payments/{paymentId}:
+    get:
+      operationId: getPaymentsById
+      tags: [Billing]
+      summary: Cek status pembayaran (dipoll oleh tombol "Saya sudah bayar")
+      parameters:
+        - name: paymentId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Payment' } } }
+  /payments/webhook:
+    post:
+      operationId: postPaymentsWebhook
+      tags: [Billing]
+      summary: Callback payment gateway (Midtrans atau Xendit, belum dipilih)
+      description: Diverifikasi dengan tanda tangan gateway. Idempoten per referensi gateway.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: true }
+      responses:
+        '200': { description: Diterima }
+        '401': { description: Tanda tangan tidak valid }
+
+  # ---------------- Berbagi ----------------
+  /shares:
+    get:
+      operationId: getShares
+      tags: [Berbagi]
+      summary: Berbagi keluar (saya Pemilik) dan masuk (saya Penerima)
+      parameters:
+        - name: direction
+          in: query
+          schema: { type: string, enum: [outgoing, incoming], default: outgoing }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Share' }
+    post:
+      operationId: postShares
+      tags: [Berbagi]
+      summary: Kirim Undangan ke akun terdaftar untuk satu atau beberapa kamera
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, cameraIds]
+              properties:
+                email: { type: string, format: email }
+                cameraIds:
+                  type: array
+                  minItems: 1
+                  items: { type: string }
+      responses:
+        '201':
+          description: Undangan terkirim (satu Share per kamera)
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Share' }
+        '404':
+          description: Email belum terdaftar
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '409':
+          description: '`SHARE_QUOTA_EXCEEDED` (maks 5 Penerima per kamera)'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /shares/{shareId}/accept:
+    parameters: [ { $ref: '#/components/parameters/ShareId' } ]
+    post:
+      operationId: postSharesAccept
+      tags: [Berbagi]
+      summary: Penerima menerima Undangan
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Share' } } }
+  /shares/{shareId}/decline:
+    parameters: [ { $ref: '#/components/parameters/ShareId' } ]
+    post:
+      operationId: postSharesDecline
+      tags: [Berbagi]
+      summary: Penerima menolak Undangan (kuota kembali)
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Share' } } }
+  /shares/{shareId}:
+    parameters: [ { $ref: '#/components/parameters/ShareId' } ]
+    delete:
+      operationId: deleteSharesById
+      tags: [Berbagi]
+      summary: Akhiri Berbagi
+      description: |
+        Pemilik: membatalkan Undangan (`dibatalkan`) atau mencabut akses (`dicabut`).
+        Penerima: keluar dari akses (`keluar`).
+      responses:
+        '204': { description: Berakhir }
+
+  # ---------------- Alarm ----------------
+  /alarms:
+    get:
+      operationId: getAlarms
+      tags: [Alarm]
+      summary: Riwayat Alarm kamera milik saya dan yang dibagikan
+      parameters:
+        - name: ownership
+          in: query
+          schema: { type: string, enum: [all, mine, shared], default: all }
+        - name: cameraId
+          in: query
+          schema: { type: string }
+        - name: modelCode
+          in: query
+          schema: { $ref: '#/components/schemas/ModelCode' }
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/Alarm' }
+  /alarms/{alarmId}:
+    parameters: [ { $ref: '#/components/parameters/AlarmId' } ]
+    get:
+      operationId: getAlarmsById
+      tags: [Alarm]
+      summary: Detail Alarm
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Alarm' } } }
+  /alarms/{alarmId}/clip:
+    parameters: [ { $ref: '#/components/parameters/AlarmId' } ]
+    get:
+      operationId: getAlarmsClip
+      tags: [Alarm]
+      summary: Presigned URL klip .mp4 (putar atau unduh)
+      parameters:
+        - name: download
+          in: query
+          schema: { type: boolean, default: false }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, expiresAt]
+                properties:
+                  url: { type: string, format: uri }
+                  expiresAt: { type: string, format: date-time }
+        '410':
+          description: Klip sudah melewati masa simpan
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /alarms/{alarmId}/feedback:
+    parameters: [ { $ref: '#/components/parameters/AlarmId' } ]
+    post:
+      operationId: postAlarmsFeedback
+      tags: [Alarm]
+      summary: Umpan Balik Pemilik (final). "palsu" menjadi Laporan di Admin.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [verdict]
+              properties:
+                verdict: { type: string, enum: [benar, palsu] }
+                note: { type: string, maxLength: 500 }
+      responses:
+        '201':
+          description: Tersimpan
+          content: { application/json: { schema: { $ref: '#/components/schemas/Feedback' } } }
+        '403':
+          description: Bukan Pemilik
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '409':
+          description: Umpan Balik sudah ada
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  # ---------------- Publik (Tamu) ----------------
+  /public/cameras:
+    get:
+      operationId: getPublicCameras
+      tags: [Publik]
+      summary: Kamera Publik untuk peta Tamu
+      security: []
+      parameters:
+        - name: category
+          in: query
+          schema: { $ref: '#/components/schemas/PublicCategory' }
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: bbox
+          in: query
+          description: minLng,minLat,maxLng,maxLat
+          schema: { type: string }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/PublicCamera' }
+  /public/cameras/{cameraId}/live:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    post:
+      operationId: postPublicCamerasLive
+      tags: [Publik]
+      summary: URL HLS resolusi rendah tanpa AI
+      security: []
+      responses:
+        '200': { $ref: '#/components/responses/LiveUrl' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429':
+          description: Batas penonton tercapai
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+
+  # ---------------- Admin ----------------
+  /admin/summary:
+    get:
+      operationId: getAdminSummary
+      tags: [Admin]
+      summary: Ringkasan
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  registeredCameras: { type: integer }
+                  alarms24h: { type: integer }
+                  openReports: { type: integer }
+                  gpuLoad:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        serverId: { type: string }
+                        avg1h: { type: number }
+                        avg24h: { type: number }
+                        avg7d: { type: number }
+  /admin/reports:
+    get:
+      operationId: getAdminReports
+      tags: [Admin]
+      summary: Laporan (Umpan Balik "palsu"), hanya informasi
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/Report' }
+  /admin/users:
+    get:
+      operationId: getAdminUsers
+      tags: [Admin]
+      summary: Daftar akun Pemilik
+      parameters:
+        - name: q
+          in: query
+          schema: { type: string }
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/AccountStatus' }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/AdminUser' }
+  /admin/users/{userId}/suspend:
+    parameters: [ { $ref: '#/components/parameters/UserId' } ]
+    post:
+      operationId: postAdminUsersSuspend
+      tags: [Admin]
+      summary: Suspend akun (alasan wajib; tercatat di audit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, enum: [tagihan_belum_dibayar, pelanggaran_ketentuan, permintaan_pemilik, lainnya] }
+                note: { type: string, description: Wajib bila reason = lainnya }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/AdminUser' } } }
+  /admin/users/{userId}/activate:
+    parameters: [ { $ref: '#/components/parameters/UserId' } ]
+    post:
+      operationId: postAdminUsersActivate
+      tags: [Admin]
+      summary: Aktifkan kembali akun (tercatat di audit)
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/AdminUser' } } }
+  /admin/cameras:
+    get:
+      operationId: getAdminCameras
+      tags: [Admin]
+      summary: CCTV Terdaftar
+      parameters:
+        - name: ownerId
+          in: query
+          schema: { type: string }
+        - name: privacy
+          in: query
+          schema: { $ref: '#/components/schemas/Privacy' }
+        - name: connection
+          in: query
+          schema: { type: string, enum: [online, offline] }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/AdminCamera' }
+  /admin/cameras/{cameraId}/live:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    post:
+      operationId: postAdminCamerasLive
+      tags: [Admin]
+      summary: Live view oleh Admin
+      description: |
+        Publik/Terbatas: selalu boleh. Privat: wajib ada Permintaan Bantuan `live`
+        yang terbuka; permintaan itu langsung berstatus `dipakai`.
+        Setiap panggilan berhasil tercatat di audit.
+      responses:
+        '200': { $ref: '#/components/responses/LiveUrl' }
+        '403':
+          description: '`HELP_REQUEST_REQUIRED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /admin/cameras/{cameraId}/zone:
+    parameters:
+      - $ref: '#/components/parameters/CameraId'
+    put:
+      operationId: putAdminCamerasZone
+      tags: [Admin]
+      summary: Atur Zona Terlarang atas Permintaan Bantuan `zona` (semua Privasi)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Zone' }
+      responses:
+        '200':
+          description: OK; permintaan berstatus `dipakai`, tercatat di audit
+          content: { application/json: { schema: { $ref: '#/components/schemas/Zone' } } }
+        '403':
+          description: '`HELP_REQUEST_REQUIRED`'
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /admin/servers:
+    get:
+      operationId: getAdminServers
+      tags: [Admin]
+      summary: Daftar server dan telemetri terakhir
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/Server' }
+    post:
+      operationId: postAdminServers
+      tags: [Admin]
+      summary: Tambah device (tercatat di audit)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, kind, capacity]
+              properties:
+                name: { type: string }
+                kind: { type: string, enum: [gpu, cpu] }
+                runtime: { type: string, enum: [tensorrt, openvino] }
+                capacity: { type: integer, minimum: 1, description: Kamera maksimum }
+                autoAccept: { type: boolean, default: true, description: Langsung menerima kamera dari scheduler }
+      responses:
+        '201':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/Server' } } }
+  /admin/servers/{serverId}/drain:
+    post:
+      operationId: postAdminServersDrain
+      tags: [Admin]
+      summary: Drain server; scheduler memindahkan kamera otomatis (tercatat di audit)
+      parameters:
+        - name: serverId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '202':
+          description: Drain dimulai
+          content: { application/json: { schema: { $ref: '#/components/schemas/Server' } } }
+  /admin/pricing:
+    get:
+      operationId: getAdminPricing
+      tags: [Admin]
+      summary: Harga berlaku per Model AI
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/AiModel' }
+  /admin/pricing/{modelCode}:
+    put:
+      operationId: putAdminPricingById
+      tags: [Admin]
+      summary: Ubah harga; berlaku mulai Tagihan berikutnya (tercatat di audit)
+      parameters:
+        - name: modelCode
+          in: path
+          required: true
+          schema: { $ref: '#/components/schemas/ModelCode' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [price, reason]
+              properties:
+                price: { type: integer, minimum: 0 }
+                reason: { type: string }
+      responses:
+        '200':
+          description: OK
+          content: { application/json: { schema: { $ref: '#/components/schemas/PriceChange' } } }
+  /admin/pricing/history:
+    get:
+      operationId: getAdminPricingHistory
+      tags: [Admin]
+      summary: Riwayat perubahan harga
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/PriceChange' }
+  /admin/audit-logs:
+    get:
+      operationId: getAdminAuditLogs
+      tags: [Admin]
+      summary: Audit Log (hanya baca)
+      parameters:
+        - name: action
+          in: query
+          schema: { $ref: '#/components/schemas/AuditAction' }
+        - name: actorId
+          in: query
+          schema: { type: string }
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/PageMeta'
+                  - type: object
+                    properties:
+                      items:
+                        type: array
+                        items: { $ref: '#/components/schemas/AuditEntry' }
+
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Access token JWT; klaim `role` = pemilik | admin.
+
+  parameters:
+    CameraId: { name: cameraId, in: path, required: true, schema: { type: string } }
+    InvoiceId: { name: invoiceId, in: path, required: true, schema: { type: string } }
+    ShareId: { name: shareId, in: path, required: true, schema: { type: string } }
+    AlarmId: { name: alarmId, in: path, required: true, schema: { type: string } }
+    UserId: { name: userId, in: path, required: true, schema: { type: string } }
+    Page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    PageSize: { name: pageSize, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+
+  responses:
+    Error:
+      description: Galat
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Session:
+      description: Sesi baru
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [accessToken, refreshToken, account]
+            properties:
+              accessToken: { type: string }
+              refreshToken: { type: string }
+              expiresIn: { type: integer, description: Detik }
+              account: { $ref: '#/components/schemas/Account' }
+    LiveUrl:
+      description: URL live view bertoken pendek ke MediaMTX
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [url, protocol, expiresAt]
+            properties:
+              url: { type: string, format: uri }
+              protocol: { type: string, enum: [webrtc, hls] }
+              expiresAt: { type: string, format: date-time }
+
+  schemas:
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              examples: [EMAIL_NOT_VERIFIED, CONNECTION_TEST_REQUIRED, SHARE_QUOTA_EXCEEDED, HELP_REQUEST_REQUIRED, MODEL_NOT_AVAILABLE, ACCOUNT_SUSPENDED]
+            message: { type: string }
+
+    PageMeta:
+      type: object
+      required: [page, pageSize, total]
+      properties:
+        page: { type: integer }
+        pageSize: { type: integer }
+        total: { type: integer }
+
+    AccountType: { type: string, enum: [perorangan, toko, perusahaan] }
+    AccountStatus: { type: string, enum: [aktif, suspend] }
+    Privacy: { type: string, enum: [publik, terbatas, privat], default: privat }
+    ModelCode: { type: string, enum: [zona, perilaku, vadclip, tebak_pelaku, kebakaran] }
+    PaymentMethod: { type: string, enum: [qris, va, ewallet] }
+    HelpRequestType: { type: string, enum: [live, zona] }
+    PublicCategory: { type: string, enum: [jalan, usaha, kesehatan, perumahan, gudang, ibadah] }
+    AuditAction:
+      type: string
+      enum: [live_view, ubah_zona, ubah_harga, suspend, aktifkan, drain, tambah_device, pindah_kamera]
+
+    Account:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string, format: email }
+        emailVerified: { type: boolean }
+        placeName: { type: string }
+        accountType: { $ref: '#/components/schemas/AccountType' }
+        googleLinked: { type: boolean }
+        hasPassword: { type: boolean }
+        profileComplete: { type: boolean }
+        role: { type: string, enum: [pemilik, admin] }
+        status: { $ref: '#/components/schemas/AccountStatus' }
+
+    AiModel:
+      type: object
+      required: [code, name, price, available]
+      properties:
+        code: { $ref: '#/components/schemas/ModelCode' }
+        name: { type: string, examples: [Zona Terlarang] }
+        description: { type: string }
+        price: { type: integer, description: Rp per kamera per bulan, examples: [35000] }
+        available: { type: boolean, description: false = "segera hadir" (Kebakaran) }
+
+    RtspInput:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string, examples: ['rtsp://192.168.1.10:554/stream1'] }
+        username: { type: string }
+        password: { type: string, writeOnly: true }
+
+    BehaviorSwitches:
+      type: object
+      properties:
+        berlari: { type: boolean }
+        berkeliaran: { type: boolean }
+        kerumunan: { type: boolean }
+
+    PublicInfo:
+      type: object
+      description: Wajib bila privacy = publik
+      properties:
+        category: { $ref: '#/components/schemas/PublicCategory' }
+        area: { type: string }
+        lat: { type: number }
+        lng: { type: number }
+
+    Zone:
+      type: object
+      required: [polygon]
+      properties:
+        polygon:
+          type: array
+          minItems: 3
+          description: Titik ternormalisasi 0..1 terhadap lebar/tinggi gambar
+          items:
+            type: array
+            prefixItems: [ { type: number }, { type: number } ]
+            minItems: 2
+            maxItems: 2
+
+    CameraModel:
+      type: object
+      properties:
+        code: { $ref: '#/components/schemas/ModelCode' }
+        price: { type: integer }
+        activeSince: { type: string, format: date }
+        endsAt: { type: [string, 'null'], format: date, description: Terisi bila dijadwalkan dihapus di akhir periode }
+
+    Camera:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        location: { type: string }
+        role: { type: string, enum: [pemilik, penerima], description: Peran saya terhadap kamera ini }
+        ownerName: { type: string, description: Hanya untuk Penerima }
+        state: { type: string, enum: [menunggu_pembayaran, aktif, dijeda, dibatalkan] }
+        connection: { type: string, enum: [online, offline] }
+        resolution: { type: string }
+        fps: { type: number }
+        privacy: { $ref: '#/components/schemas/Privacy' }
+        publicInfo: { $ref: '#/components/schemas/PublicInfo' }
+        models:
+          type: array
+          items: { $ref: '#/components/schemas/CameraModel' }
+        behaviorSwitches: { $ref: '#/components/schemas/BehaviorSwitches' }
+        zone:
+          oneOf:
+            - $ref: '#/components/schemas/Zone'
+            - type: 'null'
+        monthlyTotal: { type: integer, description: Hanya untuk Pemilik }
+        openHelpRequests:
+          type: array
+          items: { $ref: '#/components/schemas/HelpRequest' }
+
+    HelpRequest:
+      type: object
+      properties:
+        id: { type: string }
+        cameraId: { type: string }
+        type: { $ref: '#/components/schemas/HelpRequestType' }
+        note: { type: string }
+        state: { type: string, enum: [terbuka, dipakai, dibatalkan] }
+        createdAt: { type: string, format: date-time }
+        usedBy: { type: string, description: Nama Admin }
+        usedAt: { type: string, format: date-time }
+
+    InvoiceItem:
+      type: object
+      properties:
+        cameraId: { type: string }
+        cameraName: { type: string }
+        modelCode: { $ref: '#/components/schemas/ModelCode' }
+        monthlyPrice: { type: integer }
+        days: { type: integer, description: Hari yang ditagih }
+        periodDays: { type: integer }
+        amount: { type: integer, description: 'floor(monthlyPrice × days ÷ periodDays)' }
+        kind: { type: string, enum: [bulanan, prorata, periode_berikutnya] }
+
+    Invoice:
+      type: object
+      properties:
+        id: { type: string, examples: [INV-2026-1201] }
+        kind: { type: string, enum: [bulanan, prorata] }
+        periodStart: { type: string, format: date }
+        periodEnd: { type: string, format: date }
+        dueDate: { type: string, format: date }
+        state: { type: string, enum: [terbit, terlambat, lunas, kedaluwarsa] }
+        paidAt: { type: [string, 'null'], format: date-time }
+        total: { type: integer }
+        items:
+          type: array
+          items: { $ref: '#/components/schemas/InvoiceItem' }
+
+    Payment:
+      type: object
+      properties:
+        id: { type: string }
+        invoiceId: { type: string }
+        method: { $ref: '#/components/schemas/PaymentMethod' }
+        channel: { type: string }
+        state: { type: string, enum: [menunggu, berhasil, gagal, kedaluwarsa] }
+        amount: { type: integer }
+        expiresAt: { type: string, format: date-time, description: QRIS 15 menit }
+        qrString: { type: string, description: Hanya QRIS }
+        vaNumber: { type: string, description: Hanya VA }
+        deeplink: { type: string, description: Hanya e-wallet }
+
+    Subscription:
+      type: object
+      properties:
+        billingDay: { type: integer, minimum: 1, maximum: 31 }
+        nextBillingDate: { type: string, format: date }
+        monthlyTotal: { type: integer }
+        nextMonthlyTotal: { type: integer, description: Setelah perubahan terjadwal }
+        status: { type: string, enum: [aktif, tenggang, dijeda, suspend] }
+        cameras:
+          type: array
+          items: { $ref: '#/components/schemas/Camera' }
+        unpaidInvoices:
+          type: array
+          items: { $ref: '#/components/schemas/Invoice' }
+
+    Share:
+      type: object
+      properties:
+        id: { type: string }
+        cameraId: { type: string }
+        cameraName: { type: string }
+        ownerName: { type: string }
+        recipientEmail: { type: string, format: email }
+        recipientName: { type: string }
+        state: { type: string, enum: [terkirim, aktif, ditolak, dibatalkan, dicabut, keluar] }
+        rights:
+          type: array
+          items: { type: string, enum: [live, alarm, riwayat] }
+          description: Selalu ketiganya di MVP
+        createdAt: { type: string, format: date-time }
+
+    Alarm:
+      type: object
+      properties:
+        id: { type: string, examples: [E-9020] }
+        cameraId: { type: string }
+        cameraName: { type: string }
+        role: { type: string, enum: [pemilik, penerima] }
+        modelCode: { $ref: '#/components/schemas/ModelCode' }
+        category: { type: string, examples: [perkelahian, masuk_zona, berkeliaran] }
+        occurredAt: { type: string, format: date-time }
+        clipSeconds: { type: integer, examples: [20] }
+        clipExpiresAt: { type: string, format: date-time }
+        thumbnailUrl: { type: string, format: uri }
+        suspect:
+          type: object
+          description: Hanya bila Tebak Pelaku aktif
+          properties:
+            trackId: { type: integer }
+            cropUrl: { type: string, format: uri }
+        feedback:
+          oneOf:
+            - $ref: '#/components/schemas/Feedback'
+            - type: 'null'
+        canGiveFeedback: { type: boolean, description: true hanya untuk Pemilik yang belum memberi Umpan Balik }
+
+    Feedback:
+      type: object
+      properties:
+        verdict: { type: string, enum: [benar, palsu] }
+        note: { type: string }
+        createdAt: { type: string, format: date-time }
+
+    PublicCamera:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        ownerName: { type: string }
+        area: { type: string }
+        category: { $ref: '#/components/schemas/PublicCategory' }
+        lat: { type: number }
+        lng: { type: number }
+        connection: { type: string, enum: [online, offline] }
+
+    Report:
+      type: object
+      properties:
+        alarm: { $ref: '#/components/schemas/Alarm' }
+        ownerName: { type: string }
+        note: { type: string }
+        reportedAt: { type: string, format: date-time }
+
+    AdminUser:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        email: { type: string, format: email }
+        placeName: { type: string }
+        accountType: { $ref: '#/components/schemas/AccountType' }
+        status: { $ref: '#/components/schemas/AccountStatus' }
+        suspendSource: { type: [string, 'null'], enum: [otomatis, admin, null] }
+        suspendReason: { type: [string, 'null'] }
+        cameraCount: { type: integer }
+        monthlyTotal: { type: integer }
+        createdAt: { type: string, format: date-time }
+
+    AdminCamera:
+      type: object
+      properties:
+        id: { type: string }
+        ownerId: { type: string }
+        ownerName: { type: string }
+        name: { type: string }
+        privacy: { $ref: '#/components/schemas/Privacy' }
+        state: { type: string, enum: [menunggu_pembayaran, aktif, dijeda, dibatalkan] }
+        connection: { type: string, enum: [online, offline] }
+        fps: { type: number }
+        reconnects24h: { type: integer }
+        lastFrameAt: { type: string, format: date-time }
+        models:
+          type: array
+          items: { $ref: '#/components/schemas/ModelCode' }
+        openHelpRequests:
+          type: array
+          items: { $ref: '#/components/schemas/HelpRequest' }
+        canLiveView: { type: boolean, description: Hasil aturan Privasi × Permintaan Bantuan }
+        canEditZone: { type: boolean }
+
+    Server:
+      type: object
+      properties:
+        id: { type: string }
+        name: { type: string }
+        kind: { type: string, enum: [gpu, cpu] }
+        runtime: { type: string, enum: [tensorrt, openvino] }
+        state: { type: string, enum: [aktif, drain, offline] }
+        utilization: { type: number, description: Persen }
+        vramUsedGb: { type: number }
+        vramTotalGb: { type: number }
+        temperatureC: { type: number }
+        cameras: { type: integer }
+        capacity: { type: integer }
+        latencyMs: { type: number }
+
+    PriceChange:
+      type: object
+      properties:
+        modelCode: { $ref: '#/components/schemas/ModelCode' }
+        oldPrice: { type: integer }
+        newPrice: { type: integer }
+        reason: { type: string }
+        effectiveFrom: { type: string, description: '"Tagihan berikutnya" per akun' }
+        changedBy: { type: string }
+        changedAt: { type: string, format: date-time }
+
+    AuditEntry:
+      type: object
+      properties:
+        id: { type: string }
+        at: { type: string, format: date-time }
+        actorId: { type: [string, 'null'], description: null = sistem }
+        actorName: { type: string }
+        role: { type: string, enum: [admin, sistem] }
+        action: { $ref: '#/components/schemas/AuditAction' }
+        object: { type: string, examples: [C-102] }
+        note: { type: string }
