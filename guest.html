@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satpamku · Peta CCTV Publik</title>
+<link rel="stylesheet" href="./shared/udinus/fonts.css">
+<link rel="stylesheet" href="./shared/udinus/styles.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{--ok:#15803d;--ok-bg:#dcfce7;--err:#b91c1c;--err-bg:#fee2e2;--info-bg:#e6eef8;--line:#e5e7eb;--top-h:60px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font-sans);color:var(--text-dark);background:var(--bg-soft)}
+.top{height:var(--top-h);background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:0 20px;position:relative;z-index:500}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:36px;height:36px;border-radius:10px;background:var(--primary-navy);color:var(--secondary);display:flex;align-items:center;justify-content:center}
+.brand-mark svg{width:20px;height:20px}
+.brand b{display:block;font-size:16px;color:var(--primary-navy);line-height:1.1}
+.brand small{font-size:11px;color:var(--text-muted)}
+.top .sp{flex:1}
+.top .count{font-size:13px;color:var(--text-muted)}
+.top .count b{color:var(--primary)}
+.btn-ghost{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--primary);padding:7px 12px;border-radius:8px;border:1px solid var(--gray-300);background:#fff;white-space:nowrap}
+.btn-ghost:hover{background:var(--info-bg)}
+.btn-ghost svg{width:15px;height:15px}
+.btn-ghost[disabled]{opacity:.45;pointer-events:none}
+
+.stage{position:relative;height:calc(100vh - var(--top-h))}
+#map{position:absolute;inset:0;z-index:1;background:#dfe7ef}
+.panel{position:absolute;top:16px;left:16px;bottom:16px;width:360px;z-index:400;background:#fff;border-radius:16px;box-shadow:var(--shadow-xl);display:flex;flex-direction:column;overflow:hidden}
+.panel__head{background:var(--primary-navy);color:#fff;padding:18px 18px 16px}
+.panel__head h1{font-size:18px;margin:0;font-weight:700}
+.panel__head p{font-size:12.5px;margin:6px 0 0;color:rgba(255,255,255,.75);line-height:1.5}
+.panel__body{padding:14px 16px;overflow:auto;flex:1}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin:14px 0 8px;display:flex;align-items:center;gap:6px}
+.lbl svg{width:13px;height:13px}
+.lbl:first-child{margin-top:0}
+.quick{display:flex;gap:10px;align-items:center;width:100%;border:0;cursor:pointer;text-align:left;font-family:inherit;padding:12px 14px;border-radius:12px;background:var(--primary);color:#fff}
+.quick:hover{background:var(--primary-light)}
+.quick .ic{width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.quick .ic svg{width:17px;height:17px}
+.quick b{display:block;font-size:13.5px}
+.quick small{font-size:11.5px;color:rgba(255,255,255,.8)}
+.search{position:relative}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--gray-400)}
+.search input{padding-left:36px!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{all:unset;cursor:pointer;font-size:12px;font-weight:500;padding:5px 10px;border-radius:999px;border:1px solid var(--gray-300);color:var(--gray-700);display:inline-flex;align-items:center;gap:5px}
+.chip svg{width:13px;height:13px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip .n{font-size:11px;opacity:.75}
+.list{display:flex;flex-direction:column;gap:8px}
+.cam{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:#fff}
+.cam:hover,.cam.on{border-color:var(--primary);background:var(--info-bg)}
+.cam .th{width:40px;height:40px;border-radius:10px;background:var(--info-bg);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--primary);align-self:flex-start}
+.cam .th svg{width:19px;height:19px}
+.cam .th.off{background:var(--gray-100);color:var(--gray-400)}
+.cam b{display:block;font-size:13.5px;line-height:1.3}
+.cam small{display:block;font-size:11.5px;color:var(--text-muted)}
+.cam .dist{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--primary);white-space:nowrap;align-self:flex-start;padding-top:2px}
+.b{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.b::before{content:"";width:6px;height:6px;border-radius:9px;background:currentColor}
+.b.ok{background:var(--ok-bg);color:var(--ok)}.b.err{background:var(--err-bg);color:var(--err)}
+.empty{text-align:center;color:var(--text-muted);font-size:13px;padding:24px 8px;border:1px dashed var(--gray-300);border-radius:12px}
+.panel__foot{padding:10px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--text-muted);display:flex;gap:6px;align-items:flex-start;line-height:1.5}
+.panel__foot svg{width:14px;height:14px;flex-shrink:0;margin-top:2px;color:var(--primary)}
+
+/* Marker peta */
+.pin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--primary);border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.pin svg{transform:rotate(45deg);width:15px;height:15px;color:#fff}
+.pin.off{background:var(--gray-500)}
+.pin.sel{background:var(--secondary)}
+.pin.sel svg{color:var(--primary-navy)}
+.me{width:16px;height:16px;border-radius:99px;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 6px rgba(37,99,235,.25)}
+.leaflet-popup-content{font-family:var(--font-sans);margin:12px 14px}
+.pop b{display:block;font-size:13.5px;color:var(--primary-navy)}
+.pop small{display:block;color:var(--text-muted);font-size:11.5px;margin:2px 0 8px}
+
+/* Modal live */
+.ud-backdrop{position:fixed;inset:0;z-index:1000;display:none}
+.ud-backdrop.on{display:flex}
+.ud-modal{max-width:760px}
+.ud-modal__close{border:0;background:none;cursor:pointer}
+.player{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b1a2b;margin-top:14px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35)}
+.player svg.ph{width:48px;height:48px}
+.player .tag{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;color:#fff;background:#dc2626;padding:3px 8px;border-radius:5px;display:flex;gap:5px;align-items:center}
+.player .tag::before{content:"";width:6px;height:6px;border-radius:9px;background:#fff}
+.player .ts{position:absolute;right:10px;bottom:10px;font-family:ui-monospace,monospace;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 7px;border-radius:4px}
+.player .osd{position:absolute;left:10px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:2px 7px;border-radius:4px}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.meta div{background:var(--gray-50);border-radius:10px;padding:8px 10px;font-size:11.5px;color:var(--text-muted)}
+.meta b{display:block;font-size:13px;color:var(--text-dark);margin-top:2px}
+.note{margin-top:12px;font-size:12px;color:var(--text-muted);display:flex;gap:6px}
+.note svg{width:14px;height:14px;flex-shrink:0;margin-top:2px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--primary-navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:1100}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+/* Mobile: panel jadi lembar bawah */
+.sheet-toggle{display:none}
+@media (max-width:760px){
+  .top{padding:0 12px}.top .count{display:none}
+  .panel{top:auto;left:0;right:0;bottom:0;width:auto;height:52vh;border-radius:16px 16px 0 0;transition:height .25s}
+  .panel.min{height:132px}
+  .sheet-toggle{display:block;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.5);margin:-8px auto 10px;border:0;cursor:pointer;padding:0}
+  .panel__head{padding:16px 16px 12px}
+  .meta{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body class="ud-root">
+<header class="top">
+  <div class="brand"><div class="brand-mark"><i data-lucide="shield-check"></i></div><div><b>Satpamku</b><small>Peta CCTV Publik</small></div></div>
+  <span class="sp"></span>
+  <span class="count"><b id="nPub">0</b> kamera publik · <b id="nOn">0</b> online</span>
+  <a class="ud-btn ud-btn--primary ud-btn--sm" href="user-login.html"><span class="ud-btn__label"><i data-lucide="log-in" style="width:15px;height:15px"></i>Masuk</span></a>
+</header>
+
+<div class="stage">
+  <div id="map" role="application" aria-label="Peta lokasi CCTV publik"></div>
+
+  <aside class="panel" id="panel">
+    <div class="panel__head">
+      <button class="sheet-toggle" aria-label="Perbesar atau perkecil panel" onclick="document.getElementById('panel').classList.toggle('min')"></button>
+      <h1>Peta CCTV Publik</h1>
+      <p>Kamera yang dibagikan pemiliknya sebagai <b style="color:var(--secondary)">Publik</b>. Pilih titik di peta atau dari daftar, lalu buka live view. Tanpa perlu masuk akun.</p>
+    </div>
+    <div class="panel__body">
+      <div class="lbl"><i data-lucide="zap"></i>Aksi cepat</div>
+      <button class="quick" onclick="nearest()"><span class="ic"><i data-lucide="locate-fixed"></i></span><span><b>CCTV terdekat</b><small>Urutkan kamera dari yang paling dekat dengan posisi Anda</small></span></button>
+
+      <div class="lbl"><i data-lucide="search"></i>Cari kamera</div>
+      <div class="search"><i data-lucide="search"></i><input class="ud-input" id="q" placeholder="Nama kamera atau lokasi…"></div>
+
+      <div class="lbl"><i data-lucide="layers"></i>Kategori lokasi</div>
+      <div class="chips" id="chips"></div>
+
+      <div class="lbl"><i data-lucide="cctv"></i>Daftar kamera <span id="nList" style="margin-left:auto;text-transform:none;letter-spacing:0"></span></div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="panel__foot"><i data-lucide="shield"></i><span>Hanya kamera berstatus Publik yang tampil di sini, sebagai tayangan biasa tanpa fitur AI. Kamera Terbatas dan Privat tidak pernah ditampilkan ke tamu.</span></div>
+  </aside>
+</div>
+
+<div class="ud-backdrop" id="mLive" onclick="if(event.target===this)closeLive()"><div class="ud-modal" role="dialog" aria-modal="true" aria-labelledby="lvTitle">
+  <button class="ud-modal__close" onclick="closeLive()" aria-label="Tutup"><i data-lucide="x" class="ud-icon"></i></button>
+  <h2 id="lvTitle">Live view</h2>
+  <p class="ud-modal__desc" id="lvDesc"></p>
+  <div class="player"><span class="tag">LIVE</span><i data-lucide="video" class="ph"></i><span class="osd" id="lvOsd"></span><span class="ts" id="lvTs"></span></div>
+  <div class="meta" id="lvMeta"></div>
+  <div class="note"><i data-lucide="info"></i><span>Tamu melihat tayangan CCTV biasa, tanpa fitur AI (deteksi, alarm, tebak pelaku). Rekaman, riwayat alarm, dan pengaturan kamera hanya untuk pemilik dan anggota akun.</span></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ======================= DATA DUMMY =======================
+   Hanya kamera dengan privasi "publik". Koordinat contoh di Kota Semarang. */
+const CATS={
+ jalan:['Jalan & Gerbang','route'],
+ usaha:['Toko & Usaha','store'],
+ kesehatan:['Fasilitas Kesehatan','hospital'],
+ perumahan:['Perumahan','house'],
+ gudang:['Gudang & Industri','warehouse'],
+ ibadah:['Tempat Ibadah','landmark'],
+};
+const CAMS=[
+ {id:'C-201',nama:'Gerbang Utama',akun:'PT Sinar Logistik',area:'Kawasan Industri Terboyo',cat:'gudang',lat:-6.9545,lng:110.4561,st:'online',fps:20},
+ {id:'C-204',nama:'Pagar Timur',akun:'PT Sinar Logistik',area:'Kawasan Industri Terboyo',cat:'gudang',lat:-6.9561,lng:110.4602,st:'online',fps:15},
+ {id:'C-501',nama:'Lobi',akun:'Klinik Sehat Utama',area:'Jl. Pandanaran',cat:'kesehatan',lat:-6.9871,lng:110.4146,st:'online',fps:15},
+ {id:'C-705',nama:'Simpang Empat',akun:'Paguyuban Warga Peterongan',area:'Peterongan',cat:'jalan',lat:-7.0004,lng:110.4317,st:'online',fps:15},
+ {id:'C-706',nama:'Portal Masuk',akun:'Perumahan Graha Asri',area:'Tembalang',cat:'perumahan',lat:-7.0512,lng:110.4387,st:'online',fps:12},
+ {id:'C-707',nama:'Taman Bermain',akun:'Perumahan Graha Asri',area:'Tembalang',cat:'perumahan',lat:-7.0531,lng:110.4402,st:'offline',fps:0},
+ {id:'C-812',nama:'Parkiran Depan',akun:'Toko Sumber Rejeki',area:'Jl. Imam Bonjol',cat:'usaha',lat:-6.9768,lng:110.4135,st:'online',fps:15},
+ {id:'C-813',nama:'Trotoar Depan',akun:'Kedai Kopi Senja',area:'Kota Lama',cat:'usaha',lat:-6.9681,lng:110.4278,st:'online',fps:10},
+ {id:'C-901',nama:'Halaman Masjid',akun:'Takmir Masjid Al-Ikhlas',area:'Gajahmungkur',cat:'ibadah',lat:-7.0089,lng:110.4021,st:'online',fps:12},
+ {id:'C-902',nama:'Gerbang Kampung',akun:'RW 05 Lamper',area:'Lamper Kidul',cat:'jalan',lat:-6.9958,lng:110.4472,st:'online',fps:15},
+ {id:'C-903',nama:'Pos Ronda',akun:'RW 05 Lamper',area:'Lamper Kidul',cat:'perumahan',lat:-6.9971,lng:110.4488,st:'offline',fps:0},
+ {id:'C-904',nama:'Pintu IGD',akun:'RS Bunda Sehat',area:'Banyumanik',cat:'kesehatan',lat:-7.0632,lng:110.4205,st:'online',fps:20},
+];
+
+/* ======================= HELPER ======================= */
+const $=s=>document.querySelector(s);
+const icons=()=>window.lucide&&lucide.createIcons();
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+function km(a,b){const R=6371,r=x=>x*Math.PI/180,dLat=r(b.lat-a.lat),dLng=r(b.lng-a.lng),h=Math.sin(dLat/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLng/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const fmtKm=d=>d<1?Math.round(d*1000)+' m':d.toFixed(1).replace('.',',')+' km';
+
+/* ======================= PETA ======================= */
+const map=L.map('map',{zoomControl:false}).setView([-6.995,110.425],13);
+L.control.zoom({position:'topright'}).addTo(map);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+const pinIcon=(c,sel)=>L.divIcon({className:'',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-30],
+  html:`<div class="pin ${c.st==='online'?'':'off'} ${sel?'sel':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>`});
+const markers={};
+let cat='', me=null, selId=null;
+CAMS.forEach(c=>{
+  markers[c.id]=L.marker([c.lat,c.lng],{icon:pinIcon(c),title:c.nama}).addTo(map)
+   .bindPopup(()=>`<div class="pop"><b>${c.nama}</b><small>${c.area} · ${CATS[c.cat][0]}</small>${c.st==='online'
+     ?`<button class="ud-btn ud-btn--primary ud-btn--sm" onclick="openLive('${c.id}')"><span class="ud-btn__label">Buka live view</span></button>`
+     :'<span class="b err">Offline</span>'}</div>`)
+   .on('click',()=>select(c.id,false));
+});
+
+/* ======================= PANEL ======================= */
+function visible(){const q=$('#q').value.trim().toLowerCase();
+  let r=CAMS.filter(c=>(!cat||c.cat===cat)&&(c.nama+' '+c.area+' '+c.akun).toLowerCase().includes(q));
+  if(me)r=r.map(c=>({...c,d:km(me,c)})).sort((a,b)=>a.d-b.d);
+  return r}
+function render(){
+  const all=CAMS.length,on=CAMS.filter(c=>c.st==='online').length;$('#nPub').textContent=all;$('#nOn').textContent=on;
+  $('#chips').innerHTML=`<button class="chip ${cat?'':'on'}" onclick="setCat('')">Semua <span class="n">${all}</span></button>`+
+    Object.entries(CATS).map(([k,[n,ic]])=>{const cnt=CAMS.filter(c=>c.cat===k).length;return cnt?`<button class="chip ${cat===k?'on':''}" onclick="setCat('${k}')"><i data-lucide="${ic}"></i>${n} <span class="n">${cnt}</span></button>`:''}).join('');
+  const r=visible();$('#nList').textContent=r.length+' kamera';
+  $('#list').innerHTML=r.length?r.map(c=>`<div class="cam ${c.id===selId?'on':''}" onclick="select('${c.id}',true)">
+     <div class="th ${c.st==='online'?'':'off'}" title="${CATS[c.cat][0]}"><i data-lucide="${CATS[c.cat][1]}"></i></div>
+     <div style="min-width:0"><b>${c.nama}</b><small>${c.area}</small><small>${c.akun}</small><div style="margin-top:3px">${c.st==='online'?'<span class="b ok">Online</span>':'<span class="b err">Offline</span>'}</div></div>
+     ${c.d!=null?`<span class="dist">${fmtKm(c.d)}</span>`:''}</div>`).join('')
+   :`<div class="empty">Tidak ada kamera publik yang cocok.</div>`;
+  CAMS.forEach(c=>{const v=r.some(x=>x.id===c.id);const m=markers[c.id];if(v&&!map.hasLayer(m))m.addTo(map);if(!v&&map.hasLayer(m))map.removeLayer(m)});
+  icons()}
+function setCat(k){cat=k;render()}
+$('#q').oninput=render;
+/* Geser tujuan agar titik tidak tertutup panel (kiri di desktop, bawah di mobile) */
+function flyCam(lat,lng,z){const m=matchMedia('(max-width:760px)').matches;
+  const pt=map.project([lat,lng],z).add(L.point(m?0:-200,m?Math.round(innerHeight*.22):0));
+  map.flyTo(map.unproject(pt,z),z,{duration:.6})}
+function select(id,fly){const prev=selId;selId=id;
+  if(prev&&markers[prev])markers[prev].setIcon(pinIcon(CAMS.find(c=>c.id===prev)));
+  const c=CAMS.find(x=>x.id===id);markers[id].setIcon(pinIcon(c,true));
+  if(fly){flyCam(c.lat,c.lng,16);setTimeout(()=>markers[id].openPopup(),650)}
+  render()}
+
+/* CCTV terdekat: pakai lokasi perangkat; kalau ditolak, pakai titik contoh (Kampus UDINUS) */
+let meMarker=null;
+function setMe(lat,lng,label){me={lat,lng};
+  if(meMarker)map.removeLayer(meMarker);
+  meMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',html:'<div class="me"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(map).bindTooltip(label);
+  render();const n=visible().find(c=>c.st==='online');
+  if(n){flyCam(n.lat,n.lng,15);select(n.id,false);toast(`Terdekat: ${n.nama} (${fmtKm(n.d)})`)}}
+function nearest(){
+  if(!navigator.geolocation){setMe(-6.9826,110.4093,'Posisi contoh');return}
+  toast('Meminta izin lokasi…');
+  navigator.geolocation.getCurrentPosition(p=>setMe(p.coords.latitude,p.coords.longitude,'Posisi Anda'),
+    ()=>{setMe(-6.9826,110.4093,'Posisi contoh (izin lokasi ditolak)')},{timeout:6000});
+}
+
+/* ======================= LIVE VIEW ======================= */
+let clock=null;
+function openLive(id){const c=CAMS.find(x=>x.id===id);if(c.st!=='online')return;
+  $('#lvTitle').textContent=c.nama;$('#lvDesc').textContent=`${c.area} · dibagikan oleh ${c.akun}`;
+  $('#lvOsd').textContent=`${c.id} · ${c.fps} fps`;
+  $('#lvMeta').innerHTML=`<div>Kategori<b>${CATS[c.cat][0]}</b></div><div>Status<b>Online</b></div><div>Jarak<b>${me?fmtKm(km(me,c)):'—'}</b></div>`;
+  const tick=()=>{$('#lvTs').textContent=new Date().toLocaleString('id-ID',{hour12:false})};tick();clearInterval(clock);clock=setInterval(tick,1000);
+  $('#mLive').classList.add('on');icons()}
+function closeLive(){$('#mLive').classList.remove('on');clearInterval(clock)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLive()});
+
+render();
+/* Tampilkan semua titik, sisakan ruang untuk panel di kiri (desktop) atau bawah (mobile) */
+const mob=matchMedia('(max-width:760px)').matches;
+map.fitBounds(L.latLngBounds(CAMS.map(c=>[c.lat,c.lng])),mob?{paddingTopLeft:[20,20],paddingBottomRight:[20,innerHeight*.5]}:{paddingTopLeft:[400,30],paddingBottomRight:[30,30]});
+</script>
+</body>
+</html>
