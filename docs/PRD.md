@@ -4,7 +4,7 @@
 - Status: disepakati lewat sesi tanya-jawab. PRD panel admin lama (v0.2) diabaikan.
 - Acuan perilaku: prototipe HTML di repo ini (branch `main`).
 - Istilah: [GLOSSARY.md](../GLOSSARY.md). Keputusan besar: [docs/adr/](adr/).
-- Detail teknis: [SPEC.md](SPEC.md) dan [api/openapi.yaml](api/openapi.yaml).
+- Detail teknis: [spec/](spec/README.md) (8 spec per area) dan [api/openapi.yaml](api/openapi.yaml).
 - Angka harga di dokumen ini masih contoh.
 
 ## 1. Ringkasan
