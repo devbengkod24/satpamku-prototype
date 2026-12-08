@@ -1,0 +1,556 @@
+# API Contract Satpamku (MVP)
+
+- Versi: 1.0 (2026-12-08)
+- Sumber kebenaran: [openapi.yaml](openapi.yaml). Dokumen ini adalah ringkasan yang mudah dibaca. Jika ada perbedaan, ikuti `openapi.yaml`.
+- Istilah mengikuti [GLOSSARY.md](../../GLOSSARY.md). Aturan bisnis ada di [PRD.md](../PRD.md) dan [spec/](../spec/README.md).
+- Endpoint dikelompokkan **per modul backend**. Satu modul = satu folder di `src/modules/<modul>/` (route, controller, service, repository).
+
+## Daftar isi
+
+1. [Konvensi umum](#1-konvensi-umum)
+2. [Peran dan akses](#2-peran-dan-akses)
+3. [Kode galat](#3-kode-galat)
+4. [Modul Auth](#4-modul-auth)
+5. [Modul Akun](#5-modul-akun)
+6. [Modul Katalog](#6-modul-katalog)
+7. [Modul Kamera](#7-modul-kamera)
+8. [Modul Permintaan Bantuan](#8-modul-permintaan-bantuan)
+9. [Modul Billing](#9-modul-billing)
+10. [Modul Berbagi](#10-modul-berbagi)
+11. [Modul Alarm](#11-modul-alarm)
+12. [Modul Publik (Tamu)](#12-modul-publik-tamu)
+13. [Modul Admin](#13-modul-admin)
+14. [Bentuk data (schema)](#14-bentuk-data-schema)
+15. [Kontrak NATS antar-proses](#15-kontrak-nats-antar-proses)
+
+---
+
+## 1. Konvensi umum
+
+| Hal | Aturan |
+|---|---|
+| Base URL | `/api/v1` |
+| Format | JSON (`Content-Type: application/json`) |
+| Auth | `Authorization: Bearer <accessToken>` (JWT). Klaim `role` = `pemilik` \| `admin` |
+| Token | Access token + refresh token. Perbarui lewat `POST /auth/refresh` |
+| Uang | Rupiah, **integer** (contoh `35000`) |
+| Waktu | ISO 8601 dengan zona waktu (`2026-12-08T10:00:00+07:00`) |
+| Tanggal | `YYYY-MM-DD` |
+| Pagination | Query `page` (mulai 1, default 1) dan `pageSize` (1–100, default 20) |
+| Video | **Tidak lewat API.** `/live` mengembalikan URL bertoken pendek ke MediaMTX. `/clip` mengembalikan presigned URL MinIO |
+
+Bentuk respons daftar berhalaman:
+
+```json
+{
+  "page": 1,
+  "pageSize": 20,
+  "total": 57,
+  "items": [ ... ]
+}
+```
+
+## 2. Peran dan akses
+
+| Peran | Cara dapat | Keterangan |
+|---|---|---|
+| Tamu | Tanpa token | Hanya endpoint `security: []` (Auth publik, `/public/*`, webhook) |
+| Pemilik | `role=pemilik` | Pemilik kamera. Bisa ubah kamera, bayar, berbagi, beri Umpan Balik |
+| Penerima | `role=pemilik` + Share aktif | Bukan peran token terpisah. Peran ditentukan per kamera (`Camera.role`) |
+| Admin | `role=admin` | Hanya satu peran admin di MVP. Semua endpoint `/admin/*` |
+
+Aturan:
+
+- Izin diperiksa di **backend** per rute (middleware per rute, bukan global).
+- Aksi admin yang penting dicatat ke **Audit Log** (tulis-saja).
+
+Ringkasan akses kamera:
+
+| Aksi | Pemilik | Penerima | Admin |
+|---|:-:|:-:|:-:|
+| Lihat detail kamera | ✓ | ✓ | lewat `/admin/cameras` |
+| Ubah kamera / zona / model | ✓ | – | zona hanya dengan Permintaan Bantuan `zona` |
+| Live view | ✓ | ✓ | Publik/Terbatas: ✓. Privat: wajib Permintaan Bantuan `live` |
+| Riwayat Alarm + klip | ✓ | ✓ | – |
+| Umpan Balik Alarm | ✓ | – | – |
+
+## 3. Kode galat
+
+Semua galat memakai satu bentuk:
+
+```json
+{
+  "error": {
+    "code": "EMAIL_NOT_VERIFIED",
+    "message": "Verifikasi email sebelum menambah kamera."
+  }
+}
+```
+
+| Kode | HTTP | Kapan |
+|---|---|---|
+| `EMAIL_NOT_VERIFIED` | 403 | Checkout pesanan saat email belum terverifikasi |
+| `CONNECTION_TEST_REQUIRED` | 422 | `testToken` tidak ada, salah, atau kedaluwarsa (30 menit) |
+| `MODEL_NOT_AVAILABLE` | 422 | Memilih model yang `available=false` (mis. Kebakaran) |
+| `SHARE_QUOTA_EXCEEDED` | 409 | Kamera sudah punya 5 Penerima |
+| `HELP_REQUEST_REQUIRED` | 403 | Admin membuka kamera Privat / mengubah zona tanpa Permintaan Bantuan terbuka |
+| `ACCOUNT_SUSPENDED` | 403 | Login ke akun yang disuspend |
+
+Status HTTP umum lainnya: `400` input/token salah, `401` belum login atau kredensial salah, `404` tidak ditemukan, `409` konflik state, `410` klip sudah lewat masa simpan, `429` terlalu sering / batas penonton.
+
+---
+
+## 4. Modul Auth
+
+`src/modules/auth/`
+
+| Method | Path | Auth | Ringkasan |
+|---|---|---|---|
+| POST | `/auth/register` | – | Daftar akun Pemilik dengan email |
+| POST | `/auth/login` | – | Masuk dengan email + kata sandi |
+| POST | `/auth/google` | – | Masuk/daftar dengan Google ID token |
+| POST | `/auth/refresh` | – | Tukar refresh token dengan access token baru |
+| POST | `/auth/logout` | Bearer | Cabut refresh token sesi ini |
+| POST | `/auth/verify-email` | – | Verifikasi email dari token di tautan |
+| POST | `/auth/verify-email/resend` | Bearer | Kirim ulang email verifikasi |
+| POST | `/auth/password/forgot` | – | Kirim kode reset ke email |
+| POST | `/auth/password/reset` | – | Setel kata sandi baru dengan kode |
+
+### POST `/auth/register`
+
+Request:
+
+```json
+{
+  "name": "Ahmad",
+  "email": "ahmad@contoh.id",
+  "password": "minimal8karakter",
+  "placeName": "Toko Ahmad",
+  "accountType": "toko"
+}
+```
+
+- `accountType`: `perorangan` | `toko` | `perusahaan` (hanya label).
+- `201` → **Session**. `409` email sudah terdaftar. `422` input tidak valid.
+
+### Respons Session (register, login, google, refresh)
+
+```json
+{
+  "accessToken": "eyJ...",
+  "refreshToken": "rt_...",
+  "expiresIn": 900,
+  "account": { "...": "lihat Account" }
+}
+```
+
+### Catatan endpoint lain
+
+- `POST /auth/login` body `{ email, password }`. `200` Session, `401` salah, `403` `ACCOUNT_SUSPENDED`.
+- `POST /auth/google` body `{ idToken }`. Akun baru mendapat `profileComplete=false` dan wajib melengkapi lewat `PATCH /me`.
+- `POST /auth/refresh` body `{ refreshToken }`. `200` Session, `401` token tidak valid.
+- `POST /auth/logout` → `204`.
+- `POST /auth/verify-email` body `{ token }` → `204`, atau `400` token salah/kedaluwarsa.
+- `POST /auth/verify-email/resend` → `204`, atau `429` terlalu sering.
+- `POST /auth/password/forgot` body `{ email }` → **selalu `204`**, walau email tidak terdaftar (mencegah enumerasi akun).
+- `POST /auth/password/reset` body `{ email, code, newPassword }` → `204`, atau `400` kode salah.
+
+## 5. Modul Akun
+
+`src/modules/account/`
+
+| Method | Path | Auth | Ringkasan |
+|---|---|---|---|
+| GET | `/me` | Bearer | Profil akun yang sedang masuk |
+| PATCH | `/me` | Bearer | Ubah `name`, `placeName`, `accountType` (email tidak bisa diubah) |
+| POST | `/me/password` | Bearer | Ganti kata sandi |
+| PUT | `/me/google` | Bearer | Tautkan akun Google |
+| DELETE | `/me/google` | Bearer | Lepas akun Google |
+| POST | `/me/devices` | Bearer | Daftarkan token FCM untuk push Alarm |
+
+- `POST /me/password` body `{ currentPassword?, newPassword }`. `currentPassword` wajib bila akun sudah punya kata sandi. `204` / `401`.
+- `PUT /me/google` body `{ idToken }`. `204`, atau `409` Google sudah tertaut ke akun lain.
+- `DELETE /me/google` → `204`, atau `409` bila akun belum punya kata sandi (agar tidak terkunci).
+- `POST /me/devices` body `{ fcmToken, platform: android|ios|web }` → `204`.
+
+## 6. Modul Katalog
+
+`src/modules/catalog/`
+
+| Method | Path | Auth | Ringkasan |
+|---|---|---|---|
+| GET | `/models` | Bearer | Katalog Model AI dan harga berlaku |
+
+Respons `200`:
+
+```json
+[
+  { "code": "zona", "name": "Zona Terlarang", "description": "...", "price": 35000, "available": true },
+  { "code": "kebakaran", "name": "Kebakaran", "description": "...", "price": 45000, "available": false }
+]
+```
+
+- `code`: `zona` | `perilaku` | `vadclip` | `tebak_pelaku` | `kebakaran`.
+- `price`: Rp per kamera per bulan (harga contoh, belum final).
+- `available=false` ditampilkan sebagai "segera hadir".
+
+## 7. Modul Kamera
+
+`src/modules/camera/`
+
+| Method | Path | Akses | Ringkasan |
+|---|---|---|---|
+| GET | `/cameras?ownership=all\|mine\|shared` | Pemilik/Penerima | Kamera milik saya dan yang dibagikan ke saya |
+| POST | `/cameras/test-connection` | Bearer | Tes koneksi RTSP, menghasilkan `testToken` |
+| GET | `/cameras/{cameraId}` | Pemilik/Penerima | Detail kamera |
+| PATCH | `/cameras/{cameraId}` | Pemilik | Ubah nama, lokasi, Privasi, RTSP, saklar Perilaku |
+| DELETE | `/cameras/{cameraId}` | Pemilik | Hapus kamera; semua Berbagi ikut dicabut |
+| PUT | `/cameras/{cameraId}/zone` | Pemilik | Simpan poligon Zona Terlarang |
+| POST | `/cameras/{cameraId}/live` | Pemilik/Penerima | Minta URL live view |
+| POST | `/cameras/{cameraId}/models` | Pemilik | Tambah Model AI; membuat Tagihan Prorata |
+| DELETE | `/cameras/{cameraId}/models/{modelCode}` | Pemilik | Jadwalkan penghapusan model di akhir periode |
+
+### POST `/cameras/test-connection`
+
+Request (**RtspInput**):
+
+```json
+{ "url": "rtsp://192.168.1.10:554/stream1", "username": "admin", "password": "***" }
+```
+
+Respons `200`:
+
+```json
+{ "ok": true, "resolution": "1920x1080", "fps": 15, "testToken": "tt_..." }
+```
+
+```json
+{ "ok": false, "reason": "Tidak bisa terhubung ke kamera (timeout)." }
+```
+
+- `testToken` berlaku **30 menit** dan terikat ke URL + kredensial.
+- Wajib disertakan saat `POST /orders` dan saat mengganti RTSP lewat `PATCH /cameras/{id}`.
+- `password` bersifat **write-only**: tidak pernah dikembalikan di respons mana pun. Disimpan terenkripsi.
+
+### PATCH `/cameras/{cameraId}`
+
+Semua field opsional:
+
+```json
+{
+  "name": "Pintu Depan",
+  "location": "Lantai 1",
+  "privacy": "publik",
+  "publicInfo": { "category": "usaha", "area": "Semarang Tengah", "lat": -6.98, "lng": 110.41 },
+  "rtsp": { "url": "rtsp://...", "username": "admin", "password": "***", "testToken": "tt_..." },
+  "behaviorSwitches": { "berlari": true, "berkeliaran": true, "kerumunan": false }
+}
+```
+
+- `publicInfo` wajib bila `privacy = publik`.
+- Ganti `rtsp` tanpa `testToken` valid → `422 CONNECTION_TEST_REQUIRED`.
+- Bukan Pemilik → `403`.
+
+### DELETE `/cameras/{cameraId}`
+
+- `204`. Tagihan turun **mulai periode berikutnya**, tanpa refund.
+
+### PUT `/cameras/{cameraId}/zone`
+
+```json
+{ "polygon": [[0.1, 0.2], [0.6, 0.2], [0.6, 0.9], [0.1, 0.9]] }
+```
+
+- Minimal 3 titik. Koordinat ternormalisasi `0..1` terhadap lebar/tinggi gambar.
+- `409` bila kamera tidak punya model `zona`.
+
+### POST `/cameras/{cameraId}/live`
+
+Respons `200` (**LiveUrl**):
+
+```json
+{ "url": "https://media.satpamku.id/...?...", "protocol": "webrtc", "expiresAt": "2026-12-08T10:05:00+07:00" }
+```
+
+- `409` bila kamera dijeda atau offline.
+
+### POST `/cameras/{cameraId}/models`
+
+```json
+{ "modelCodes": ["vadclip", "tebak_pelaku"] }
+```
+
+- `201` → **Invoice** prorata. Model aktif **setelah lunas**.
+- `422 MODEL_NOT_AVAILABLE`.
+
+### DELETE `/cameras/{cameraId}/models/{modelCode}`
+
+- `200` → **CameraModel** dengan `endsAt` terisi. Model tetap jalan sampai `endsAt`.
+- `409` bila ini satu-satunya model aktif (minimal 1 model per kamera).
+
+## 8. Modul Permintaan Bantuan
+
+`src/modules/help-request/` — Pemilik memberi izin **sekali pakai** ke Admin.
+
+| Method | Path | Akses | Ringkasan |
+|---|---|---|---|
+| GET | `/cameras/{cameraId}/help-requests` | Pemilik | Riwayat Permintaan Bantuan |
+| POST | `/cameras/{cameraId}/help-requests` | Pemilik | Buka permintaan (`live` atau `zona`) |
+| DELETE | `/cameras/{cameraId}/help-requests/{requestId}` | Pemilik | Batalkan permintaan yang belum dipakai |
+
+- `POST` body `{ "type": "live" | "zona", "note": "maks 500 karakter" }` → `201` **HelpRequest** (`state=terbuka`).
+- `409` bila sudah ada permintaan terbuka dengan jenis sama.
+- `DELETE` → `204`, atau `409` bila sudah `dipakai`.
+- Siklus state: `terbuka` → `dipakai` (oleh Admin) atau `dibatalkan` (oleh Pemilik).
+
+## 9. Modul Billing
+
+`src/modules/billing/` — model harga **per model per kamera**, tanpa biaya dasar ([ADR 0001](../adr/0001-harga-per-model-per-kamera.md)).
+
+| Method | Path | Auth | Ringkasan |
+|---|---|---|---|
+| POST | `/orders?dryRun=true\|false` | Pemilik | Checkout tambah kamera, hitung Prorata, terbitkan Tagihan |
+| GET | `/subscription` | Pemilik | Langganan saya |
+| GET | `/invoices` | Pemilik | Daftar Tagihan (berhalaman) |
+| GET | `/invoices/{invoiceId}` | Pemilik | Detail Tagihan per kamera per model |
+| POST | `/invoices/{invoiceId}/payments` | Pemilik | Buat pembayaran (QRIS, VA, e-wallet) |
+| GET | `/payments/{paymentId}` | Pemilik | Cek status pembayaran |
+| POST | `/payments/webhook` | – (tanda tangan gateway) | Callback payment gateway |
+
+### POST `/orders`
+
+Request:
+
+```json
+{
+  "cameras": [
+    {
+      "name": "Pintu Depan",
+      "location": "Lantai 1",
+      "privacy": "privat",
+      "rtsp": { "url": "rtsp://...", "username": "admin", "password": "***" },
+      "testToken": "tt_...",
+      "modelCodes": ["zona", "vadclip"]
+    }
+  ]
+}
+```
+
+Syarat (dicek berurutan):
+
+1. Email terverifikasi → kalau belum, `403 EMAIL_NOT_VERIFIED`.
+2. Setiap kamera punya `testToken` valid → kalau tidak, `422 CONNECTION_TEST_REQUIRED`.
+3. Minimal 1 model per kamera.
+4. Semua model tersedia → kalau tidak, `422 MODEL_NOT_AVAILABLE`.
+
+Respons:
+
+- `dryRun=true` → `200` **Invoice** simulasi untuk layar Ringkasan. Tidak menyimpan apa pun.
+- `dryRun=false` → `201`:
+
+```json
+{ "invoice": { "...": "Invoice" }, "cameras": [ { "...": "Camera, state=menunggu_pembayaran" } ] }
+```
+
+- Kamera dibuat dengan state `menunggu_pembayaran` dan menjadi `aktif` saat Tagihan lunas. Tidak ada review manual Admin ([ADR 0002](../adr/0002-aktivasi-tanpa-review-admin.md)).
+
+### Rumus Prorata
+
+```
+amount = floor(monthlyPrice × days ÷ periodDays)
+```
+
+- Satu akun punya satu tanggal tagihan (`billingDay`).
+- Tambah kamera/model di tengah periode → Tagihan `prorata` saat itu juga.
+- Periode berikutnya semua ikut Tagihan `bulanan`.
+- Penurunan (hapus kamera/model) berlaku periode berikutnya, tanpa refund.
+
+### POST `/invoices/{invoiceId}/payments`
+
+```json
+{ "method": "va", "channel": "bca" }
+```
+
+- `method`: `qris` | `va` | `ewallet`.
+- `channel`: `bca` | `bni` | `bri` | `mandiri` (VA) atau `gopay` | `ovo` | `dana` | `shopeepay` (e-wallet).
+- `201` → **Payment** berisi `qrString` (QRIS), `vaNumber` (VA), atau `deeplink` (e-wallet). QRIS berlaku 15 menit.
+- `409` bila Tagihan sudah lunas.
+
+### GET `/payments/{paymentId}`
+
+- Dipoll oleh tombol "Saya sudah bayar". `state`: `menunggu` | `berhasil` | `gagal` | `kedaluwarsa`.
+
+### POST `/payments/webhook`
+
+- Diverifikasi dengan tanda tangan gateway (Midtrans atau Xendit, **belum dipilih**). `401` bila tanda tangan salah.
+- **Idempoten** per referensi gateway: callback ganda tidak boleh melunasi dua kali.
+
+## 10. Modul Berbagi
+
+`src/modules/share/`
+
+| Method | Path | Akses | Ringkasan |
+|---|---|---|---|
+| GET | `/shares?direction=outgoing\|incoming` | Bearer | Berbagi keluar (saya Pemilik) atau masuk (saya Penerima) |
+| POST | `/shares` | Pemilik | Kirim Undangan ke akun terdaftar |
+| POST | `/shares/{shareId}/accept` | Penerima | Terima Undangan |
+| POST | `/shares/{shareId}/decline` | Penerima | Tolak Undangan (kuota kembali) |
+| DELETE | `/shares/{shareId}` | Pemilik/Penerima | Akhiri Berbagi |
+
+- `POST /shares` body `{ "email": "...", "cameraIds": ["C-101", "C-102"] }` → `201` array **Share** (satu per kamera).
+  - `404` email belum terdaftar.
+  - `409 SHARE_QUOTA_EXCEEDED` (maks **5 Penerima per kamera**).
+- `DELETE /shares/{id}` → `204`. State akhir tergantung pelaku:
+  - Pemilik sebelum diterima → `dibatalkan`;
+  - Pemilik setelah aktif → `dicabut`;
+  - Penerima → `keluar`.
+- Hak Penerima di MVP selalu `live`, `alarm`, `riwayat`.
+
+## 11. Modul Alarm
+
+`src/modules/alarm/` — juga berisi consumer NATS `alarm.baru` dan pengirim push FCM.
+
+| Method | Path | Akses | Ringkasan |
+|---|---|---|---|
+| GET | `/alarms` | Pemilik/Penerima | Riwayat Alarm (berhalaman) |
+| GET | `/alarms/{alarmId}` | Pemilik/Penerima | Detail Alarm |
+| GET | `/alarms/{alarmId}/clip?download=false` | Pemilik/Penerima | Presigned URL klip .mp4 |
+| POST | `/alarms/{alarmId}/feedback` | Pemilik | Umpan Balik (final) |
+
+- Filter `GET /alarms`: `ownership` (`all|mine|shared`), `cameraId`, `modelCode`, `from`, `to`, `page`, `pageSize`.
+- `GET /clip` → `200 { "url", "expiresAt" }`. `410` bila klip lewat masa simpan (asumsi 7 hari).
+- `POST /feedback` body `{ "verdict": "benar" | "palsu", "note": "maks 500" }` → `201` **Feedback**.
+  - `403` bukan Pemilik. `409` Umpan Balik sudah ada (final, tidak bisa diubah).
+  - `palsu` otomatis muncul sebagai **Laporan** di Admin.
+
+## 12. Modul Publik (Tamu)
+
+`src/modules/public/` — tanpa login.
+
+| Method | Path | Ringkasan |
+|---|---|---|
+| GET | `/public/cameras?category=&q=&bbox=` | Kamera Publik untuk peta Tamu |
+| POST | `/public/cameras/{cameraId}/live` | URL HLS resolusi rendah tanpa AI |
+
+- `bbox` = `minLng,minLat,maxLng,maxLat`.
+- `category`: `jalan` | `usaha` | `kesehatan` | `perumahan` | `gudang` | `ibadah`.
+- Live: `404` bila kamera bukan Publik, `429` bila batas penonton tercapai.
+
+## 13. Modul Admin
+
+`src/modules/admin/` — semua endpoint wajib `role=admin`. Aksi bertanda **(audit)** ditulis ke Audit Log.
+
+| Method | Path | Ringkasan |
+|---|---|---|
+| GET | `/admin/summary` | Ringkasan: kamera terdaftar, alarm 24 jam, Laporan terbuka, beban GPU per server |
+| GET | `/admin/reports` | Laporan (Umpan Balik `palsu`), hanya informasi |
+| GET | `/admin/users?q=&status=` | Daftar akun Pemilik |
+| POST | `/admin/users/{userId}/suspend` | Suspend akun **(audit)** |
+| POST | `/admin/users/{userId}/activate` | Aktifkan kembali akun **(audit)** |
+| GET | `/admin/cameras?ownerId=&privacy=&connection=` | CCTV Terdaftar |
+| POST | `/admin/cameras/{cameraId}/live` | Live view oleh Admin **(audit)** |
+| PUT | `/admin/cameras/{cameraId}/zone` | Atur Zona Terlarang atas Permintaan Bantuan `zona` **(audit)** |
+| GET | `/admin/servers` | Daftar server + telemetri terakhir |
+| POST | `/admin/servers` | Tambah device **(audit)** |
+| POST | `/admin/servers/{serverId}/drain` | Drain server; scheduler memindahkan kamera **(audit)** |
+| GET | `/admin/pricing` | Harga berlaku per Model AI |
+| PUT | `/admin/pricing/{modelCode}` | Ubah harga **(audit)** |
+| GET | `/admin/pricing/history` | Riwayat perubahan harga |
+| GET | `/admin/audit-logs?action=&actorId=&from=&to=` | Audit Log (hanya baca) |
+
+### Detail penting
+
+- **Suspend** body `{ "reason": "tagihan_belum_dibayar" | "pelanggaran_ketentuan" | "permintaan_pemilik" | "lainnya", "note": "..." }`. `note` wajib bila `reason = lainnya`.
+- **Live view Admin**:
+  - Privasi Publik/Terbatas: selalu boleh.
+  - Privasi Privat: wajib ada Permintaan Bantuan `live` yang `terbuka`, lalu permintaan itu langsung menjadi `dipakai`. Tanpa itu → `403 HELP_REQUEST_REQUIRED`.
+- **Zona Admin**: berlaku untuk semua Privasi, tetapi wajib Permintaan Bantuan `zona` terbuka.
+- **Tambah device** body `{ "name", "kind": "gpu"|"cpu", "runtime": "tensorrt"|"openvino", "capacity": 8, "autoAccept": true }` → `201` **Server**.
+- **Drain** → `202`. Server menjadi `drain` dan kamera dipindah otomatis ([ADR 0004](../adr/0004-satu-kamera-satu-worker-gpu.md)).
+- **Ubah harga** body `{ "price": 40000, "reason": "..." }` → `200` **PriceChange**. Berlaku mulai **Tagihan berikutnya** per akun.
+- Nilai `action` di Audit Log: `live_view`, `ubah_zona`, `ubah_harga`, `suspend`, `aktifkan`, `drain`, `tambah_device`, `pindah_kamera`.
+
+---
+
+## 14. Bentuk data (schema)
+
+Ringkasan field utama. Detail lengkap ada di `components.schemas` pada `openapi.yaml`.
+
+### Enum
+
+| Nama | Nilai |
+|---|---|
+| AccountType | `perorangan`, `toko`, `perusahaan` |
+| AccountStatus | `aktif`, `suspend` |
+| Privacy | `publik`, `terbatas`, `privat` (default `privat`) |
+| ModelCode | `zona`, `perilaku`, `vadclip`, `tebak_pelaku`, `kebakaran` |
+| PaymentMethod | `qris`, `va`, `ewallet` |
+| HelpRequestType | `live`, `zona` |
+| Camera.state | `menunggu_pembayaran`, `aktif`, `dijeda`, `dibatalkan` |
+| Invoice.kind | `bulanan`, `prorata` |
+| Invoice.state | `terbit`, `terlambat`, `lunas`, `kedaluwarsa` |
+| Payment.state | `menunggu`, `berhasil`, `gagal`, `kedaluwarsa` |
+| Subscription.status | `aktif`, `tenggang`, `dijeda`, `suspend` |
+| Share.state | `terkirim`, `aktif`, `ditolak`, `dibatalkan`, `dicabut`, `keluar` |
+| HelpRequest.state | `terbuka`, `dipakai`, `dibatalkan` |
+| Server.state | `aktif`, `drain`, `offline` |
+
+### Account
+
+`id`, `name`, `email`, `emailVerified`, `placeName`, `accountType`, `googleLinked`, `hasPassword`, `profileComplete`, `role` (`pemilik`|`admin`), `status`.
+
+### Camera
+
+`id`, `name`, `location`, `role` (peran saya: `pemilik`|`penerima`), `ownerName` (hanya untuk Penerima), `state`, `connection` (`online`|`offline`), `resolution`, `fps`, `privacy`, `publicInfo`, `models[]` (**CameraModel**), `behaviorSwitches`, `zone` (atau `null`), `monthlyTotal` (hanya untuk Pemilik), `openHelpRequests[]`.
+
+Kredensial RTSP **tidak pernah** dikembalikan.
+
+### CameraModel
+
+`code`, `price`, `activeSince` (tanggal), `endsAt` (tanggal atau `null`; terisi bila dijadwalkan dihapus).
+
+### Invoice dan InvoiceItem
+
+- Invoice: `id` (mis. `INV-2026-1201`), `kind`, `periodStart`, `periodEnd`, `dueDate`, `state`, `paidAt`, `total`, `items[]`.
+- InvoiceItem: `cameraId`, `cameraName`, `modelCode`, `monthlyPrice`, `days`, `periodDays`, `amount`, `kind` (`bulanan`|`prorata`|`periode_berikutnya`).
+
+### Payment
+
+`id`, `invoiceId`, `method`, `channel`, `state`, `amount`, `expiresAt`, dan salah satu dari `qrString` / `vaNumber` / `deeplink`.
+
+### Subscription
+
+`billingDay` (1–31), `nextBillingDate`, `monthlyTotal`, `nextMonthlyTotal` (setelah perubahan terjadwal), `status`, `cameras[]`, `unpaidInvoices[]`.
+
+### Alarm
+
+`id` (mis. `E-9020`), `cameraId`, `cameraName`, `role`, `modelCode`, `category` (mis. `perkelahian`, `masuk_zona`, `berkeliaran`), `occurredAt`, `clipSeconds`, `clipExpiresAt`, `thumbnailUrl`, `suspect` (`trackId`, `cropUrl`; hanya bila Tebak Pelaku aktif), `feedback` (atau `null`), `canGiveFeedback`.
+
+### Lainnya
+
+- **Share**: `id`, `cameraId`, `cameraName`, `ownerName`, `recipientEmail`, `recipientName`, `state`, `rights[]`, `createdAt`.
+- **HelpRequest**: `id`, `cameraId`, `type`, `note`, `state`, `createdAt`, `usedBy`, `usedAt`.
+- **PublicCamera**: `id`, `name`, `ownerName`, `area`, `category`, `lat`, `lng`, `connection`.
+- **AdminUser**: `id`, `name`, `email`, `placeName`, `accountType`, `status`, `suspendSource` (`otomatis`|`admin`|`null`), `suspendReason`, `cameraCount`, `monthlyTotal`, `createdAt`.
+- **AdminCamera**: `id`, `ownerId`, `ownerName`, `name`, `privacy`, `state`, `connection`, `fps`, `reconnects24h`, `lastFrameAt`, `models[]`, `openHelpRequests[]`, `canLiveView`, `canEditZone`.
+- **Server**: `id`, `name`, `kind`, `runtime`, `state`, `utilization` (%), `vramUsedGb`, `vramTotalGb`, `temperatureC`, `cameras`, `capacity`, `latencyMs`.
+- **PriceChange**: `modelCode`, `oldPrice`, `newPrice`, `reason`, `effectiveFrom`, `changedBy`, `changedAt`.
+- **AuditEntry**: `id`, `at`, `actorId` (`null` = sistem), `actorName`, `role` (`admin`|`sistem`), `action`, `object`, `note`.
+
+## 15. Kontrak NATS antar-proses
+
+Bukan HTTP, tetapi bagian dari kontrak backend. Sumber: [spec/README.md](../spec/README.md#kontrak-antar-proses-nats).
+
+| Subjek | Arah | Isi |
+|---|---|---|
+| `kamera.aktif` / `kamera.dijeda` / `kamera.dihapus` | API → Scheduler | Tempatkan atau lepas kamera dari worker |
+| `kamera.config` | API → Worker | Model AI aktif, saklar Perilaku, poligon zona, ambang |
+| `worker.heartbeat` | Worker → Scheduler, API | Koneksi, FPS, reconnect, frame terakhir, util GPU, VRAM, suhu |
+| `alarm.baru` | Worker → Modul Alarm | `kamera_id`, model, kategori, waktu, `klip_key`, `crop_key`, `track_id` |
+
+## Keputusan yang masih terbuka
+
+- Payment gateway: Midtrans atau Xendit (mempengaruhi bentuk webhook).
+- Harga riil per model (angka di dokumen ini contoh).
+- Nama kategori Alarm VadCLIP final.
+- Lihat juga [PRD.md §8](../PRD.md#8-keputusan-terbuka).
