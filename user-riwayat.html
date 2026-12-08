@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Riwayat &amp; Alert · Satpamku</title>
+  <title>Riwayat &amp; Alarm · Satpamku</title>
   <link rel="stylesheet" href="./shared/udinus/fonts.css">
   <link rel="stylesheet" href="./shared/udinus/styles.css">
   <link rel="stylesheet" href="./shared/user-portal.css">
@@ -32,7 +32,7 @@
         </a>
         <a href="user-riwayat.html" class="on">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-          <span>Riwayat &amp; Alert</span>
+          <span>Riwayat &amp; Alarm</span>
           <span class="pill">4</span>
         </a>
         <a href="user-berbagi.html">
@@ -68,7 +68,7 @@
         <nav aria-label="Breadcrumb" class="ud-breadcrumb">
           <ol>
             <li><a href="user-beranda.html">Portal User</a> <span class="sep">›</span></li>
-            <li><span class="current" aria-current="page">Riwayat &amp; Alert</span></li>
+            <li><span class="current" aria-current="page">Riwayat &amp; Alarm</span></li>
           </ol>
         </nav>
         <div class="demo-bar">
@@ -95,7 +95,7 @@
                   <div class="ud-section-title__dot"></div>
                 </div>
               </div>
-              <div class="ud-section-title__label"><h2>Riwayat &amp; Alert</h2></div>
+              <div class="ud-section-title__label"><h2>Riwayat &amp; Alarm</h2></div>
             </div>
             <p>Tinjau rekaman alarm terbaru, putar klip bukti, dan unduh rekaman yang diperlukan.</p>
           </div>
@@ -126,11 +126,12 @@
               <label for="fDet">Jenis deteksi</label>
               <select class="ud-input" id="fDet">
                 <option>Semua jenis</option>
-                <option>Zona Pagar</option>
-                <option>Behavior · Running</option>
-                <option>Behavior · Loitering</option>
-                <option>Behavior · Crowded</option>
-                <option>VadCLIP (4 kategori)</option>
+                <option>Zona Terlarang</option>
+                <option>Perilaku · Berlari</option>
+                <option>Perilaku · Berkeliaran</option>
+                <option>Perilaku · Kerumunan</option>
+                <option>VadCLIP</option>
+                <option>Tebak Pelaku</option>
               </select>
             </div>
             <div class="ud-field" style="margin:0">
@@ -195,7 +196,7 @@
                   <td class="mini"><b>3</b></td>
                   <td><b>06 Des 2026</b><div class="mini">12:35</div></td>
                   <td><b>Pintu Depan</b></td>
-                  <td>Zona Pagar</td>
+                  <td>Zona Terlarang</td>
                   <td>
                     <div class="act-row">
                       <a class="btn-ghost" href="#detail-e9019"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Putar klip</a>
@@ -207,7 +208,7 @@
                   <td class="mini"><b>4</b></td>
                   <td><b>06 Des 2026</b><div class="mini">09:54</div></td>
                   <td><b>Kasir</b></td>
-                  <td>Behavior · Loitering</td>
+                  <td>Perilaku · Berkeliaran</td>
                   <td>
                     <div class="act-row">
                       <a class="btn-ghost" href="#detail-e9021"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Putar klip</a>
@@ -219,7 +220,7 @@
                   <td class="mini"><b>5</b></td>
                   <td><b>06 Des 2026</b><div class="mini">04:30</div></td>
                   <td><b>Gerbang Utama</b></td>
-                  <td>Zona Pagar</td>
+                  <td>Zona Terlarang</td>
                   <td>
                     <div class="act-row">
                       <a class="btn-ghost" href="#detail-e9020"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Putar klip</a>
@@ -243,7 +244,7 @@
                   <td class="mini"><b>7</b></td>
                   <td><b>26 Nov 2026</b><div class="mini">16:05</div></td>
                   <td><b>Pintu Depan</b></td>
-                  <td>Behavior · Running</td>
+                  <td>Perilaku · Berlari</td>
                   <td>
                     <div class="act-row">
                       <a class="btn-ghost" href="#detail-e9010"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>Detail</a>
@@ -268,7 +269,7 @@
   </div>
 
   <!-- ================= MODAL DETAIL KEJADIAN (CSS :target) ================= -->
-  <!-- Detail E-9020 (Kamera Bisnis + Foto Crop Pelaku Re-ID + Download Aktif) -->
+  <!-- Detail E-9020 (kamera dibagikan + crop Tebak Pelaku; Penerima tidak memberi Umpan Balik) -->
   <div class="ud-backdrop" id="detail-e9020">
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="ev9020Title">
@@ -304,31 +305,22 @@
               <span>ID #7</span>
             </div>
             <div>
-              <b style="font-size:13px">Potongan foto pelaku (OSNet Re-ID)</b>
+              <b style="font-size:13px">Potongan foto pelaku (Tebak Pelaku)</b>
               <div class="mini mt-sm">Track ID #7 · Jaket gelap, mendekati motor di Pos 1.</div>
-              <span class="b info plain mt-sm">Paket Bisnis</span>
+              <span class="b info plain mt-sm">Kamera milik PT Sinar Logistik</span>
             </div>
           </div>
 
           <div class="card" style="border:1px solid var(--line);box-shadow:none">
-            <b style="font-size:13px">Konfirmasi kejadian</b>
-            <div class="mini mt-sm mb">Jawaban Anda membantu mengurangi alarm palsu pada kamera ini.</div>
-            <div class="fb-group mb">
-              <label class="fb-pill ok"><input type="radio" name="d-fb-9020"><span>✓ Benar</span></label>
-              <label class="fb-pill err"><input type="radio" name="d-fb-9020"><span>✕ Alarm Palsu</span></label>
-            </div>
-            <div class="ud-field" style="margin-bottom:8px">
-              <label for="n9020">Catatan singkat (opsional)</label>
-              <textarea class="ud-input" id="n9020" rows="2" placeholder="Contoh: Kurir mengantar paket"></textarea>
-            </div>
-            <a class="ud-btn ud-btn--primary ud-btn--sm ud-btn--full" href="#"><span class="ud-btn__label">Kirim konfirmasi</span></a>
+            <b style="font-size:13px">Umpan Balik</b>
+            <div class="mini mt-sm">Kamera ini dibagikan oleh PT Sinar Logistik. Hanya pemilik kamera yang bisa menandai alarm Benar atau Alarm Palsu.</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Detail E-9021 (Kamera Pro — Tanpa Crop Re-ID) -->
+  <!-- Detail E-9021 (tanpa Tebak Pelaku) -->
   <div class="ud-backdrop" id="detail-e9021">
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal wide" role="dialog" aria-modal="true" aria-labelledby="ev9021Title">
@@ -359,7 +351,7 @@
 
         <div class="grid" style="align-content:start">
           <div class="card" style="border:1px solid var(--line);box-shadow:none">
-            <b style="font-size:13px">Konfirmasi kejadian</b>
+            <b style="font-size:13px">Umpan Balik</b>
             <div class="fb-group mt-sm mb">
               <label class="fb-pill ok"><input type="radio" name="d-fb-9021"><span>✓ Benar</span></label>
               <label class="fb-pill err"><input type="radio" name="d-fb-9021"><span>✕ Alarm Palsu</span></label>
@@ -368,20 +360,21 @@
               <label for="n9021">Catatan singkat (opsional)</label>
               <textarea class="ud-input" id="n9021" rows="2" placeholder="Tambahkan keterangan"></textarea>
             </div>
-            <a class="ud-btn ud-btn--primary ud-btn--sm ud-btn--full" href="#"><span class="ud-btn__label">Kirim konfirmasi</span></a>
+            <a class="ud-btn ud-btn--primary ud-btn--sm ud-btn--full" href="#"><span class="ud-btn__label">Kirim umpan balik</span></a>
+            <div class="mini mt-sm">Umpan balik tidak bisa diubah. Alarm Palsu dikirim sebagai laporan ke admin Satpamku.</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Detail E-9019 (Kamera Gratis/Dasar — Dalam Retensi 7 Hari) -->
+  <!-- Detail E-9019 (dalam masa simpan 7 hari) -->
   <div class="ud-backdrop" id="detail-e9019">
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
       <h2>Detail kejadian · E-9019</h2>
-      <div class="thumb mt"><span class="lbl">Zona Pagar · Klip 20 detik</span><span class="ts">06/12/2026 12:35:18</span></div>
+      <div class="thumb mt"><span class="lbl">Zona Terlarang · Klip 20 detik</span><span class="ts">06/12/2026 12:35:18</span></div>
       <div class="row mt">
         <a class="btn-ghost" href="#detail-e9019" download="E-9019-Pintu-Depan.mp4"><svg class="ic ic-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Unduh klip (.mp4)</a>
       </div>
@@ -400,7 +393,7 @@
       <h2>Detail kejadian · E-9010</h2>
       <div class="callout warn mt">
         <div class="callout-main">
-          <div>Masa simpan klip 7 hari sudah berakhir. Klip dihapus otomatis untuk kamera paket Dasar. <a class="link" href="user-paket.html">Upgrade ke Pro (30 hari) atau Bisnis (90 hari)</a> untuk masa simpan lebih lama.</div>
+          <div>Masa simpan klip 7 hari sudah berakhir, jadi klip dihapus otomatis. Unduh klip penting sebelum 7 hari.</div>
         </div>
       </div>
       <div class="row mt">
@@ -418,7 +411,7 @@
       <a class="btn-ghost" href="#" style="padding:2px 7px">✕</a>
     </div>
     <div style="margin-top:8px">
-      <b>Zona Pagar · Intrusi area</b>
+      <b>Zona Terlarang · Orang masuk zona</b>
       <div class="mini">Pintu Depan · Teras · baru saja</div>
     </div>
     <div class="row mt-sm">

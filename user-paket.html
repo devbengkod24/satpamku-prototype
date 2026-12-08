@@ -35,7 +35,7 @@
         </a>
         <a href="user-riwayat.html">
           <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
-          <span>Riwayat &amp; Alert</span>
+          <span>Riwayat &amp; Alarm</span>
           <span class="pill">4</span>
         </a>
         <a href="user-berbagi.html">
@@ -131,7 +131,7 @@
                   <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
                 </div>
                 <div class="ud-stat__body">
-                  <p class="ud-stat__value">Rp 365.000</p>
+                  <p class="ud-stat__value">Rp 375.000</p>
                   <p class="ud-stat__label">Tagihan bulanan</p>
                 </div>
               </div>
@@ -140,8 +140,8 @@
                   <svg class="ic ic-lg" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
                 </div>
                 <div class="ud-stat__body">
-                  <p class="ud-stat__value">28 September 2023</p>
-                  <p class="ud-stat__label">Tenggat</p>
+                  <p class="ud-stat__value">10 Des 2026</p>
+                  <p class="ud-stat__label">Jatuh tempo INV-2026-1201</p>
                 </div>
               </div>
 
@@ -158,17 +158,17 @@
                     <b>Rp 125.000</b>
                   </div>
                   <div class="swl">
-                    <div><b>Pintu Depan</b><div class="mini">Teras · Zona terlarang, Perilaku</div></div>
+                    <div><b>Pintu Depan</b><div class="mini">Teras · Zona Terlarang, Perilaku</div></div>
                     <b>Rp 75.000</b>
                   </div>
                   <div class="swl">
-                    <div><b>Gudang Stok</b><div class="mini">Belakang · Zona terlarang, Kebakaran, VadCLIP</div></div>
-                    <b>Rp 165.000</b>
+                    <div><b>Gudang Stok</b><div class="mini">Belakang · Zona Terlarang, VadCLIP, Tebak Pelaku</div></div>
+                    <b>Rp 175.000</b>
                   </div>
                 </div>
                 <div class="sum-total">
                   <span>Total</span>
-                  <b>Rp 365.000</b>
+                  <b>Rp 375.000</b>
                 </div>
               </section>
 
@@ -193,30 +193,30 @@
                         <th>No</th>
                         <th>Invoice</th>
                         <th>Jenis tagihan</th>
-                        <th>Tanggal bayar</th>
+                        <th>Status / tanggal bayar</th>
                         <th>Total</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
                         <td class="mini"><b>1</b></td>
-                        <td class="mono"><b>INV-2026-1201</b></td>
+                        <td class="mono"><a class="link" href="#modal-bayar"><b>INV-2026-1201</b></a></td>
                         <td>Bulanan · 3 kamera</td>
-                        <td>01 Des 2026</td>
-                        <td>Rp 365.000</td>
+                        <td><span class="b warn">Belum dibayar</span></td>
+                        <td>Rp 375.000</td>
                       </tr>
                       <tr>
                         <td class="mini"><b>2</b></td>
-                        <td class="mono"><b>INV-2026-1115</b></td>
-                        <td>Prorata tambah kamera (16/30 hr)</td>
-                        <td>15 Nov 2026</td>
-                        <td>Rp 88.000</td>
+                        <td class="mono"><a class="link" href="#modal-inv-prorata"><b>INV-2026-1116</b></a></td>
+                        <td>Prorata tambah kamera (15/30 hr)</td>
+                        <td>16 Nov 2026</td>
+                        <td>Rp 87.500</td>
                       </tr>
                       <tr>
                         <td class="mini"><b>3</b></td>
-                        <td class="mono"><b>INV-2026-1101</b></td>
+                        <td class="mono"><a class="link" href="#modal-inv-nov"><b>INV-2026-1101</b></a></td>
                         <td>Bulanan · 2 kamera</td>
-                        <td>01 Nov 2026</td>
+                        <td>02 Nov 2026</td>
                         <td>Rp 200.000</td>
                       </tr>
                     </tbody>
@@ -271,7 +271,7 @@
                 <!-- ========== LANGKAH 1: DATA KAMERA & CEK KONEKSI ========== -->
                 <div class="flow-step" id="tambah-kamera">
                   <h3 class="flow-step__title">Data kamera dan cek koneksi</h3>
-                  <p class="flow-step__sub">Isi detail kamera dan alamat RTSP, lalu tes koneksi.</p>
+                  <p class="flow-step__sub">Isi detail kamera, privasi, dan alamat RTSP, lalu tes koneksi. Kamera yang gagal tes tidak bisa dibayar.</p>
 
                   <!-- Kamera 1 -->
                   <div class="flow-box">
@@ -289,6 +289,14 @@
                         <label for="fCam1Loc">Lokasi</label>
                         <input class="ud-input" id="fCam1Loc" value="Halaman depan" placeholder="Contoh: Halaman depan">
                       </div>
+                    </div>
+                    <div class="ud-field">
+                      <label for="fCam1Priv">Privasi</label>
+                      <select class="ud-input" id="fCam1Priv">
+                        <option value="privat" selected>Privat · hanya saya dan Penerima</option>
+                        <option value="terbatas">Terbatas · Penerima dan admin Satpamku</option>
+                        <option value="publik">Publik · tampil di peta CCTV publik (tanpa AI)</option>
+                      </select>
                     </div>
                     <div class="ud-field">
                       <label for="fCam1Url">Alamat RTSP</label>
@@ -334,6 +342,14 @@
                         <label for="fCam2Loc">Lokasi</label>
                         <input class="ud-input" id="fCam2Loc" value="Samping toko" placeholder="Contoh: Samping toko">
                       </div>
+                    </div>
+                    <div class="ud-field">
+                      <label for="fCam2Priv">Privasi</label>
+                      <select class="ud-input" id="fCam2Priv">
+                        <option value="privat" selected>Privat · hanya saya dan Penerima</option>
+                        <option value="terbatas">Terbatas · Penerima dan admin Satpamku</option>
+                        <option value="publik">Publik · tampil di peta CCTV publik (tanpa AI)</option>
+                      </select>
                     </div>
                     <div class="ud-field">
                       <label for="fCam2Url">Alamat RTSP</label>
@@ -384,6 +400,14 @@
                       </div>
                     </div>
                     <div class="ud-field">
+                      <label for="fCam3Priv">Privasi</label>
+                      <select class="ud-input" id="fCam3Priv">
+                        <option value="privat" selected>Privat · hanya saya dan Penerima</option>
+                        <option value="terbatas">Terbatas · Penerima dan admin Satpamku</option>
+                        <option value="publik">Publik · tampil di peta CCTV publik (tanpa AI)</option>
+                      </select>
+                    </div>
+                    <div class="ud-field">
                       <label for="fCam3Url">Alamat RTSP</label>
                       <input class="ud-input mono rtsp-url-input" id="fCam3Url" placeholder="rtsp://ip:554/stream2">
                     </div>
@@ -426,7 +450,7 @@
                 <!-- ========== LANGKAH 2: PILIH MODEL PER KAMERA ========== -->
                 <div class="flow-step" id="tambah-model">
                   <h3 class="flow-step__title">Pilih model per kamera</h3>
-                  <p class="flow-step__sub">Pilih satu atau lebih model AI untuk tiap kamera.</p>
+                  <p class="flow-step__sub">Pilih minimal satu Model AI untuk tiap kamera. Harga per kamera per bulan.</p>
 
                   <!-- Model untuk Kamera 1 -->
                   <div class="flow-box">
@@ -442,7 +466,7 @@
                       <input type="checkbox" checked>
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
-                      <span class="model-opt__txt"><b>Zona terlarang</b><span>Alarm saat orang masuk area yang ditandai</span></span>
+                      <span class="model-opt__txt"><b>Zona Terlarang</b><span>Alarm saat orang masuk area yang ditandai</span></span>
                       <span class="model-opt__price"><b>Rp 35.000</b><small>/bulan</small></span>
                     </label>
 
@@ -450,23 +474,23 @@
                       <input type="checkbox">
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg></span>
-                      <span class="model-opt__txt"><b>Perilaku mencurigakan</b><span>Mondar-mandir, berlari mendadak, kerumunan</span></span>
+                      <span class="model-opt__txt"><b>Perilaku</b><span>Berlari, berkeliaran, kerumunan (saklar diatur nanti)</span></span>
                       <span class="model-opt__price"><b>Rp 40.000</b><small>/bulan</small></span>
                     </label>
 
-                    <label class="model-opt">
-                      <input type="checkbox">
+                    <label class="model-opt is-soon" title="Model Kebakaran belum tersedia">
+                      <input type="checkbox" disabled>
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
                       <span class="model-opt__txt"><b>Kebakaran <span class="model-pill__gpu">GPU</span></b><span>Deteksi api dan asap</span></span>
-                      <span class="model-opt__price"><b>Rp 45.000</b><small>/bulan</small></span>
+                      <span class="model-opt__price"><b>Segera hadir</b><small>belum bisa dipilih</small></span>
                     </label>
 
                     <label class="model-opt">
                       <input type="checkbox" checked>
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/></svg></span>
-                      <span class="model-opt__txt"><b>VadCLIP <span class="model-pill__gpu">GPU</span></b><span>Kekerasan, perkelahian, pencurian, vandalisme</span></span>
+                      <span class="model-opt__txt"><b>VadCLIP <span class="model-pill__gpu">GPU</span></b><span>Perkelahian, penyerangan, pencurian, vandalisme</span></span>
                       <span class="model-opt__price"><b>Rp 85.000</b><small>/bulan</small></span>
                     </label>
 
@@ -474,7 +498,7 @@
                       <input type="checkbox">
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M10.3 15H7a4 4 0 0 0-4 4v2"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.9-1.9"/></svg></span>
-                      <span class="model-opt__txt"><b>Tebak pelaku <span class="model-pill__gpu">GPU</span></b><span>Cocokkan orang yang sama antar kamera</span></span>
+                      <span class="model-opt__txt"><b>Tebak Pelaku <span class="model-pill__gpu">GPU</span></b><span>Cocokkan orang yang sama antar kamera</span></span>
                       <span class="model-opt__price"><b>Rp 55.000</b><small>/bulan</small></span>
                     </label>
 
@@ -498,7 +522,7 @@
                       <input type="checkbox">
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg></span>
-                      <span class="model-opt__txt"><b>Zona terlarang</b><span>Alarm saat orang masuk area yang ditandai</span></span>
+                      <span class="model-opt__txt"><b>Zona Terlarang</b><span>Alarm saat orang masuk area yang ditandai</span></span>
                       <span class="model-opt__price"><b>Rp 35.000</b><small>/bulan</small></span>
                     </label>
 
@@ -506,23 +530,23 @@
                       <input type="checkbox" checked>
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/></svg></span>
-                      <span class="model-opt__txt"><b>Perilaku mencurigakan</b><span>Mondar-mandir, berlari mendadak, kerumunan</span></span>
+                      <span class="model-opt__txt"><b>Perilaku</b><span>Berlari, berkeliaran, kerumunan (saklar diatur nanti)</span></span>
                       <span class="model-opt__price"><b>Rp 40.000</b><small>/bulan</small></span>
                     </label>
 
-                    <label class="model-opt">
-                      <input type="checkbox">
+                    <label class="model-opt is-soon" title="Model Kebakaran belum tersedia">
+                      <input type="checkbox" disabled>
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
                       <span class="model-opt__txt"><b>Kebakaran <span class="model-pill__gpu">GPU</span></b><span>Deteksi api dan asap</span></span>
-                      <span class="model-opt__price"><b>Rp 45.000</b><small>/bulan</small></span>
+                      <span class="model-opt__price"><b>Segera hadir</b><small>belum bisa dipilih</small></span>
                     </label>
 
                     <label class="model-opt">
                       <input type="checkbox">
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1"/><path d="M18.5 4.5 18 5"/><path d="M2 12h1"/><path d="M12 2v1"/><path d="m4.929 4.929.707.707"/></svg></span>
-                      <span class="model-opt__txt"><b>VadCLIP <span class="model-pill__gpu">GPU</span></b><span>Kekerasan, perkelahian, pencurian, vandalisme</span></span>
+                      <span class="model-opt__txt"><b>VadCLIP <span class="model-pill__gpu">GPU</span></b><span>Perkelahian, penyerangan, pencurian, vandalisme</span></span>
                       <span class="model-opt__price"><b>Rp 85.000</b><small>/bulan</small></span>
                     </label>
 
@@ -530,7 +554,7 @@
                       <input type="checkbox">
                       <span class="model-opt__cbx"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
                       <span class="model-opt__ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="7" r="4"/><path d="M10.3 15H7a4 4 0 0 0-4 4v2"/><circle cx="17" cy="17" r="3"/><path d="m21 21-1.9-1.9"/></svg></span>
-                      <span class="model-opt__txt"><b>Tebak pelaku <span class="model-pill__gpu">GPU</span></b><span>Cocokkan orang yang sama antar kamera</span></span>
+                      <span class="model-opt__txt"><b>Tebak Pelaku <span class="model-pill__gpu">GPU</span></b><span>Cocokkan orang yang sama antar kamera</span></span>
                       <span class="model-opt__price"><b>Rp 55.000</b><small>/bulan</small></span>
                     </label>
 
@@ -567,19 +591,19 @@
                   <div class="flow-box">
                     <table class="inv-tbl">
                       <tr class="inv-cam"><td>Parkir Depan</td><td>Rp 120.000</td></tr>
-                      <tr class="ln"><td>Zona terlarang</td><td>Rp 35.000</td></tr>
+                      <tr class="ln"><td>Zona Terlarang</td><td>Rp 35.000</td></tr>
                       <tr class="ln"><td>VadCLIP</td><td>Rp 85.000</td></tr>
                       <tr class="inv-cam"><td>Teras Samping</td><td>Rp 40.000</td></tr>
-                      <tr class="ln"><td>Perilaku mencurigakan</td><td>Rp 40.000</td></tr>
+                      <tr class="ln"><td>Perilaku</td><td>Rp 40.000</td></tr>
                       <tr class="tot"><td>Tarif bulanan kamera baru</td><td>Rp 160.000/bulan</td></tr>
                     </table>
 
                     <!-- Tengah periode -->
                     <div class="only-mid" style="border-top:1px solid var(--line);margin-top:12px;padding-top:6px">
-                      <div class="swl"><span>Kamera aktif saat ini</span><b>3 kamera · Rp 365.000/bulan</b></div>
+                      <div class="swl"><span>Kamera aktif saat ini</span><b>3 kamera · Rp 375.000/bulan</b></div>
                       <div class="swl"><span>Sisa periode (15 sampai 31 Des 2026)</span><b>17 dari 31 hari</b></div>
                       <div class="swl"><span>Bayar sekarang (prorata)</span><b style="color:var(--primary);font-size:15px">Rp 87.742</b></div>
-                      <div class="swl"><span>Tagihan mulai 1 Januari 2027 (5 kamera)</span><b>Rp 525.000/bulan</b></div>
+                      <div class="swl"><span>Tagihan mulai 1 Januari 2027 (5 kamera)</span><b>Rp 535.000/bulan</b></div>
                     </div>
 
                     <!-- Pelanggan baru -->
@@ -595,8 +619,8 @@
                       <div class="swl"><span>Prorata 29 sampai 31 Des 2026 (3 dari 31 hari)</span><b>Rp 15.484</b></div>
                       <div class="swl"><span>Periode Januari 2027 (2 kamera baru)</span><b>Rp 160.000</b></div>
                       <div class="swl"><span>Bayar sekarang</span><b style="color:var(--primary);font-size:15px">Rp 175.484</b></div>
-                      <div class="swl"><span>Tagihan 1 Januari 2027 (3 kamera lama)</span><b>Rp 365.000</b></div>
-                      <div class="swl"><span>Tagihan mulai 1 Februari 2027 (5 kamera)</span><b>Rp 525.000/bulan</b></div>
+                      <div class="swl"><span>Tagihan 1 Januari 2027 (3 kamera lama)</span><b>Rp 375.000</b></div>
+                      <div class="swl"><span>Tagihan mulai 1 Februari 2027 (5 kamera)</span><b>Rp 535.000/bulan</b></div>
                     </div>
                   </div>
 
@@ -683,7 +707,7 @@
                       <div>
                         <b>Parkir Depan</b>
                         <div class="chip-row">
-                          <span class="chip-tag">Zona terlarang</span>
+                          <span class="chip-tag">Zona Terlarang</span>
                           <span class="chip-tag">VadCLIP</span>
                         </div>
                       </div>
@@ -693,7 +717,7 @@
                       <div>
                         <b>Teras Samping</b>
                         <div class="chip-row">
-                          <span class="chip-tag">Perilaku mencurigakan</span>
+                          <span class="chip-tag">Perilaku</span>
                         </div>
                       </div>
                       <span class="b ok">Aktif</span>
@@ -707,7 +731,7 @@
                   <div class="flow-box only-mid">
                     <div class="swl"><span>Tagihan berikutnya</span><b>1 Januari 2027</b></div>
                     <div class="swl"><span>Jumlah kamera</span><b>5 kamera</b></div>
-                    <div class="swl"><span>Tagihan bulanan</span><b>Rp 525.000</b></div>
+                    <div class="swl"><span>Tagihan bulanan</span><b>Rp 535.000</b></div>
                   </div>
                   <div class="flow-box only-new">
                     <div class="swl"><span>Tagihan berikutnya</span><b>15 Januari 2027</b></div>
@@ -715,12 +739,12 @@
                     <div class="swl"><span>Tagihan bulanan</span><b>Rp 160.000</b></div>
                   </div>
                   <div class="flow-box only-late">
-                    <div class="swl"><span>Tagihan 1 Januari 2027 (3 kamera lama)</span><b>Rp 365.000</b></div>
-                    <div class="swl"><span>Tagihan mulai 1 Februari 2027 (5 kamera)</span><b>Rp 525.000</b></div>
+                    <div class="swl"><span>Tagihan 1 Januari 2027 (3 kamera lama)</span><b>Rp 375.000</b></div>
+                    <div class="swl"><span>Tagihan mulai 1 Februari 2027 (5 kamera)</span><b>Rp 535.000</b></div>
                   </div>
 
                   <div class="flow-foot">
-                    <a class="btn-ghost" href="user-cctv.html#detail-c101">Atur zona di Daftar CCTV</a>
+                    <a class="btn-ghost" href="user-cctv.html">Atur zona di Daftar CCTV</a>
                     <a class="ud-btn ud-btn--primary ud-btn--sm" href="#">
                       <span class="ud-btn__label">Kembali ke Tagihan</span>
                     </a>
@@ -740,12 +764,12 @@
     <div class="ud-modal mid" role="dialog" aria-modal="true" aria-labelledby="bTitle">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
       <h2 id="bTitle">Rincian dan bayar · INV-2026-1201</h2>
-      <p class="ud-modal__desc">Periode 1 sampai 31 Desember 2026 · Jatuh tempo 10 Desember 2026</p>
+      <p class="ud-modal__desc">Periode 1 sampai 31 Desember 2026 · Terbit 1 Desember · Jatuh tempo 10 Desember 2026 · <span class="b warn">Belum dibayar</span></p>
       <div class="mt">
         <div class="swl"><span>Kasir (Perilaku, VadCLIP)</span><b>Rp 125.000</b></div>
-        <div class="swl"><span>Pintu Depan (Zona terlarang, Perilaku)</span><b>Rp 75.000</b></div>
-        <div class="swl"><span>Gudang Stok (Zona terlarang, Kebakaran, VadCLIP)</span><b>Rp 165.000</b></div>
-        <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total tagihan</b><b style="font-size:18px;color:var(--primary)">Rp 365.000</b></div>
+        <div class="swl"><span>Pintu Depan (Zona Terlarang, Perilaku)</span><b>Rp 75.000</b></div>
+        <div class="swl"><span>Gudang Stok (Zona Terlarang, VadCLIP, Tebak Pelaku)</span><b>Rp 175.000</b></div>
+        <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total tagihan</b><b style="font-size:18px;color:var(--primary)">Rp 375.000</b></div>
       </div>
       <div class="ud-field mt">
         <label for="payMethod">Metode pembayaran</label>
@@ -757,7 +781,7 @@
       </div>
       <div class="mfoot">
         <a class="btn-ghost" href="#">Batal</a>
-        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Bayar Rp 365.000</span></a>
+        <a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Bayar Rp 375.000</span></a>
       </div>
     </div>
   </div>
@@ -766,14 +790,14 @@
     <a class="modal-bg-close" href="#" aria-label="Tutup"></a>
     <div class="ud-modal mid" role="dialog" aria-modal="true" aria-labelledby="ipTitle">
       <a class="ud-modal__close" href="#" aria-label="Tutup">✕</a>
-      <h2 id="ipTitle">Rincian prorata · INV-2026-1115</h2>
-      <p class="ud-modal__desc">Penambahan kamera Gudang Stok pada 15 November 2026 (sisa 16 dari 30 hari).</p>
+      <h2 id="ipTitle">Rincian prorata · INV-2026-1116</h2>
+      <p class="ud-modal__desc">Penambahan kamera Gudang Stok pada 16 November 2026 (sisa 15 dari 30 hari, termasuk hari aktivasi).</p>
       <div class="mt">
-        <div class="swl"><div><b>Zona terlarang</b><div class="mini">Rp 35.000 × 16 ÷ 30 hari</div></div><b>Rp 18.667</b></div>
-        <div class="swl"><div><b>Kebakaran (GPU)</b><div class="mini">Rp 45.000 × 16 ÷ 30 hari</div></div><b>Rp 24.000</b></div>
-        <div class="swl"><div><b>VadCLIP (GPU)</b><div class="mini">Rp 85.000 × 16 ÷ 30 hari</div></div><b>Rp 45.333</b></div>
-        <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total prorata</b><b style="color:var(--primary)">Rp 88.000</b></div>
-        <div class="swl"><span>Status pembayaran</span><span class="b ok">Lunas (15 November 2026)</span></div>
+        <div class="swl"><div><b>Zona Terlarang</b><div class="mini">Rp 35.000 × 15 ÷ 30 hari</div></div><b>Rp 17.500</b></div>
+        <div class="swl"><div><b>VadCLIP (GPU)</b><div class="mini">Rp 85.000 × 15 ÷ 30 hari</div></div><b>Rp 42.500</b></div>
+        <div class="swl"><div><b>Tebak Pelaku (GPU)</b><div class="mini">Rp 55.000 × 15 ÷ 30 hari</div></div><b>Rp 27.500</b></div>
+        <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total prorata</b><b style="color:var(--primary)">Rp 87.500</b></div>
+        <div class="swl"><span>Status pembayaran</span><span class="b ok">Lunas (16 November 2026)</span></div>
       </div>
       <div class="mfoot"><a class="ud-btn ud-btn--primary ud-btn--sm" href="#"><span class="ud-btn__label">Tutup</span></a></div>
     </div>
@@ -787,7 +811,7 @@
       <p class="ud-modal__desc">Tagihan bulanan periode 1 sampai 30 November 2026 (2 kamera aktif sebelum penambahan Gudang Stok).</p>
       <div class="mt">
         <div class="swl"><span>Kasir (Perilaku, VadCLIP)</span><b>Rp 125.000</b></div>
-        <div class="swl"><span>Pintu Depan (Zona terlarang, Perilaku)</span><b>Rp 75.000</b></div>
+        <div class="swl"><span>Pintu Depan (Zona Terlarang, Perilaku)</span><b>Rp 75.000</b></div>
         <div class="swl" style="border-top:2px solid var(--line);margin-top:6px;padding-top:10px"><b>Total tagihan</b><b style="color:var(--primary)">Rp 200.000</b></div>
         <div class="swl"><span>Status pembayaran</span><span class="b ok">Lunas (02 November 2026)</span></div>
       </div>

@@ -3283,3 +3283,15 @@ details.ud-det summary::-webkit-details-marker {
     justify-content: flex-end;
   }
 }
+
+/* ===== Revisi 2026-12-08: model "segera hadir" & Permintaan Bantuan ===== */
+.model-pill.is-soon { opacity: .55; cursor: not-allowed; }
+.model-pill.is-soon .model-pill__body { pointer-events: none; }
+.callout-req {
+  margin-top: 10px; padding: 8px 12px; border-radius: 8px;
+  background: var(--warn-bg, #fff7e6); font-size: 12.5px; line-height: 1.45;
+  display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center;
+}
+.callout-req .link { margin-left: auto; }
+.model-opt.is-soon { opacity: .55; cursor: not-allowed; }
+.model-opt.is-soon .model-opt__price small { white-space: nowrap; }

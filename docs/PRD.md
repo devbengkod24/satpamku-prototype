@@ -91,6 +91,7 @@ Harga per kamera per bulan (contoh):
 
 - Satu akun punya satu **Tanggal Tagihan**, yaitu tanggal aktivasi pertama.
   - Kalau tanggal itu tidak ada di suatu bulan (mis. 31), Tagihan jatuh di hari terakhir bulan itu.
+- **Tagihan Bulanan** terbit di Tanggal Tagihan dan jatuh tempo 9 hari kemudian (contoh: terbit 1 Des, jatuh tempo 10 Des). Tagihan dari checkout tambah kamera dibayar saat itu juga.
 - **Pemilik baru:** Tagihan pertama dibayar penuh 1 bulan.
 - **Tambah kamera atau model di tengah periode:** ditagih Prorata saat itu juga.
   - `Prorata = harga bulanan × sisa hari (termasuk hari ini) ÷ jumlah hari periode`

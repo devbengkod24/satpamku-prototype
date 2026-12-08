@@ -2353,12 +2353,12 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
 <section class="page" id="p-ringkasan">
   <div class="phead"><div>
     <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Ringkasan</h2></div></div>
-    <p>Alarm terkirim, report dari pengguna, dan beban server dalam 24 jam terakhir.</p></div>
+    <p>Alarm terkirim, laporan dari pemilik, dan beban server dalam 24 jam terakhir.</p></div>
   </div>
   <div class="stats">
     <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="cctv" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value" id="stCams"></p><p class="ud-stat__label">Kamera terdaftar</p></div></div>
     <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="siren" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value">148</p><p class="ud-stat__label">Alarm terkirim ke pengguna (24 jam)</p></div></div>
-    <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="message-square-warning" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value" id="stRep"></p><p class="ud-stat__label">Report pengguna masuk (24 jam)</p></div></div>
+    <div class="ud-stat"><div class="ud-stat__icon"><i data-lucide="message-square-warning" class="ud-icon"></i></div><div class="ud-stat__body"><p class="ud-stat__value" id="stRep"></p><p class="ud-stat__label">Laporan pengguna masuk (24 jam)</p></div></div>
   </div>
   <div class="grid g2">
     <div class="card">
@@ -2367,7 +2367,7 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
       <div id="avgSrv"></div>
     </div>
     <div class="card">
-      <div class="chead"><div><h3><i data-lucide="bell-ring"></i>Perlu Perhatian</h3><div class="sub">Report dari pengguna: alert yang ternyata salah setelah dicek. Hanya laporan, tanpa tindak lanjut.</div></div>
+      <div class="chead"><div><h3><i data-lucide="bell-ring"></i>Perlu Perhatian</h3><div class="sub">Laporan dari pemilik: alert yang ternyata salah setelah dicek. Hanya laporan, tanpa tindak lanjut.</div></div>
         <button class="btn-ghost" onclick="openReports()"><i data-lucide="list"></i>Lihat semua</button></div>
       <div id="repList"></div>
     </div>
@@ -2411,28 +2411,24 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
 <section class="page" id="p-langganan">
   <div class="phead"><div>
     <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Manajemen Langganan</h2></div></div>
-    <p>Tidak ada paket. Pengguna membayar per model per kamera per bulan, dan semua model punya harga yang sama.</p></div>
+    <p>Tidak ada paket. Pemilik membayar per Model AI per kamera per bulan; tiap model punya harga sendiri.</p></div>
   </div>
-  <div class="grid g2">
-    <div class="card">
-      <h3 style="margin-bottom:12px"><i data-lucide="tag"></i>Harga per Model per Kamera</h3>
-      <div class="ud-field"><label for="priceIn">Harga / model / kamera / bulan (Rp)</label><input class="ud-input" type="number" id="priceIn" min="0" step="1000"></div>
-      <div class="ud-field"><label for="priceFrom">Berlaku mulai</label><input class="ud-input" type="date" id="priceFrom" value="2027-01-01"></div>
-      <div class="mini">Harga baru berlaku untuk tagihan berikutnya. Tagihan yang sudah terbit tidak berubah.</div>
-      <div class="mfoot"><button class="btn-ghost" onclick="resetPrice()">Batal</button><button class="ud-btn ud-btn--primary ud-btn--sm" onclick="savePrice()"><span class="ud-btn__label">Simpan Harga</span></button></div>
-    </div>
-    <div class="card">
-      <h3 style="margin-bottom:12px"><i data-lucide="calculator"></i>Contoh Tagihan Pengguna</h3>
-      <div class="grid g2">
-        <div class="ud-field"><label for="simModels">Jumlah model dipakai</label><input class="ud-input" type="number" id="simModels" min="1" max="5" value="2"></div>
-        <div class="ud-field"><label for="simCams">Jumlah kamera</label><input class="ud-input" type="number" id="simCams" min="1" max="200" value="3"></div>
-      </div>
-      <div class="sum" id="simSum"></div>
+  <div class="card">
+    <div class="chead"><div><h3><i data-lucide="tag"></i>Harga per Model AI</h3><div class="sub">Harga baru berlaku mulai tagihan berikutnya. Tagihan yang sudah terbit tidak berubah.</div></div></div>
+    <div class="twrap"><table class="tbl" id="modelPriceTbl"></table></div>
+    <div class="row mt" style="align-items:flex-end">
+      <div class="ud-field" style="margin:0;min-width:200px"><label for="priceFrom">Berlaku mulai</label><input class="ud-input" type="date" id="priceFrom" value="2027-01-01"></div>
+      <div class="ud-field" style="margin:0;flex:1;min-width:220px"><label for="priceWhy">Alasan perubahan</label><input class="ud-input" id="priceWhy" placeholder="Contoh: penyesuaian biaya GPU"></div>
+      <div class="row"><button class="btn-ghost" onclick="resetPrice()">Batal</button><button class="ud-btn ud-btn--primary ud-btn--sm" onclick="savePrice()"><span class="ud-btn__label">Simpan Harga</span></button></div>
     </div>
   </div>
   <div class="card mt">
-    <h3 style="margin-bottom:10px"><i data-lucide="boxes"></i>Model yang Bisa Dipilih Pengguna</h3>
-    <div class="twrap"><table class="tbl" id="modelPriceTbl"></table></div>
+    <h3 style="margin-bottom:12px"><i data-lucide="calculator"></i>Contoh Tagihan Pemilik</h3>
+    <div class="grid g2">
+      <div><div class="mini" style="margin-bottom:6px">Model AI per kamera</div><div class="row" id="simModels"></div>
+        <div class="ud-field mt"><label for="simCams">Jumlah kamera</label><input class="ud-input" type="number" id="simCams" min="1" max="200" value="3"></div></div>
+      <div class="sum" id="simSum"></div>
+    </div>
   </div>
   <div class="card mt">
     <h3 style="margin-bottom:10px"><i data-lucide="history"></i>Riwayat Perubahan Harga</h3>
@@ -2444,7 +2440,7 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
 <section class="page" id="p-audit">
   <div class="phead"><div>
     <div class="ud-section-title ud-section-title--compact"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>Audit Log</h2></div></div>
-    <p>Semua aksi admin: live view, ubah zona atas request, harga langganan, akun, dan server. Akses live view wajib tercatat (kebutuhan UU PDP).</p></div>
+    <p>Semua aksi admin: live view, atur zona atas Permintaan Bantuan, harga langganan, akun, dan server. Akses live view wajib tercatat (kebutuhan UU PDP).</p></div>
   </div>
   <div class="card"><div class="twrap"><table class="tbl" id="auditTbl"></table></div></div>
 </section>
@@ -2456,7 +2452,7 @@ select.ud-input,input.ud-input,textarea.ud-input{font:inherit;font-size:14px}
 <!-- ================= MODALS ================= -->
 <div class="ud-backdrop" id="mRep" onclick="bgClose(event)"><div class="ud-modal wide" role="dialog" aria-modal="true">
   <button class="ud-modal__close" onclick="closeM()" aria-label="Tutup"><i data-lucide="x" class="ud-icon"></i></button>
-  <h2>Semua Report Pengguna</h2>
+  <h2>Semua Laporan Pengguna</h2>
   <p class="ud-modal__desc">Alert yang menurut pengguna salah setelah dicek. Hanya laporan, admin tidak menindaklanjuti.</p>
   <div class="twrap mt"><table class="tbl" id="repTbl"></table></div>
 </div></div>
@@ -2510,30 +2506,37 @@ const USERS=[
  {id:'U05',akun:'Klinik Sehat Utama',pemilik:'dr. Yoga Pratama',email:'yoga@contoh.id',st:'Aktif'},
  {id:'U06',akun:'Gudang Berkah',pemilik:'Andi Kurniawan',email:'andi@contoh.id',st:'Aktif'},
 ];
-// det: vad,zona,run,loit,crowd · priv: publik | terbatas | privat · req: request terbuka dari pengguna (live, zona)
+// det: zona,perilaku,vad,reid,kebakaran (urutan DET) · priv: publik | terbatas | privat · req: request terbuka dari pengguna (live, zona)
 function C(id,u,nama,lok,st,fps,rc,last,srv,det,jadwal,priv,req){return {id,u,nama,lok,st,fps,rc,last,srv,det:det.split('').map(Number),jadwal,priv,req:req?req.split(','):[]}}
 const CAMS=[
- C('C-101','U01','Kasir','Lantai 1','online',15,0,'baru saja','gpu-node-01','10110','24 jam','terbatas',''),
- C('C-102','U01','Pintu Depan','Teras','online',15,2,'baru saja','gpu-node-01','11100','24 jam','terbatas',''),
- C('C-103','U01','Gudang Stok','Belakang','online',12,1,'baru saja','gpu-node-01','11010','18:00–07:00','terbatas','zona'),
- C('C-201','U02','Gerbang Utama','Pos 1','online',20,0,'baru saja','gpu-node-02','11111','24 jam','publik',''),
- C('C-202','U02','Dok Bongkar 1','Gudang A','online',20,4,'baru saja','gpu-node-02','10111','24 jam','terbatas',''),
- C('C-203','U02','Dok Bongkar 2','Gudang A','online',18,1,'baru saja','gpu-node-02','10111','24 jam','terbatas',''),
- C('C-204','U02','Pagar Timur','Perimeter','online',15,0,'baru saja','gpu-node-02','01010','18:00–06:00','publik','zona'),
- C('C-205','U02','Parkir Truk','Halaman','online',15,3,'baru saja','gpu-node-03','10011','24 jam','terbatas',''),
- C('C-301','U03','Halaman Depan','Rumah','online',10,0,'baru saja','cpu-node-01','01110','24 jam','privat','live'),
- C('C-302','U03','Garasi','Rumah','online',10,1,'baru saja','cpu-node-01','01010','22:00–05:00','privat',''),
- C('C-401','U04','Gerbang','Kos','offline',0,9,'14 menit lalu','cpu-node-01','01100','24 jam','terbatas',''),
- C('C-402','U04','Lorong Kamar','Lantai 2','online',8,2,'baru saja','cpu-node-01','00110','24 jam','privat',''),
- C('C-501','U05','Lobi','Lantai 1','online',15,0,'baru saja','gpu-node-03','10101','24 jam','publik',''),
- C('C-502','U05','Apotek','Lantai 1','online',15,0,'baru saja','gpu-node-03','10010','07:00–22:00','privat','live,zona'),
- C('C-503','U05','Parkir','Basement','offline',0,6,'22 menit lalu','gpu-node-03','11110','24 jam','terbatas',''),
+ C('C-101','U01','Kasir','Lantai 1','online',15,0,'baru saja','gpu-node-01','01100','24 jam','terbatas',''),
+ C('C-102','U01','Pintu Depan','Teras','online',15,2,'baru saja','gpu-node-01','11000','24 jam','terbatas',''),
+ C('C-103','U01','Gudang Stok','Belakang','offline',0,7,'9 menit lalu','gpu-node-01','10110','18:00–07:00','terbatas','zona'),
+ C('C-201','U02','Gerbang Utama','Pos 1','online',20,0,'baru saja','gpu-node-02','11110','24 jam','publik',''),
+ C('C-202','U02','Dok Bongkar 1','Gudang A','online',20,4,'baru saja','gpu-node-02','01100','24 jam','terbatas',''),
+ C('C-203','U02','Dok Bongkar 2','Gudang A','online',18,1,'baru saja','gpu-node-02','01100','24 jam','terbatas',''),
+ C('C-204','U02','Pagar Timur','Perimeter','online',15,0,'baru saja','gpu-node-02','11000','18:00–06:00','publik','zona'),
+ C('C-205','U02','Parkir Truk','Halaman','online',15,3,'baru saja','gpu-node-03','01110','24 jam','terbatas',''),
+ C('C-301','U03','Halaman Depan','Rumah','online',10,0,'baru saja','cpu-node-01','11000','24 jam','privat','live'),
+ C('C-302','U03','Garasi','Rumah','online',10,1,'baru saja','cpu-node-01','11000','22:00–05:00','privat',''),
+ C('C-401','U04','Gerbang','Kos','offline',0,9,'14 menit lalu','cpu-node-01','11000','24 jam','terbatas',''),
+ C('C-402','U04','Lorong Kamar','Lantai 2','online',8,2,'baru saja','cpu-node-01','01000','24 jam','privat',''),
+ C('C-501','U05','Lobi','Lantai 1','online',15,0,'baru saja','gpu-node-03','01110','24 jam','publik',''),
+ C('C-502','U05','Apotek','Lantai 1','online',15,0,'baru saja','gpu-node-03','01100','07:00–22:00','privat','live,zona'),
+ C('C-503','U05','Parkir','Basement','offline',0,6,'22 menit lalu','gpu-node-03','11100','24 jam','terbatas',''),
  C('C-601','U06','Pintu Gudang','Utama','online',15,1,'baru saja','gpu-node-02','11110','24 jam','terbatas',''),
- C('C-602','U06','Dok 2','Samping','offline',0,12,'31 menit lalu','gpu-node-02','10110','24 jam','terbatas',''),
- C('C-603','U06','Rak Barang','Dalam','online',12,0,'baru saja','gpu-node-01','10010','24 jam','terbatas',''),
+ C('C-602','U06','Dok 2','Samping','offline',0,12,'31 menit lalu','gpu-node-02','01100','24 jam','terbatas',''),
+ C('C-603','U06','Rak Barang','Dalam','online',12,0,'baru saja','gpu-node-01','01100','24 jam','terbatas',''),
 ];
-const DET=[['VadCLIP (4 kategori)','vad','Perkelahian, penyerangan, pencurian, vandalisme','GPU'],['Zona Pagar','zona','Alarm saat orang masuk area terlarang','CPU'],['Running','run','Orang berlari cepat','CPU'],['Loitering','loit','Orang berlama-lama di satu area','CPU'],['Crowded','crowd','Kerumunan di atas batas jumlah orang','CPU']];
-const PRIV={publik:['ok','Publik','Semua anggota, tamu, dan admin bisa melihat'],terbatas:['info','Terbatas','Semi-privat: admin dan anggota akun bisa melihat, tamu tidak'],privat:['err','Privat','Hanya pemilik dan anggota. Admin perlu request pengguna']};
+// Katalog Model AI (harga contoh per kamera per bulan). Kebakaran belum tersedia ("segera hadir").
+const DET=[
+ {nama:'Zona Terlarang',kode:'zona',fungsi:'Alarm saat orang masuk poligon area terlarang',jalan:'CPU',harga:35000,ada:true},
+ {nama:'Perilaku',kode:'perilaku',fungsi:'Berlari, berkeliaran, dan kerumunan (saklar diatur pemilik)',jalan:'CPU',harga:40000,ada:true},
+ {nama:'VadCLIP',kode:'vad',fungsi:'Kejadian berbahaya: perkelahian, penyerangan, pencurian, vandalisme',jalan:'GPU',harga:85000,ada:true},
+ {nama:'Tebak Pelaku',kode:'reid',fungsi:'Re-ID: menautkan orang yang sama antar-kamera',jalan:'GPU',harga:55000,ada:true},
+ {nama:'Kebakaran',kode:'api',fungsi:'Deteksi api dan asap',jalan:'GPU',harga:45000,ada:false},
+];
+const PRIV={publik:['ok','Publik','Pemilik, Penerima, tamu, dan admin bisa melihat'],terbatas:['info','Terbatas','Pemilik, Penerima, dan admin bisa melihat; tamu tidak'],privat:['err','Privat','Hanya pemilik dan Penerima. Admin perlu Permintaan Bantuan']};
 
 const SERVERS=[
  {id:'gpu-node-01',hw:'RTX 4090 · 24 GB',util:72,avg:{h1:75,h24:68,d7:64},vram:15.2,vmax:24,temp:71,cams:18,cap:24,lat:180,st:'ok'},
@@ -2545,27 +2548,26 @@ const SERVERS=[
 // Report: alert yang menurut pengguna salah setelah dicek. Hanya laporan, tanpa tindak lanjut.
 const REPORTS=[
  {id:'R-118',t:'2026-12-05 14:30',cam:'C-101',det:'VadCLIP · Perkelahian',oleh:'Budi Santoso',ket:'Karyawan bercanda, bukan berkelahi'},
- {id:'R-117',t:'2026-12-05 13:55',cam:'C-202',det:'Loitering',oleh:'Rina Anggraini',ket:'Sopir menunggu bongkar muat'},
- {id:'R-116',t:'2026-12-05 11:20',cam:'C-501',det:'Running',oleh:'dr. Yoga Pratama',ket:'Perawat terburu-buru ke ruang tindakan'},
- {id:'R-115',t:'2026-12-05 08:12',cam:'C-302',det:'Zona Pagar',oleh:'Hadi Wibowo',ket:'Anak sendiri pulang lewat pagar samping'},
+ {id:'R-117',t:'2026-12-05 13:55',cam:'C-202',det:'Perilaku · Berkeliaran',oleh:'Rina Anggraini',ket:'Sopir menunggu bongkar muat'},
+ {id:'R-116',t:'2026-12-05 11:20',cam:'C-501',det:'Perilaku · Berlari',oleh:'dr. Yoga Pratama',ket:'Perawat terburu-buru ke ruang tindakan'},
+ {id:'R-115',t:'2026-12-05 08:12',cam:'C-302',det:'Zona Terlarang',oleh:'Hadi Wibowo',ket:'Anak sendiri pulang lewat pagar samping'},
  {id:'R-114',t:'2026-12-04 22:47',cam:'C-603',det:'VadCLIP · Pencurian',oleh:'Andi Kurniawan',ket:'Karyawan stok opname malam'},
- {id:'R-113',t:'2026-12-04 19:05',cam:'C-601',det:'Crowded',oleh:'Andi Kurniawan',ket:'Briefing shift malam'},
+ {id:'R-113',t:'2026-12-04 19:05',cam:'C-601',det:'Perilaku · Kerumunan',oleh:'Andi Kurniawan',ket:'Briefing shift malam'},
 ];
 
-let PRICE=25000;
 const PRICE_HIST=[
- ['2026-12-01 09:00','—','Rp 25.000','2026-12-01','Laila (admin)','Harga awal'],
+ ['2026-12-01 09:00','Semua model','—','Harga katalog','2026-12-01','Laila (admin)','Harga awal katalog'],
 ];
 
 const AUDIT=[
  ['2026-12-05 14:40','Dimas (admin)','Membuka live view','C-202 · PT Sinar Logistik','Kamera Terbatas'],
- ['2026-12-05 13:10','Laila (admin)','Mengubah zona pagar','C-204 · PT Sinar Logistik','Atas request pengguna (Rina Anggraini)'],
- ['2026-12-05 11:02','Dimas (admin)','Membuka live view','C-301 · Rumah Keluarga Hadi','Kamera Privat, atas request pengguna'],
+ ['2026-12-05 13:10','Laila (admin)','Mengatur Zona Terlarang','C-204 · PT Sinar Logistik','Atas Permintaan Bantuan (Rina Anggraini)'],
+ ['2026-12-05 11:02','Dimas (admin)','Membuka live view','C-301 · Rumah Keluarga Hadi','Kamera Privat, atas Permintaan Bantuan'],
  ['2026-12-05 09:30','Laila (admin)','Menambah device','gpu-node-03','RTX 3090 · kapasitas 20 kamera'],
  ['2026-12-04 17:22','Laila (admin)','Suspend akun','Kos Melati','Tagihan langganan belum dibayar'],
  ['2026-12-04 15:05','Dimas (admin)','Drain node','gpu-node-02','Pemeliharaan, kamera dipindah otomatis'],
  ['2026-12-04 10:00','Sistem','Memindahkan kamera','C-205 → gpu-node-03','gpu-node-02 > 90%'],
- ['2026-12-01 09:00','Laila (admin)','Mengubah harga langganan','Harga per model per kamera','— → Rp 25.000'],
+ ['2026-12-01 09:00','Laila (admin)','Mengubah harga model','Semua model','Harga awal katalog'],
 ];
 
 /* ======================= HELPER ======================= */
@@ -2583,19 +2585,20 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const stBadge=s=>({online:'<span class="b ok">Online</span>',offline:'<span class="b err">Offline</span>'}[s]);
 const privBadge=p=>`<span class="b ${PRIV[p][0]} plain" title="${PRIV[p][2]}"><i data-lucide="${p==='privat'?'lock':p==='publik'?'globe':'users'}" style="width:12px;height:12px"></i>${PRIV[p][1]}</span>`;
 const models=c=>DET.filter((_,i)=>c.det[i]);
+const camPrice=c=>models(c).reduce((a,d)=>a+d.harga,0);
 const nowStr=()=>'2026-12-05 14:'+String(45+AUDIT.length%10).padStart(2,'0');
 function logAudit(aksi,obj,ket){AUDIT.unshift([nowStr(),'Anda (admin)',aksi,obj,ket]);renderAudit()}
 
 // Aturan akses live view
 function liveAccess(c){
-  if(c.priv==='privat'&&!c.req.includes('live'))return {show:false,why:'Privat · admin perlu request live view dari pengguna'};
+  if(c.priv==='privat'&&!c.req.includes('live'))return {show:false,why:'Privat · perlu Permintaan Bantuan live view dari pemilik'};
   if(c.st!=='online')return {show:true,ok:false,why:'Kamera offline'};
-  if(c.priv==='privat')return {show:true,ok:true,req:true,why:'Request live view dari pengguna'};
+  if(c.priv==='privat')return {show:true,ok:true,req:true,why:'Permintaan Bantuan live view dari pemilik'};
   return {show:true,ok:true,why:c.priv==='publik'?'Kamera Publik':'Kamera Terbatas'};
 }
 function liveBtn(c,small){const a=liveAccess(c);
   if(!a.show)return `<span class="mini" title="${a.why}"><i data-lucide="lock" style="width:13px;height:13px;vertical-align:-2px"></i> ${small?'Privat':a.why}</span>`;
-  return `<button class="btn-ghost" ${a.ok?'':'disabled'} title="${a.why}" onclick="closeM();live('${c.id}')"><i data-lucide="play"></i>${small?'Live':'Live view'}${a.req?' <span class="b warn plain">request</span>':''}</button>`}
+  return `<button class="btn-ghost" ${a.ok?'':'disabled'} title="${a.why}" onclick="closeM();live('${c.id}')"><i data-lucide="play"></i>${small?'Live':'Live view'}${a.req?' <span class="b warn plain">diminta</span>':''}</button>`}
 
 /* ======================= NAVIGASI ======================= */
 let cur='ringkasan';
@@ -2617,17 +2620,17 @@ function repRow(r){const c=CAM(r.cam);return `<div class="att"><i data-lucide="m
 function renderRing(){$('#stCams').textContent=CAMS.length;$('#stRep').textContent=REPORTS.length;
   $('#repList').innerHTML=REPORTS.slice(0,4).map(repRow).join('');icons()}
 function openReports(){
-  $('#repTbl').innerHTML=`<thead><tr><th>ID</th><th>Waktu</th><th>Kamera</th><th>Alert</th><th>Isi report</th><th>Pelapor</th></tr></thead><tbody>`+
+  $('#repTbl').innerHTML=`<thead><tr><th>ID</th><th>Waktu</th><th>Kamera</th><th>Alert</th><th>Catatan pemilik</th><th>Pelapor</th></tr></thead><tbody>`+
    REPORTS.map(r=>{const c=CAM(r.cam);return `<tr><td class="mono">${r.id}</td><td class="mini">${r.t}</td><td><b>${c.nama}</b><div class="mini">${U(c.u).akun}</div></td><td>${r.det}</td><td>${r.ket}</td><td class="mini">${r.oleh}</td></tr>`}).join('')+'</tbody>';
   openM('mRep')}
 
 /* ======================= 2. CCTV TERDAFTAR ======================= */
 function renderCctvUsers(){const q=($('#cctvSearch').value||'').toLowerCase();
   const rows=USERS.filter(u=>CAMS.some(c=>c.u===u.id)&&(u.akun+u.pemilik).toLowerCase().includes(q));
-  $('#cctvTbl').innerHTML=`<thead><tr><th>Pengguna</th><th class="num">Kamera</th><th>Privasi<button class="info-i" aria-label="Penjelasan status privasi" onmouseenter="showTip(this,\'priv\')" onmouseleave="hideTip()" onfocus="showTip(this,\'priv\')" onblur="hideTip()" onclick="event.stopPropagation();showTip(this,\'priv\',true)"><i data-lucide="info"></i></button></th><th>Request terbuka</th><th>Status akun</th><th></th></tr></thead><tbody>`+
+  $('#cctvTbl').innerHTML=`<thead><tr><th>Pengguna</th><th class="num">Kamera</th><th>Privasi<button class="info-i" aria-label="Penjelasan status privasi" onmouseenter="showTip(this,\'priv\')" onmouseleave="hideTip()" onfocus="showTip(this,\'priv\')" onblur="hideTip()" onclick="event.stopPropagation();showTip(this,\'priv\',true)"><i data-lucide="info"></i></button></th><th>Permintaan Bantuan</th><th>Status akun</th><th></th></tr></thead><tbody>`+
   rows.map(u=>{const cs=CAMS.filter(c=>c.u===u.id),rq=cs.reduce((a,c)=>a+c.req.length,0);
    const pv=['publik','terbatas','privat'].map(p=>[p,cs.filter(c=>c.priv===p).length]).filter(x=>x[1]);
-   return `<tr class="click" onclick="showUserCams('${u.id}')"><td><b>${u.akun}</b><div class="mini">${u.pemilik}</div></td><td class="num"><b>${cs.length}</b></td><td><div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">${pv.map(([p,n])=>`<span class="b ${PRIV[p][0]} plain">${PRIV[p][1]} ${n}</span>`).join('')}</div></td><td>${rq?`<span class="b warn">${rq} request</span>`:'<span class="mini">—</span>'}</td><td>${u.st==='Aktif'?'<span class="b ok">Aktif</span>':'<span class="b warn">Suspend</span>'}</td><td class="num"><span class="link">Lihat kamera ›</span></td></tr>`}).join('')+'</tbody>';icons()}
+   return `<tr class="click" onclick="showUserCams('${u.id}')"><td><b>${u.akun}</b><div class="mini">${u.pemilik}</div></td><td class="num"><b>${cs.length}</b></td><td><div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">${pv.map(([p,n])=>`<span class="b ${PRIV[p][0]} plain">${PRIV[p][1]} ${n}</span>`).join('')}</div></td><td>${rq?`<span class="b warn">${rq} permintaan</span>`:'<span class="mini">—</span>'}</td><td>${u.st==='Aktif'?'<span class="b ok">Aktif</span>':'<span class="b warn">Suspend</span>'}</td><td class="num"><span class="link">Lihat kamera ›</span></td></tr>`}).join('')+'</tbody>';icons()}
 $('#cctvSearch').oninput=renderCctvUsers;
 function backUsers(){$('#cctvUsers').classList.remove('hide');$('#cctvDetail').classList.add('hide')}
 let detUser=null;
@@ -2638,25 +2641,25 @@ function showUserCams(uid){detUser=uid;const u=U(uid),cs=CAMS.filter(c=>c.u===ui
     <div class="ud-section-title ud-section-title--compact mt"><div class="ud-section-title__icon"><div class="ud-section-title__square"><div class="ud-section-title__dot"></div></div></div><div class="ud-section-title__label"><h2>${u.akun}</h2></div></div>
     <p>${u.pemilik} · ${cs.length} kamera</p></div></div>
    <div class="camgrid">${cs.map(camCard).join('')}</div>`;icons();window.scrollTo(0,0)}
-function zonaBtn(c){if(!c.det[1])return '';
+function zonaBtn(c){if(!c.det[0])return '';
   return c.req.includes('zona')
-   ?`<button class="btn-ghost" onclick="editZona('${c.id}')"><i data-lucide="pen-tool"></i>Ubah zona <span class="b warn plain">request</span></button>`
-   :`<button class="btn-ghost" disabled title="Zona hanya bisa diubah atas request pengguna"><i data-lucide="pen-tool"></i>Ubah zona</button>`}
+   ?`<button class="btn-ghost" onclick="editZona('${c.id}')"><i data-lucide="pen-tool"></i>Ubah zona <span class="b warn plain">diminta</span></button>`
+   :`<button class="btn-ghost" disabled title="Zona hanya bisa diatur atas Permintaan Bantuan pemilik"><i data-lucide="pen-tool"></i>Ubah zona</button>`}
 function camCard(c){const a=liveAccess(c),m=models(c);return `<div class="card cam" id="cc-${c.id}">
   <div class="thumb ${c.st==='online'&&a.show?'':'off'}"><span class="lbl ${c.st==='online'&&a.show?'live':''}">${!a.show?'Privat':c.st==='online'?'LIVE':'Tidak ada sinyal'}</span><i data-lucide="${!a.show?'lock':c.st==='online'?'video':'video-off'}" class="ph"></i><span class="ts">${c.id}</span></div>
   <div class="spread"><h4>${c.nama}</h4><span>${privBadge(c.priv)} ${stBadge(c.st)}</span></div><div class="mini">${c.lok} · Jadwal aktif ${c.jadwal}</div>
   <div class="kv" style="grid-template-columns:repeat(3,1fr)"><div>FPS<b>${c.fps}</b></div><div>Reconnect<b>${c.rc}</b></div><div>Frame akhir<b>${c.last}</b></div></div>
   <div class="mini" style="margin-bottom:6px">Model terpasang (${m.length})</div>
-  <div class="row">${m.map(d=>`<span class="ud-tag" title="${d[2]}">${d[0]}</span>`).join('')}</div>
-  ${c.req.length?`<div class="callout mt" style="padding:8px 12px;background:var(--warn-bg)"><i data-lucide="mail-question" style="color:var(--warn);width:16px;height:16px"></i><div class="mini" style="color:inherit">Request pengguna: ${c.req.map(r=>r==='live'?'<b>live view</b>':'<b>ubah zona pagar</b>').join(' dan ')}</div></div>`:''}
+  <div class="row">${m.map(d=>`<span class="ud-tag" title="${d.fungsi}">${d.nama}</span>`).join('')}</div><div class="mini mt-sm">Tagihan kamera: <b>${rp(camPrice(c))}</b> / bulan</div>
+  ${c.req.length?`<div class="callout mt" style="padding:8px 12px;background:var(--warn-bg)"><i data-lucide="mail-question" style="color:var(--warn);width:16px;height:16px"></i><div class="mini" style="color:inherit">Permintaan Bantuan: ${c.req.map(r=>r==='live'?'<b>live view</b>':'<b>atur Zona Terlarang</b>').join(' dan ')}</div></div>`:''}
   <div class="row mt">
    ${liveBtn(c)}
    ${zonaBtn(c)}</div></div>`}
-function editZona(id){const c=CAM(id);c.req=c.req.filter(r=>r!=='zona');logAudit('Mengubah zona pagar',`${id} · ${U(c.u).akun}`,`Atas request pengguna (${U(c.u).pemilik})`);toast(`Editor zona ${c.nama} dibuka · request ditandai selesai`);refreshCams()}
+function editZona(id){const c=CAM(id);c.req=c.req.filter(r=>r!=='zona');logAudit('Mengatur Zona Terlarang',`${id} · ${U(c.u).akun}`,`Atas Permintaan Bantuan (${U(c.u).pemilik})`);toast(`Editor zona ${c.nama} dibuka · permintaan ditandai selesai`);refreshCams()}
 function live(id){const c=CAM(id),a=liveAccess(c);if(!a.show||!a.ok)return;
   $('#mLiveTitle').textContent=`Live view · ${c.nama} (${U(c.u).akun})`;$('#mLiveTs').textContent='2026-12-05 14:45:12';
   $('#mLiveDesc').textContent=`${PRIV[c.priv][1]}: ${a.why}. Akses ini tercatat di Audit Log.`;openM('mLive');
-  logAudit('Membuka live view',`${c.id} · ${U(c.u).akun}`,c.priv==='privat'?'Kamera Privat, atas request pengguna':`Kamera ${PRIV[c.priv][1]}`);
+  logAudit('Membuka live view',`${c.id} · ${U(c.u).akun}`,c.priv==='privat'?'Kamera Privat, atas Permintaan Bantuan':`Kamera ${PRIV[c.priv][1]}`);
   if(c.priv==='privat'){c.req=c.req.filter(r=>r!=='live');refreshCams()}}
 function refreshCams(){renderCctvUsers();if(detUser&&!$('#cctvDetail').classList.contains('hide'))showUserCams(detUser)}
 
@@ -2691,37 +2694,47 @@ function confirmToggle(id){const u=U(id),sus=u.st==='Aktif';let why='—';
   u.st=sus?'Suspend':'Aktif';closeM();renderUsers();renderCctvUsers();logAudit(sus?'Suspend akun':'Mengaktifkan akun',u.akun,why);toast(`${u.akun}: ${u.st}`)}
 function userCams(id){const u=U(id),cs=CAMS.filter(c=>c.u===id);
   $('#mUserCamsBody').innerHTML=`<h2>Kamera · ${u.akun}</h2><p class="ud-modal__desc">${u.pemilik} · ${cs.length} kamera</p>
-  <div class="twrap mt"><table class="tbl"><thead><tr><th>ID</th><th>Kamera</th><th>Privasi</th><th>Status</th><th>Model terpasang</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td class="mono">${c.id}</td><td><b>${c.nama}</b><div class="mini">${c.lok}</div></td><td>${privBadge(c.priv)}</td><td>${stBadge(c.st)}</td><td class="mini">${models(c).map(d=>d[0].replace(' (4 kategori)','')).join(', ')}</td><td class="num">${liveBtn(c,true)}</td></tr>`).join('')}</tbody></table></div>
+  <div class="twrap mt"><table class="tbl"><thead><tr><th>ID</th><th>Kamera</th><th>Privasi</th><th>Status</th><th>Model terpasang</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td class="mono">${c.id}</td><td><b>${c.nama}</b><div class="mini">${c.lok}</div></td><td>${privBadge(c.priv)}</td><td>${stBadge(c.st)}</td><td class="mini">${models(c).map(d=>d.nama).join(', ')}</td><td class="num">${liveBtn(c,true)}</td></tr>`).join('')}</tbody></table></div>
   <div class="mfoot"><button class="btn-ghost" onclick="closeM();go('cctv');showUserCams('${id}')"><i data-lucide="settings-2"></i>Kelola di CCTV Terdaftar</button></div>`;openM('mUserCams')}
 
 /* ======================= 5. MANAJEMEN LANGGANAN ======================= */
-function renderPrice(){$('#priceIn').value=PRICE;
-  $('#modelPriceTbl').innerHTML=`<thead><tr><th>Model</th><th>Fungsi</th><th>Jalan di</th><th class="num">Dipakai</th><th class="num">Harga / kamera / bulan</th></tr></thead><tbody>`+
-   DET.map((d,i)=>`<tr><td><b>${d[0]}</b></td><td class="mini">${d[2]}</td><td>${d[3]}</td><td class="num">${CAMS.filter(c=>c.det[i]).length} kamera</td><td class="num"><b>${rp(PRICE)}</b></td></tr>`).join('')+'</tbody>';
-  $('#priceHistTbl').innerHTML=`<thead><tr><th>Waktu</th><th>Harga lama</th><th>Harga baru</th><th>Berlaku mulai</th><th>Oleh</th><th>Catatan</th></tr></thead><tbody>`+
-   PRICE_HIST.map(h=>`<tr><td class="mini">${h[0]}</td><td>${h[1]}</td><td><b>${h[2]}</b></td><td>${h[3]}</td><td>${h[4]}</td><td class="mini">${h[5]}</td></tr>`).join('')+'</tbody>';
+function renderPrice(){
+  $('#modelPriceTbl').innerHTML=`<thead><tr><th>Model AI</th><th>Fungsi</th><th>Jalan di</th><th class="num">Dipakai</th><th class="num">Harga / kamera / bulan (Rp)</th></tr></thead><tbody>`+
+   DET.map((d,i)=>`<tr><td><b>${d.nama}</b>${d.ada?'':' <span class="b warn plain">segera hadir</span>'}</td><td class="mini">${d.fungsi}</td><td>${d.jalan}</td><td class="num">${d.ada?CAMS.filter(c=>c.det[i]).length+' kamera':'—'}</td><td class="num"><input class="ud-input" type="number" min="0" step="1000" data-i="${i}" value="${d.next?d.next.harga:d.harga}" style="max-width:130px;text-align:right;margin-left:auto" oninput="renderSim()">${d.next?`<div class="mini">Berlaku ${rp(d.harga)} · jadi ${rp(d.next.harga)} mulai ${d.next.from}</div>`:''}</td></tr>`).join('')+'</tbody>';
+  $('#simModels').innerHTML=DET.filter(d=>d.ada).map(d=>`<label class="ud-tag" style="cursor:pointer"><input type="checkbox" value="${d.kode}" ${['zona','vad'].includes(d.kode)?'checked':''} onchange="renderSim()"> ${d.nama}</label>`).join('');
+  $('#priceHistTbl').innerHTML=`<thead><tr><th>Waktu</th><th>Model AI</th><th>Harga lama</th><th>Harga baru</th><th>Berlaku mulai</th><th>Oleh</th><th>Alasan</th></tr></thead><tbody>`+
+   PRICE_HIST.map(h=>`<tr><td class="mini">${h[0]}</td><td><b>${h[1]}</b></td><td>${h[2]}</td><td><b>${h[3]}</b></td><td>${h[4]}</td><td>${h[5]}</td><td class="mini">${h[6]}</td></tr>`).join('')+'</tbody>';
   renderSim()}
-function renderSim(){const m=Math.max(1,Math.min(5,+$('#simModels').value||1)),n=Math.max(1,Math.min(200,+$('#simCams').value||1)),pr=+$('#priceIn').value||0;
-  $('#simSum').innerHTML=`<div class="mini" style="color:rgba(255,255,255,.7)">Tagihan per bulan</div><div class="big">${rp(pr*m*n)}</div>
-   <div class="ln"><span>Harga per model per kamera</span><span>${rp(pr)}</span></div>
-   <div class="ln"><span>Jumlah model</span><span>× ${m}</span></div>
-   <div class="ln" style="border:0"><span>Jumlah kamera</span><span>× ${n}</span></div>`}
-function savePrice(){const v=+$('#priceIn').value;if(!v||v<0){toast('Isi harga yang valid');return}if(v===PRICE){toast('Harga tidak berubah');return}
-  const from=$('#priceFrom').value;PRICE_HIST.unshift([nowStr(),rp(PRICE),rp(v),from,'Anda (admin)','—']);
-  logAudit('Mengubah harga langganan','Harga per model per kamera',`${rp(PRICE)} → ${rp(v)}, berlaku ${from}`);PRICE=v;renderPrice();toast(`Harga disimpan: ${rp(v)} / model / kamera`)}
-function resetPrice(){$('#priceIn').value=PRICE;renderSim()}
-$('#priceIn').oninput=renderSim;$('#simModels').oninput=renderSim;$('#simCams').oninput=renderSim;
+const priceInputs=()=>[...document.querySelectorAll('#modelPriceTbl input[data-i]')];
+function renderSim(){const n=Math.max(1,Math.min(200,+$('#simCams').value||1));
+  const harga=Object.fromEntries(priceInputs().map(el=>[DET[+el.dataset.i].kode,+el.value||0]));
+  const pick=[...document.querySelectorAll('#simModels input:checked')].map(el=>DET.find(d=>d.kode===el.value));
+  const per=pick.reduce((a,d)=>a+harga[d.kode],0);
+  $('#simSum').innerHTML=`<div class="mini" style="color:rgba(255,255,255,.7)">Tagihan per bulan</div><div class="big">${rp(per*n)}</div>`+
+   (pick.length?pick.map(d=>`<div class="ln"><span>${d.nama}</span><span>${rp(harga[d.kode])}</span></div>`).join(''):'<div class="ln"><span>Pilih minimal 1 model</span><span>—</span></div>')+
+   `<div class="ln"><span>Per kamera</span><span>${rp(per)}</span></div><div class="ln" style="border:0"><span>Jumlah kamera</span><span>× ${n}</span></div>`}
+function savePrice(){const from=$('#priceFrom').value,why=($('#priceWhy').value||'').trim();
+  const ch=priceInputs().map(el=>[DET[+el.dataset.i],+el.value]).filter(([d,v])=>v!==(d.next?d.next.harga:d.harga));
+  if(!ch.length){toast('Harga tidak berubah');return}
+  if(ch.some(([d,v])=>!(v>0))){toast('Isi harga yang valid');return}
+  if(!why){toast('Isi alasan perubahan');$('#priceWhy').focus();return}
+  // harga berlaku (d.harga) tidak berubah sekarang; tagihan yang sudah terbit aman
+  ch.forEach(([d,v])=>{PRICE_HIST.unshift([nowStr(),d.nama,rp(d.harga),rp(v),from,'Anda (admin)',why]);
+    logAudit('Mengubah harga model',d.nama,`${rp(d.harga)} → ${rp(v)}, berlaku ${from}. ${why}`);d.next={harga:v,from}});
+  $('#priceWhy').value='';renderPrice();toast(`${ch.length} harga disimpan, berlaku ${from}`)}
+function resetPrice(){$('#priceWhy').value='';renderPrice()}
+$('#simCams').oninput=renderSim;
 
 /* ======================= 6. AUDIT ======================= */
 function renderAudit(){$('#auditTbl').innerHTML=`<thead><tr><th>Waktu</th><th>Pelaku</th><th>Aksi</th><th>Objek</th><th>Keterangan</th></tr></thead><tbody>`+AUDIT.map(a=>`<tr><td class="mini">${a[0]}</td><td>${a[1]}</td><td>${/live|zona|harga/i.test(a[2])?`<span class="b warn plain">${a[2]}</span>`:a[2]}</td><td>${a[3]}</td><td class="mini">${a[4]}</td></tr>`).join('')+'</tbody>'}
 
 
 /* ======================= TOOLTIP INFO ======================= */
-const TIPS={priv:`<b style="color:var(--primary-navy)">Status privasi dipilih oleh pengguna.</b>
- <div class="tr" style="margin-top:6px"><span class="b ok plain">Publik</span><span>Anggota, tamu, dan admin bisa melihat live view.</span></div>
- <div class="tr"><span class="b info plain">Terbatas</span><span>Semi-privat. Admin dan anggota akun bisa melihat, tamu tidak.</span></div>
- <div class="tr"><span class="b err plain">Privat</span><span>Hanya pemilik dan anggota. Admin bisa melihat setelah pengguna mengirim request.</span></div>
- <div class="mini" style="margin-top:6px">Ubah zona pagar hanya bisa dilakukan atas request pengguna.</div>`};
+const TIPS={priv:`<b style="color:var(--primary-navy)">Status privasi dipilih oleh pemilik kamera.</b>
+ <div class="tr" style="margin-top:6px"><span class="b ok plain">Publik</span><span>Penerima, tamu, dan admin bisa melihat live view.</span></div>
+ <div class="tr"><span class="b info plain">Terbatas</span><span>Penerima dan admin bisa melihat, tamu tidak.</span></div>
+ <div class="tr"><span class="b err plain">Privat</span><span>Hanya pemilik dan Penerima. Admin bisa melihat setelah pemilik mengirim Permintaan Bantuan.</span></div>
+ <div class="mini" style="margin-top:6px">Zona Terlarang hanya bisa diatur admin atas Permintaan Bantuan.</div>`};
 let tipPinned=false;
 function showTip(el,k,pin){const p=$('#tipPop');if(pin){tipPinned=!(tipPinned&&p.classList.contains('on'));if(!tipPinned){p.classList.remove('on');return}}
   p.innerHTML=TIPS[k];p.classList.add('on');const r=el.getBoundingClientRect(),w=p.offsetWidth;

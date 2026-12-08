@@ -266,9 +266,5 @@ Kontrak lengkap ada di [api/openapi.yaml](api/openapi.yaml).
   - Satu Permintaan Bantuan tidak kedaluwarsa sampai dipakai atau dibatalkan.
   - Tipe akun hanya label.
   - Masa simpan klip 7 hari.
-- **Data prototipe yang perlu dirapikan saat implementasi UI:**
-  - Admin masih memakai harga rata Rp 25.000, dan daftar modelnya beda dengan katalog.
-  - Sisa paket Gratis/Pro/Bisnis masih ada di Beranda, Riwayat, Daftar, dan Masuk.
-  - Tanggal contoh di Tagihan tidak konsisten.
-  - Belum ada pemilih Privasi dan tombol Permintaan Bantuan di portal user.
+- Prototipe HTML sudah disamakan dengan spec ini (2026-12-08): harga per model di admin, katalog model, pemilih Privasi, Permintaan Bantuan, Kebakaran "segera hadir", sisa paket dihapus, dan data Tagihan.
 - Keputusan yang masih terbuka ada di [PRD.md §8](PRD.md#8-keputusan-terbuka).
